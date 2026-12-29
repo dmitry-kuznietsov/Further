@@ -1,0 +1,31 @@
+export const mapData={
+ left:8762,top:5125,columns:5,rows:5,
+ areas:[
+  [55.69589,12.54495,"Nørrebro"],
+  [55.71095,12.534,"Bispebjerg"],
+  [55.66603,12.55231,"Vesterbro"],
+  [55.66625,12.53403,"Carlsberg Byen"],
+  [55.70508,12.58261,"Østerbro"],
+  [55.68309,12.583,"Indre By"],
+  [55.67237,12.58858,"Christianshavn"],
+  [55.66192,12.58026,"Ballonparken"],
+  [55.66677,12.5992,"Amagerbro"],
+  [55.65556,12.62448,"Sundbyøster"],
+  [55.69459,12.55846,"De Gamles By"],
+  [55.71077,12.55842,"Lyngbyvejskvarteret"],
+  [55.68512,12.56637,"Nørrevold"],
+  [55.67752,12.5603,"Vestervold"],
+  [55.66062,12.54398,"Den Gule By"],
+  [55.69316,12.58111,"Østervold"],
+  [55.6892,12.58676,"Nyboder"],
+  [55.67788,12.58915,"Gammelholm"],
+  [55.68148,12.60506,"Holmen"],
+  [55.68565,12.59345,"Frederiksstaden"],
+  [55.66937,12.56792,"Postbyen"],
+  [55.65493,12.55797,"Enghave Brygge"],
+  [55.70979,12.59975,"Sundmolen"],
+  [55.70403,12.5958,"Marmormolen"],
+  [55.68495,12.61488,"Margretheholm"]
+ ] as [number,number,string][],
+ loadStreets:()=>import('./streets.json')
+}

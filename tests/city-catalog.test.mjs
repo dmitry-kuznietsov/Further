@@ -19,8 +19,9 @@ function redirected(file,search='',hash=''){
 }
 
 test('legacy country files lead to the relevant city or the full catalog',()=>{
- assert.equal(Object.keys(countryRedirects).length,countries.length)
- for(const country of countries){
+ const legacy=countries.filter(c=>!['united-kingdom','denmark'].includes(c.slug))
+ assert.deepEqual(Object.keys(countryRedirects).sort(),legacy.map(c=>'countries/'+c.slug+'/index.html').sort())
+ for(const country of legacy){
   const key='countries/'+country.slug+'/index.html'
   const html=countryRedirects[key]
   assert.match(html,/content="noindex"/)

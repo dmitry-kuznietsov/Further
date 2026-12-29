@@ -25,6 +25,10 @@ function fromClimate(city:GuideCity,stops:[string,string,string,string]):Seasons
 }
 
 const guides:Record<GuideCity,SeasonsData>={
+ london:fromClimate('london',['tate','james','primrose','leadenhall']),
+ venice:fromClimate('venice',['doge','giardini','market','peggy']),
+ milan:fromClimate('milan',['galleria','arco','naviglio','brera']),
+ copenhagen:fromClimate('copenhagen',['glyptotek','garden','nyhavn','library']),
  athens:fromClimate('athens',['museum','garden','parthenon','winds']),
  amsterdam:fromClimate('amsterdam',['nine','brouwers','magere','rijks']),
  vienna:fromClimate('vienna',['stephansdom','belvedere','mq','graben']),

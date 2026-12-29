@@ -55,6 +55,8 @@ for(const language of ['ru','en']){
    if(path===home){
      assert.ok(!html.includes('country-picker')&&!html.includes('?country='),'Old country filter')
      const cards=[...html.matchAll(/<a class="travel-card postcard" href="([^"]+)"[^>]*>(.*?)<\/a>/gs)]
+     assert.equal((html.match(/data-extra-city=""/g)||[]).length,Math.max(0,cities.length-9),'Show the first nine city cards')
+     assert.equal(html.includes('class="catalog-more"'),cities.length>9,'More cities control')
      assert.deepEqual(cards.map(([,href])=>href).sort(),paths.filter(p=>p!==home).sort(),'A postcard for every guide')
      for(const {slug:panorama} of cities){
        await access('dist/assets/banners/'+panorama+'.webp')

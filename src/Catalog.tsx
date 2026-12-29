@@ -7,6 +7,7 @@ import {Stamp} from './Stamp.tsx'
 // Keep the first appearance of each country and place its other cities next to it.
 const order=[...new Set(cities.map(city=>city.country))]
 const destinations=order.flatMap(country=>cities.filter(city=>city.country===country))
+const initialCount=9
 
 function CityCard({city}:{city:City}){
  const {slug}=city
@@ -55,8 +56,16 @@ export function Catalog(){
    <p className="eyebrow muted">{cities.length} городов · {order.length} стран</p>
    <h2 id="catalog-title">Города <em>Европы.</em></h2>
   </div>
-  <ul className="travel-grid">
-   {destinations.map(city=><li key={city.slug}><CityCard city={city}/></li>)}
+  <ul className="travel-grid" id="catalog-cards">
+   {destinations.map((city,i)=><li key={city.slug} data-extra-city={i>=initialCount?'':undefined}><CityCard city={city}/></li>)}
   </ul>
+  {destinations.length>initialCount&&<button type="button" className="catalog-more" hidden
+   aria-controls="catalog-cards" aria-expanded="false">
+   Больше городов
+   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+    strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="m6 9 6 6 6-6"/>
+   </svg>
+  </button>}
  </>
 }

@@ -4,6 +4,7 @@ import {duration} from '../itinerary.ts'
 import {directions} from './routes.ts'
 import {Icon} from './Icon.tsx'
 import {useGuide} from './guide.ts'
+import photos from './photos.json'
 import {walkLabel} from './walkLabel.ts'
 
 function Dialog({close,children,authors=false}:{close:()=>void;children:ReactNode;authors?:boolean}){
@@ -43,15 +44,22 @@ export function Details({stop,day,included,toggle,go,close}:DetailProps){
 }
 
 export function Credits(){
- const {info,names,credits}=useGuide()
+ const {slug,info,names,credits}=useGuide()
+ const catalogPhotos=(photos as Record<string,string[][]>)[slug]??[]
+ const entries:[string,string[]][]=[
+  ...catalogPhotos.map((credit,i):[string,string[]]=>[
+   catalogPhotos.length===1?'Фото в каталоге и карусели':i?'Фото в карусели':'Фото в каталоге',credit
+  ]),
+  ...Object.entries(credits).map(([id,c]):[string,string[]]=>[names[id],c])
+ ]
  const [open,show]=useState(false)
  return <><button onClick={()=>show(true)}>Фотографии и карта</button>
   {open&&<Dialog authors close={()=>show(false)}>
    <div className="modal-text">
     <h3 id="detail-title">Фотографии и карта</h3>
     <p>{info.creditIntro} Фотографии ниже взяты с Wikimedia Commons, переведены в WebP и кадрируются при показе. Для каждой действует указанная лицензия.</p>
-    <ul>{Object.entries(credits).map(([id,[author,license,url]])=>
-     <li key={id}><a href={url} target="_blank" rel="noreferrer">{names[id]}</a> · {author} · <a href={'https://creativecommons.org/'+license+'/'} rel="noreferrer" target="_blank">{license.startsWith('publicdomain/mark')?'Общественное достояние':license.startsWith('publicdomain')?'CC0':'CC '+license.slice(9).replace('/',' ').toUpperCase()}</a></li>)}</ul>
+    <ul>{entries.map(([name,[author,license,url]])=>
+     <li key={url+name}><a href={url} target="_blank" rel="noreferrer">{name}</a> · {author} · <a href={'https://creativecommons.org/'+license+'/'} rel="noreferrer" target="_blank">{license.startsWith('publicdomain/mark')?'Общественное достояние':license.startsWith('publicdomain')?'CC0':'CC '+license.slice(9).replace('/',' ').toUpperCase()}</a></li>)}</ul>
     <p>Карта © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">участники OpenStreetMap</a> (ODbL).
      Данные <a href="https://openfreemap.org/" target="_blank" rel="noreferrer">OpenFreeMap</a> в формате <a href="https://openmaptiles.org/" target="_blank" rel="noreferrer">OpenMapTiles</a>. Оформление Further.</p>
     <p>Контуры на обзорной карте взяты из Natural Earth через <a href={base+'assets/World-Atlas-LICENSE.txt'} target="_blank" rel="noreferrer">World Atlas</a>.</p>

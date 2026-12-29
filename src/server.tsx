@@ -18,11 +18,15 @@ import {vienna} from './vienna/guide.ts'
 import {prague} from './prague/guide.ts'
 import {budapest} from './budapest/guide.ts'
 import {berlin} from './berlin/guide.ts'
+import {london} from './london/guide.ts'
+import {venice} from './venice/guide.ts'
+import {milan} from './milan/guide.ts'
+import {copenhagen} from './copenhagen/guide.ts'
 export {coverPath}
 
 export const paths=[home,...cities.map(c=>route('cities',c.slug))]
 export const images=[...cities.map(c=>c.slug+'.webp'),...countries.map(c=>c.slug==='spain'?'iberia.svg':c.slug+'-map.svg'),'World-Atlas-LICENSE.txt','Onest-LICENSE.txt']
-const guides=new Map([barcelona,madrid,rome,lisbon,paris,athens,amsterdam,vienna,prague,budapest,berlin].map(guide=>[route('cities',guide.slug),guide]))
+const guides=new Map([barcelona,madrid,rome,lisbon,paris,athens,amsterdam,vienna,prague,budapest,berlin,london,venice,milan,copenhagen].map(guide=>[route('cities',guide.slug),guide]))
 export function entryFor(path:string){
  const guide=guides.get(path)
  return guide?'src/'+guide.slug+'/main.tsx':'src/main.tsx'

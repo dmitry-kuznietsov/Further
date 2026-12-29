@@ -14,7 +14,7 @@ const labels:Record<string,string>={
  LTN:'Лондон — Лутон',LCY:'Лондон — Сити',SEN:'Лондон — Саутенд',MXP:'Милан — Мальпенса',LIN:'Милан — Линате',
  BGY:'Милан — Бергамо',VAR:'Варна',BOJ:'Бургас',PDV:'Пловдив',OPO:'Порту',BRU:'Брюссель',CRL:'Брюссель — Шарлеруа',
  CPH:'Копенгаген',NCE:'Ницца',DUB:'Дублин',GVA:'Женева',ZRH:'Цюрих',FRA:'Франкфурт',HAM:'Гамбург',CGN:'Кёльн',
- SKG:'Салоники',VCE:'Венеция',NAP:'Неаполь',AGP:'Малага',VLC:'Валенсия',SVQ:'Севилья',KRK:'Краков',
+ SKG:'Салоники',VCE:'Венеция — Марко Поло',TSF:'Венеция — Тревизо',NAP:'Неаполь',AGP:'Малага',VLC:'Валенсия',SVQ:'Севилья',KRK:'Краков',
  OSL:'Осло',ARN:'Стокгольм',HEL:'Хельсинки',BEG:'Белград',RIX:'Рига',TLL:'Таллин',VNO:'Вильнюс',ZAG:'Загреб'
 }
 const names:Record<string,string>={
@@ -24,11 +24,11 @@ const names:Record<string,string>={
  LCY:'London City',SEN:'London — Southend',MXP:'Milan — Malpensa',LIN:'Milan — Linate',BGY:'Milan — Bergamo',
  SOF:'Sofia',LIS:'Lisbon',BCN:'Barcelona',MAD:'Madrid',AMS:'Amsterdam',VAR:'Varna',BOJ:'Burgas',PDV:'Plovdiv',OPO:'Porto',
  BRU:'Brussels',CRL:'Brussels — Charleroi',CPH:'Copenhagen',NCE:'Nice',DUB:'Dublin',GVA:'Geneva',ZRH:'Zurich',FRA:'Frankfurt',
- HAM:'Hamburg',CGN:'Cologne',SKG:'Thessaloniki',VCE:'Venice',NAP:'Naples',AGP:'Málaga',VLC:'Valencia',SVQ:'Seville',KRK:'Kraków',
+ HAM:'Hamburg',CGN:'Cologne',SKG:'Thessaloniki',VCE:'Venice — Marco Polo',TSF:'Venice — Treviso',NAP:'Naples',AGP:'Málaga',VLC:'Valencia',SVQ:'Seville',KRK:'Kraków',
  OSL:'Oslo',ARN:'Stockholm',HEL:'Helsinki',BEG:'Belgrade',RIX:'Riga',TLL:'Tallinn',VNO:'Vilnius',ZAG:'Zagreb'
 }
 const aliases:Record<string,string>={BVA:'Paris'}
-const groups:Record<string,string[]>={ROM:['FCO','CIA'],PAR:['CDG','ORY','BVA'],LON:['LHR','LGW','STN','LTN','LCY','SEN'],MIL:['MXP','BGY','LIN'],BUH:['OTP','BBU']}
+const groups:Record<string,string[]>={ROM:['FCO','CIA'],PAR:['CDG','ORY','BVA'],LON:['LHR','LGW','STN','LTN','LCY','SEN'],VCE:['VCE','TSF'],MIL:['MXP','BGY','LIN'],BUH:['OTP','BBU']}
 export const airports=(raw as [string,string,string,string,number][])
  .filter(([,iata,cc])=>allowed.has(cc)&&!excluded.has(iata))
  .map(([city,code,cc,title,rank])=>{

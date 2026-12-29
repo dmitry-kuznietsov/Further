@@ -30,6 +30,10 @@
 [data-city=vienna]{--slide:50% 24%;--ink-rgb:13 49 47;--paper:#ebf9f1;--type:#16463e;--icon:#147865;--arrow:#208d73;--dot:#ffada2;--stamp:#92ebcb;--night:#18362e;--glow:#91e6c6}
 [data-city=prague]{--slide:6% 0%;--focal:95% 50%;--ink-rgb:42 30 72;--paper:#f5efff;--type:#412f63;--icon:#7650ad;--arrow:#8954c2;--dot:#c6a5ff;--stamp:#d3baff;--night:#322647;--glow:#d2baff}
 [data-city=budapest]{--slide:71% 6%;--focal:87% 50%;--ink-rgb:64 22 41;--paper:#ffedf1;--type:#592439;--icon:#a42e48;--arrow:#c53254;--dot:#ffa27c;--stamp:#ff9991;--night:#412334;--glow:#ffa69e}
+[data-city=london]{--slide:80% 17%;--focal:80% 6%;--ink-rgb:31 35 65;--paper:#eef3ff;--type:#252e54;--icon:#3e528d;--arrow:#c63649;--dot:#fa5867;--stamp:#ff9b9b;--night:#202843;--glow:#adbfff}
+[data-city=venice]{--slide:50% 53%;--focal:59% 55%;--ink-rgb:11 51 59;--paper:#e9f9fc;--type:#244758;--icon:#087186;--arrow:#00859c;--dot:#ffb36b;--stamp:#88e6ed;--night:#1a3641;--glow:#7de6ed}
+[data-city=milan]{--slide:50% 6%;--focal:50% 0%;--ink-rgb:54 27 47;--paper:#fcf1fe;--type:#542b52;--icon:#914273;--arrow:#aa4586;--dot:#f29ac1;--stamp:#efbaf1;--night:#3b2540;--glow:#f7acd8}
+[data-city=copenhagen]{--slide:48% 49%;--focal:47% 50%;--ink-rgb:43 32 27;--paper:#fff6e3;--type:#583523;--icon:#9c4a26;--arrow:#cc4d31;--dot:#f78459;--stamp:#ffd193;--night:#422d26;--glow:#ffbd88}
 [data-city=berlin]{--slide:29% 10%;--focal:12% 50%;--ink-rgb:14 44 38;--paper:#f2fae4;--type:#28452c;--icon:#40752b;--arrow:#56982c;--dot:#c7ef69;--stamp:#c5ed76;--night:#243829;--glow:#c4e888}
 
 /* On desktop each panoramic source has space to frame the landmark above the tabs. */
@@ -43,6 +47,10 @@
  .spotlight-image[data-city=vienna]{--slide:80% 50%}
  .spotlight-image[data-city=prague]{--slide:72% 50%}
  .spotlight-image[data-city=budapest]{--slide:80% 50%}
+ .spotlight-image[data-city=london]{--slide:81% 50%}
+ .spotlight-image[data-city=milan]{--slide:84% 42%}
+ .spotlight-image[data-city=venice]{--slide:47% 50%}
+ .spotlight-image[data-city=copenhagen]{--slide:53% 54%}
  .spotlight-image[data-city=berlin]{--slide:73% 50%}
  .spotlight-image[data-city=madrid]{--slide:74% 33%}
 }
@@ -65,6 +73,8 @@
 .flag-CZ{background:linear-gradient(#fff 50%,#dc3436 50%)}
 .flag-CZ:before{content:"";position:absolute;inset:0;background:#164581;clip-path:polygon(0 0,50% 50%,0 100%)}
 .flag-HU{background:linear-gradient(#d03343 33%,#fff 33% 67%,#40875c 67%)}
+.flag-GB{background:center/cover url('../assets/flags/GB.svg')}
+.flag-DK{background:center/cover url('../assets/flags/DK.svg')}
 .flag-DE{background:linear-gradient(#222 33%,#e22a33 33% 67%,#ffcd2d 67%)}
 .postcard .stamp{position:absolute;top:4.7cqw;right:4.5cqw;width:19.2cqw;transform:rotate(12deg);filter:drop-shadow(0 3px 4px #40231630)}
 .postcard .title{padding:0 6.1cqw 6.7cqw;width:100%;text-shadow:0 1px 8px #082a473d}
@@ -89,4 +99,10 @@ html[data-theme=dark] .postcard .meta svg{stroke:var(--glow)}
  .postcard .picture img{transition:transform .55s ease-in-out}
  .postcard:hover{box-shadow:0 14px 34px -11px #1f466943,0 1px 3px #1d334811}
  .postcard:hover .picture img{transform:scale(1.015)}
+}
+
+.catalog-more{display:flex;align-items:center;justify-content:center;gap:12px;margin:clamp(26px,3vw,40px) auto 0;min-height:50px;padding:12px 23px 12px 27px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font-size:15px;font-weight:720;letter-spacing:-.02em;box-shadow:0 6px 18px #1f466910;transition:border-color .2s,background .2s}
+.catalog-more svg{color:var(--accent)}
+@media(hover:hover) and (pointer:fine){
+ .catalog-more:hover{background:var(--accent-soft);border-color:var(--accent)}
 }

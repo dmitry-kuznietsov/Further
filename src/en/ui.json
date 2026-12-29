@@ -304,5 +304,21 @@
   "Время на осмотр без переходов и очередей.": "Times exclude walking and queues.",
   "Исходный порядок восстановлен": "Original order restored",
   "Вернуть исходный порядок": "Reset walk order",
-  "Сохраните план, чтобы вернуться к нему в этом браузере. Отмеченные места сохраняются автоматически.": "Save your plan to return to it in this browser. Your choice of stops is saved automatically."
+  "Сохраните план, чтобы вернуться к нему в этом браузере. Отмеченные места сохраняются автоматически.": "Save your plan to return to it in this browser. Your choice of stops is saved automatically.",
+  "Лондон на карте Великобритании": "London on the map of the United Kingdom",
+  "Перед поездкой из Лондона проверьте вокзал отправления. Поезда до Брайтона можно искать с Виктории или Лондон-Бридж, а до Оксфорда — с Паддингтона или Мэрилебона.": "Check your departure station before leaving London. Look for Brighton trains from Victoria or London Bridge and Oxford trains from Paddington or Marylebone.",
+  "Венеция на карте Италии": "Venice on the map of Italy",
+  "Вокзал Venezia Santa Lucia находится у Гранд-канала. Если в билете написано Venezia Mestre, вы ещё на материке. С большим чемоданом проверьте, сколько мостов придётся перейти до жилья.": "Venezia Santa Lucia station is on the Grand Canal. Venezia Mestre is on the mainland. With a large suitcase, check how many bridges lie between the stop and your accommodation.",
+  "Милан на карте Италии": "Milan on the map of Italy",
+  "От Milano Centrale до площади Дуомо идёт линия метро M3. Если планируете поездку на озеро Комо, сравните станции прибытия. От Como Lago удобно идти к причалам.": "The M3 metro runs from Milano Centrale to Piazza del Duomo. For Lake Como, compare arrival stations. Como Lago is a short walk from the piers.",
+  "Копенгаген на карте Дании": "Copenhagen on the map of Denmark",
+  "Уличные адреса в Копенгагене удобнее сверять по датскому написанию. На табло ищите København H для центрального вокзала и Københavns Lufthavn для аэропорта.": "Use the Danish spellings when checking street addresses. On departure boards, look for København H for Central Station and Københavns Lufthavn for the airport.",
+  "Для Вестминстерского аббатства оставьте утро или первую половину дня. Если внутри идёт служба, начните с прогулки по парку Сент-Джеймс. Время посещения уточните на сайте аббатства.": "Keep the morning or early afternoon free for Westminster Abbey. If a service is in progress, go for a walk in St James’s Park first. Check visitor times on the abbey website.",
+  "Прогулки удобно делить по районам. Время входа в базилику и Дворец дожей проверьте заранее. Если приезжаете без ночёвки, уточните на сайте города, действует ли в этот день сбор за посещение.": "Plan one neighbourhood at a time. Check admission times for the basilica and Doge’s Palace in advance. Day visitors should check the city website for access fee dates.",
+  "Если хотите увидеть «Тайную вечерю», сначала выберите время посещения. В конструкторе поставьте прогулку по Корсо Маджента на тот же день.": "If you want to see The Last Supper, book a time first. Put the Corso Magenta walk on that day in your plan.",
+  "У Тиволи несколько сезонов и перерывы между ними. Сверьте календарь до поездки. Если парк закрыт, выберите на этот день прогулку по Слотсхольмену.": "Tivoli has several seasons with breaks in between. Check the calendar before your trip. If the gardens are closed, try the Slotsholmen walk that day.",
+  "Больше городов": "More cities",
+  "Фото в каталоге и карусели": "Catalogue and carousel photo",
+  "Фото в карусели": "Carousel photo",
+  "Фото в каталоге": "Catalogue photo"
 }

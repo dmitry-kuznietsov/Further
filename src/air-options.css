@@ -25,6 +25,14 @@ dialog.flight-choice{padding:0;border:0;border-radius:26px;width:min(516px,94vw)
  .flight-choice a span{float:left;display:inline-grid;min-height:28px;min-width:48px;margin-right:10px;font-size:.92rem}
  .transfer-grid article>div{width:100%;flex-direction:column}.transfer-grid .pill{width:100%}
 }
+.transfer-grid[data-count="6"] article:nth-child(3n),.flight-choice a:nth-of-type(6){background:var(--soft)}
+.transfer-grid[data-count="6"] article:nth-child(3n+1),.flight-choice a:nth-of-type(4){background:var(--melon)}
+@media(min-width:1060px){
+ .transfer-grid[data-count="6"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .transfer-grid[data-count="6"] h3{flex-wrap:wrap;font-size:1.38rem}
+ .transfer-grid[data-count="6"] article{padding:24px}
+ .transfer-grid[data-count="6"] article>div{align-items:flex-start;flex-direction:column;gap:14px}
+}
 .transfer-grid[data-count="3"] article:last-child,.flight-choice a:nth-of-type(3){background:var(--soft)}
 .transfer-grid[data-count="3"] h3{flex-wrap:wrap;gap:12px}
 @media(min-width:1060px){
@@ -40,6 +48,8 @@ dialog.flight-choice{padding:0;border:0;border-radius:26px;width:min(516px,94vw)
  .transfer-grid[data-count="3"] article>div{grid-column:2;grid-row:1/3;flex-direction:column;margin:0}
 }
 .flag.AT{background:linear-gradient(#ed2939 33.3%,#fff 33.3% 66.6%,#ed2939 66.6%)}
+.flag.GB{background:center/cover url('../assets/flags/GB.svg')}
+.flag.DK{background:center/cover url('../assets/flags/DK.svg')}
 .flag.DE{background:linear-gradient(#161616 33.3%,#de1616 33.3% 66.6%,#ffce17 66.6%)}
 .flag.NL{background:linear-gradient(#ae1c28 33.3%,#fff 33.3% 66.6%,#21468b 66.6%)}
 .flag.HU{background:linear-gradient(#ce2939 33.3%,#fff 33.3% 66.6%,#477050 66.6%)}

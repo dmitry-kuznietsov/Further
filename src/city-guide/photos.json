@@ -1,0 +1,45 @@
+{
+  "london": [
+    [
+      "Martin Dunst",
+      "licenses/by-sa/4.0",
+      "https://commons.wikimedia.org/wiki/File:Westminster_Bridge_and_Palace_of_Westminster.jpg"
+    ],
+    [
+      "Diliff",
+      "licenses/by-sa/2.5",
+      "https://commons.wikimedia.org/wiki/File:Palace_of_Westminster%2C_London_-_Feb_2007.jpg"
+    ]
+  ],
+  "venice": [
+    [
+      "kallerna",
+      "licenses/by-sa/4.0",
+      "https://commons.wikimedia.org/wiki/File:Rialto_2025_4.jpg"
+    ],
+    [
+      "Didier Descouens",
+      "licenses/by-sa/4.0",
+      "https://commons.wikimedia.org/wiki/File:View_of_the_Grand_Canal_from_Rialto_to_Ca%27Foscari.jpg"
+    ]
+  ],
+  "milan": [
+    [
+      "Jiuguang Wang",
+      "licenses/by-sa/3.0",
+      "https://commons.wikimedia.org/wiki/File:Milan_Cathedral_from_Piazza_del_Duomo.jpg"
+    ],
+    [
+      "kuhnmi",
+      "licenses/by/2.0",
+      "https://commons.wikimedia.org/wiki/File:Piazza_del_Duomo_-_kuhnmi.jpg"
+    ]
+  ],
+  "copenhagen": [
+    [
+      "Jakub Hałun",
+      "licenses/by-sa/4.0",
+      "https://commons.wikimedia.org/wiki/File:Nyhavn%2C_Copenhagen%2C_20220616_1930_6610.jpg"
+    ]
+  ]
+}

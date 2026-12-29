@@ -12,6 +12,11 @@ export type TripPlan = Budget & {order:number[]}
 // Rounded mid-range daily spending from Budget Your Trip (December 2026).
 // The source gives half the price of a double room. Flights are optional.
 const initial: Record<GuideCity,Prices> = {
+ // Rounded to EUR at ECB reference rates (29 December 2026), 0.83415 GBP and 7.4758 DKK.
+ london:{room:300,food:71,transit:31,sights:40,flight:0},
+ copenhagen:{room:168,food:99,transit:67,sights:29,flight:0},
+ milan:{room:193,food:67,transit:35,sights:31,flight:0},
+ venice:{room:240,food:112,transit:27,sights:101,flight:0},
  athens:{room:126,food:64,transit:27,sights:36,flight:0},
  amsterdam:{room:204,food:80,transit:20,sights:36,flight:0},
  vienna:{room:187,food:57,transit:19,sights:38,flight:0},

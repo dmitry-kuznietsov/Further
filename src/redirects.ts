@@ -1,6 +1,8 @@
 import {base,catalogUrl,route,site} from './model.ts'
 import {cities} from './cities.ts'
-import {countries} from './countries.ts'
+
+// Do not create country URLs for new guides. Keep existing bookmarks working.
+const legacyCountries=['spain','italy','portugal','france','greece','netherlands','austria','czechia','hungary','germany']
 
 // GitHub Pages serves static files. Keep old bookmarks out of the catalog and sitemap.
 function countryRedirect(slug:string){
@@ -22,7 +24,7 @@ location.replace('${target}'+query+hash)`:`location.replace('${target}')`
 </head><body><a href="${target}">${city?'Открыть гид · '+city.name:'Выбрать город'}</a>
 <script>${script}</script></body></html>`
 }
-export const countryRedirects=Object.fromEntries(countries.map(c=>['countries/'+c.slug+'/index.html',countryRedirect(c.slug)]))
+export const countryRedirects=Object.fromEntries(legacyCountries.map(slug=>['countries/'+slug+'/index.html',countryRedirect(slug)]))
 
 const aliases=Object.fromEntries(cities.map(c=>[c.code,route('cities',c.slug)]))
 const legacy=`<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="robots" content="noindex"><title>Further</title>
