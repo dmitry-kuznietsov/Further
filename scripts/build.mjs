@@ -4,7 +4,7 @@ import {dirname,join} from 'node:path'
 import {strict as assert} from 'node:assert'
 const base = '/Further/'
 const host = 'https://dmitry-kuznietsov.github.io'
-await build({build:{manifest:true, rollupOptions:{input:['src/main.tsx','src/spain-main.tsx','src/barcelona/main.tsx']}}})
+await build({build:{manifest:true, rollupOptions:{input:['src/main.tsx','src/spain-main.tsx','src/barcelona/main.tsx','src/madrid/main.tsx']}}})
 await build({build:{outDir:'.render',ssr:'src/server.tsx',rollupOptions:{output:{entryFileNames:'render.mjs'}}}})
 const {paths,render,redirects,images,entryFor} = await import('../.render/render.mjs')
 const manifest=JSON.parse(await readFile('dist/.vite/manifest.json','utf8'))
@@ -18,7 +18,7 @@ for(const name of [...images, 'further-mark.svg','hero-mountains-green.webp']) {
   await mkdir('dist/assets',{recursive:true})
   await cp('assets/'+name,'dist/assets/'+name)
 }
-await cp('assets/barcelona','dist/assets/barcelona',{recursive:true})
+for(const slug of ['barcelona','madrid'])await cp('assets/'+slug,'dist/assets/'+slug,{recursive:true})
 for (const name of ['favicon-further.svg','airport-catalog.json']) await cp(name,'dist/'+name)
 const results=[]
 for(const path of paths){

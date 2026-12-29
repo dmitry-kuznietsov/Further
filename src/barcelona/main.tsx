@@ -1,5 +1,4 @@
-import {hydrateRoot} from 'react-dom/client'
-import {Barcelona} from './Barcelona.tsx'
-import './city.css'
+import {mountGuide} from '../city-guide/main.tsx'
+import {barcelona} from './guide.ts'
 
-hydrateRoot(document.getElementById('barcelona-guide')!, <Barcelona/>)
+mountGuide(barcelona)

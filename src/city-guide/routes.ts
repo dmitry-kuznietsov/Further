@@ -1,13 +1,17 @@
 import {base,photo,type Stop} from '../model.ts'
-import {walks} from '../spain.ts'
+import {walks,type SpainCity} from '../spain.ts'
 
-export const days = walks.barcelona
-export const image = (id:string) => photo(id==='barcelona'?id:'barcelona/'+id)
-export const mapTiles = base+'assets/barcelona/map/{x}-{y}.webp'
-export const walkKey = (i:number) => 'further-walk-barcelona'+(i?'-day-'+(i+1):'')
-export function dayIndex(search:string){
- const n=Number(new URLSearchParams(search).get('day'))
- return Number.isInteger(n)&&n>=1&&n<=days.length?n-1:0
+export function routeData(slug:SpainCity){
+ const days=walks[slug]
+ const allIds=days.map(d=>d.stops.map(p=>p.id))
+ const image=(id:string)=>photo(id===slug?id:slug+'/'+id)
+ const mapTiles=base+'assets/'+slug+'/map/{x}-{y}.webp'
+ const walkKey=(i:number)=>'further-walk-'+slug+(i?'-day-'+(i+1):'')
+ function dayIndex(search:string){
+  const n=Number(new URLSearchParams(search).get('day'))
+  return Number.isInteger(n)&&n>=1&&n<=days.length?n-1:0
+ }
+ return {slug,days,allIds,image,mapTiles,walkKey,dayIndex}
 }
 
 export function selection(stops:Stop[],value:unknown):string[]{

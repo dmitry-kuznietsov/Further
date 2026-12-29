@@ -1,9 +1,9 @@
 import {useEffect,useRef,useState,type ReactNode} from 'react'
 import type {Stop} from '../model.ts'
 import {duration} from '../itinerary.ts'
-import {days,directions,image} from './routes.ts'
+import {directions} from './routes.ts'
 import {Icon} from './Icon.tsx'
-import credits from './credits.json'
+import {useGuide} from './guide.ts'
 
 function Dialog({close,children,authors=false}:{close:()=>void;children:ReactNode;authors?:boolean}){
  const ref=useRef<HTMLDialogElement>(null)
@@ -25,6 +25,7 @@ function Dialog({close,children,authors=false}:{close:()=>void;children:ReactNod
 
 type DetailProps={stop:Stop;day:number;included:boolean;toggle:()=>void;go:()=>void;close:()=>void}
 export function Details({stop,day,included,toggle,go,close}:DetailProps){
+ const {image}=useGuide()
  return <Dialog close={close}>
   <img className="large" src={image(stop.id)} alt={stop.name}/>
   <div className="modal-text">
@@ -40,17 +41,14 @@ export function Details({stop,day,included,toggle,go,close}:DetailProps){
  </Dialog>
 }
 
-const names:Record<string,string>={
- ...Object.fromEntries(days.flatMap(d=>d.stops.map(p=>[p.id,p.name]))),
- bisbe:'Каррер-дель-Бисбе',toast:'Хлеб с помидорами',crema:'Крема каталана',vegetables:'Эскаливада',eixample:'Эшампле'
-}
 export function Credits(){
+ const {info,names,credits}=useGuide()
  const [open,show]=useState(false)
  return <><button onClick={()=>show(true)}>Фотографии и карта</button>
   {open&&<Dialog authors close={()=>show(false)}>
    <div className="modal-text">
     <h3 id="detail-title">Фотографии и карта</h3>
-    <p>Обложка и панорама парка Гуэль из коллекции Further. Фотографии ниже взяты с Wikimedia Commons, переведены в WebP и кадрируются при показе. Для каждой действует указанная лицензия.</p>
+    <p>{info.creditIntro} Фотографии ниже взяты с Wikimedia Commons, переведены в WebP и кадрируются при показе. Для каждой действует указанная лицензия.</p>
     <ul>{Object.entries(credits).map(([id,[author,license,url]])=>
      <li key={id}><a href={url} target="_blank" rel="noreferrer">{names[id]}</a> · {author} · <a href={'https://creativecommons.org/'+license+'/'} rel="noreferrer" target="_blank">{license.startsWith('publicdomain')?'CC0':'CC '+license.slice(9).replace('/',' ').toUpperCase()}</a></li>)}</ul>
     <p>Карта © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">участники OpenStreetMap</a> (ODbL).

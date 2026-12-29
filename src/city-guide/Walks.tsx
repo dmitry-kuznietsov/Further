@@ -2,17 +2,17 @@ import {useEffect,useMemo,useRef,useState} from 'react'
 import {duration,selectedStops} from '../itinerary.ts'
 import {countPlaces} from '../GuideUI.tsx'
 import type {Stop} from '../model.ts'
-import {days,dayIndex,directions,image,selection,walkKey} from './routes.ts'
-import {categories,category,days as cards} from './content.ts'
+import {directions,selection} from './routes.ts'
+import {useGuide,type Guide} from './guide.ts'
 import {Icon} from './Icon.tsx'
 import {Details} from './Details.tsx'
 
-const all=days.flatMap((d,i)=>d.stops.map(stop=>({stop,day:i})))
-type Place=typeof all[number]
+type Place=Guide['all'][number]
 type MapHandle=ReturnType<typeof import('./map.ts').createMap>
 type MapProps={list:Stop[];focus:string;select:(id:string)=>void}
 
 function MapBoard({list,focus,select}:MapProps){
+ const {mapData,mapTiles,info}=useGuide()
  const node=useRef<HTMLDivElement>(null)
  const [map,ready]=useState<MapHandle>()
  const [error,fail]=useState(false)
@@ -22,9 +22,9 @@ function MapBoard({list,focus,select}:MapProps){
   const el=node.current!
   async function load(){
    try{
-    const {createMap}=await import('./map.ts')
+    const [{createMap},streets]=await Promise.all([import('./map.ts'),mapData.loadStreets()])
     if(!disposed){
-     handle=createMap(el,select,()=>fail(true))
+     handle=createMap(el,select,()=>fail(true),mapData,mapTiles,streets.default)
      ready(handle)
     }
    }catch{if(!disposed)fail(true)}
@@ -34,12 +34,12 @@ function MapBoard({list,focus,select}:MapProps){
   },{rootMargin:'500px'})
   observer.observe(el)
   return ()=>{disposed=true;observer.disconnect();handle?.remove()}
- },[select])
+ },[select,mapData,mapTiles])
  useEffect(()=>{map?.update(list)},[map,list])
  useEffect(()=>{map?.focus(focus)},[map,focus,list])
  return <div className="board">
   <div className="mapstage">
-   <div id="map" ref={node} aria-label="Карта прогулки по Барселоне" inert={!list.length}/>
+   <div id="map" ref={node} aria-label={info.mapLabel} inert={!list.length}/>
    <button id="fit" hidden={!list.length} onClick={()=>{select('');map?.focus('')}} title="Весь маршрут" aria-label="Показать весь маршрут"><Icon id="focus"/></button>
   </div>
   {!!list.length&&<div className="maptools">
@@ -53,7 +53,8 @@ function MapBoard({list,focus,select}:MapProps){
 }
 
 function Catalog({open}:{open:(p:Place)=>void}){
- const [filter,set]=useState<typeof categories[number]>('Все')
+ const {all,image,categories,category}=useGuide()
+ const [filter,set]=useState('Все')
  const results=all.filter(({stop})=>filter==='Все'||category[stop.id]===filter)
  return <div id="all">
   <div className="filterrow">
@@ -69,8 +70,8 @@ function Catalog({open}:{open:(p:Place)=>void}){
  </div>
 }
 
-const allIds=days.map(d=>d.stops.map(p=>p.id))
 export function Walks(){
+ const {days,cards,allIds,dayIndex,walkKey,image}=useGuide()
  const [day,setDay]=useState(0)
  const [catalog,show]=useState(false)
  const [selected,set]=useState(allIds)
@@ -95,7 +96,7 @@ export function Walks(){
    window.removeEventListener('popstate',read)
    routes.forEach(el=>el.removeEventListener('click',reset))
   }
- },[])
+ },[allIds,dayIndex,days,walkKey])
  useEffect(()=>{
   const el=row.current
   if(!el||catalog||el.scrollWidth<=el.clientWidth)return
@@ -196,7 +197,7 @@ export function Walks(){
      </div></div></div>}
     <div className="walktip">
      <h4>{tip[0]}</h4><p>{tip[1]}</p>
-     {walk.link&&<a className="source" href={walk.link[1]} target="_blank" rel="noreferrer">{day===1?'Билеты в Саграда Фамилия':'Правила посещения парка'}</a>}
+     {walk.link&&<a className="source" href={walk.link[1]} target="_blank" rel="noreferrer">{walk.link[0]}</a>}
     </div>
    </div>
   </div>}

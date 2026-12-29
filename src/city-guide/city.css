@@ -287,3 +287,5 @@ dialog .large{width:100%;height:clamp(200px,38vh,375px);object-fit:cover}
 @media(min-width:666px) and (max-width:800px){.hero .cover{object-position:49% 50%}}
 @media(max-width:665px){.hero p{max-width:17em}.hero .cover{height:61%}}
 @media(max-width:390px){.hero .cover{height:60%}}
+#madrid-guide .day:nth-child(3) img{object-position:50% 24%}
+@media(max-width:365px){#madrid-guide .region{font-size:.68rem;letter-spacing:.065em;gap:6px}}
