@@ -2,7 +2,7 @@ import {createContext,useContext} from 'react'
 import type {GuideCity} from '../walks.ts'
 import {cities} from '../cities.ts'
 import {countries} from '../countries.ts'
-import {route} from '../model.ts'
+import {catalogUrl} from '../model.ts'
 import {routeData} from './routes.ts'
 
 export type MapData={
@@ -30,7 +30,7 @@ export function defineGuide(slug:GuideCity,content:Content,credits:Record<string
  const routes=routeData(slug)
  const city=cities.find(c=>c.slug===slug)!
  const country=countries.find(c=>c.slug===city.country)!
- const countryUrl=route('countries',country.slug)
+ const countryUrl=catalogUrl(country.slug)
  const all=routes.days.flatMap((d,i)=>d.stops.map(stop=>({stop,day:i})))
  const names:Record<string,string>={...Object.fromEntries(all.map(({stop})=>[stop.id,stop.name])),...details.info.extraNames}
  return {...details,...routes,cards,all,names,credits,country,countryUrl,airports:city.airports}

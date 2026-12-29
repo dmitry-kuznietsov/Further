@@ -193,11 +193,6 @@ html[data-theme="dark"] .ryanair-button{--airline-accent:#9bcff7;--airline-wash:
 .section-heading h2 em{color:var(--accent);font-style:normal;font-weight:600}
 .section-side{max-width:340px}
 .section-side>p{color:var(--muted);font-size:13px;line-height:1.65}
-.region-filters{display:flex;gap:4px;width:max-content;padding:5px;border:1px solid var(--line);border-radius:999px;background:var(--surface-soft)}
-.filter{display:flex;align-items:center;gap:8px;padding:10px 15px;border:0;border-radius:999px;background:transparent;color:var(--muted);font-size:12px;font-weight:700;transition:background .2s,color .2s,transform .2s}
-.filter span{opacity:.65;font-size:10px}
-.filter.is-active{background:var(--surface);color:var(--ink);box-shadow:0 2px 12px rgba(36,69,108,.1)}
-.filter:hover{color:var(--accent);transform:translateY(-1px)}
 .destination-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;align-items:start}
 .destination-card{min-width:0}
 .destination-card:nth-child(4n + 2){margin-top:19px}

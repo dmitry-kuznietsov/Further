@@ -1,0 +1,70 @@
+.trip-plan{margin:clamp(20px,2.1vw,32px) auto 0;padding-inline:clamp(18px,2.2vw,32px);border:1px solid var(--line);border-radius:var(--corners);background:var(--paper)}
+.trip-bar{display:grid;grid-template-columns:auto auto 1fr auto;grid-template-areas:"heading length price save";gap:12px clamp(18px,2.4vw,36px);align-items:center;padding-block:20px}
+.trip-bar h2{grid-area:heading;display:flex;align-items:center;gap:12px;font-size:clamp(1.35rem,1.9vw,1.72rem);letter-spacing:-.04em}
+.trip-plan :is(h2,summary) svg{width:24px;height:24px;flex-shrink:0;fill:none;stroke:var(--ocean);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#trip-length{grid-area:length}
+#trip-length button{flex:1;padding-inline:clamp(14px,1.55vw,24px)}
+.trip-price{grid-area:price;justify-self:end;text-align:right;line-height:1.25}
+.trip-price span{display:block;color:var(--quiet);font-size:.875rem}
+.trip-price strong{color:var(--ocean);font-size:1.25rem;font-weight:720;letter-spacing:-.03em}
+.trip-price:hover strong,.trip-plan summary:hover strong,.trip-body a:hover .trip-day{text-decoration:underline;text-underline-offset:4px}
+.trip-save{grid-area:save;display:grid;justify-items:stretch;gap:8px;max-width:260px}
+.trip-save .pill{min-height:46px;padding:10px 18px;line-height:1.3}
+.trip-save .pill:disabled{background:var(--soft);color:var(--ocean);cursor:default;transform:none;box-shadow:none}
+.trip-edits{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 14px}
+.trip-edits button{font-size:.875rem;min-height:26px}
+.estimate .trip-save{max-width:none;margin:20px 0 16px}
+.estimate .trip-save .pill{margin:0}
+.trip-plan summary{display:flex;align-items:center;gap:8px 18px;list-style:none;cursor:pointer;padding-block:15px;border-top:1px solid var(--line)}
+.trip-plan summary::-webkit-details-marker{display:none}
+.trip-plan summary:focus-visible{outline:3px solid var(--ocean);outline-offset:3px;border-radius:6px}
+.trip-plan summary strong{font-weight:680;letter-spacing:-.015em}
+.trip-plan summary span{font-size:.92rem;color:var(--quiet)}
+.trip-plan summary svg{margin-left:auto;width:20px;height:20px}
+.trip-plan details[open] summary svg{transform:rotate(180deg)}
+.trip-body{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(270px,1fr);align-items:start;gap:var(--space);padding-bottom:22px}
+.trip-body ol{list-style:none;padding:0}
+.trip-body li{border-top:1px solid var(--line)}
+.trip-body li a{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:6px 16px;align-items:center;padding:17px 0}
+.trip-body li svg{color:var(--ocean);width:18px;height:18px}
+.trip-number{color:var(--ocean);font-size:.9rem;font-weight:680}
+.trip-day{font-weight:630;line-height:1.3;letter-spacing:-.015em}
+.trip-body aside{background:var(--blue);border-radius:18px;padding:20px}
+.trip-body aside h3{font-size:1.15rem;letter-spacing:-.023em}
+.trip-body p{margin-top:9px;color:var(--text);text-wrap:pretty}
+.trip-body aside a{display:inline-block;margin:12px 14px 0 0}
+@media(max-width:1100px){
+ .trip-body li a{grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px}
+ .trip-body .caption{grid-column:2}
+ .trip-body li svg{grid-column:3;grid-row:1/3}
+}
+@media(max-width:990px){
+ .trip-bar{grid-template-columns:1fr auto;grid-template-areas:"heading price" "length save"}
+ #trip-length{max-width:320px}
+ .trip-save{min-width:198px}
+}
+@media(max-width:760px){
+ .trip-body{grid-template-columns:minmax(0,1fr);gap:10px}
+ .trip-bar h2{font-size:1.24rem;gap:8px}
+ .trip-bar h2 svg{width:20px;height:20px}
+}
+@media(max-width:570px){
+ .trip-plan{padding-inline:16px;margin-top:18px}
+ .trip-bar{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"heading price" "length length" "save save";gap:10px;padding-block:14px}
+ .trip-bar h2{font-size:1.15rem}
+ .trip-price span{font-size:.8rem}
+ .trip-price strong{font-size:1.08rem}
+ #trip-length,.trip-save{max-width:none}
+ #trip-length button{padding-inline:6px}
+ .trip-save .pill{min-height:42px}
+ .trip-plan summary{display:grid;grid-template-columns:1fr auto;gap:2px 6px;padding-block:12px}
+ .trip-plan summary span{font-size:.875rem}
+ .trip-plan summary svg{grid-column:2;grid-row:1/3}
+ .trip-body li a{padding:14px 0;gap:4px 10px}
+ .trip-body aside{padding:16px}
+}
+@media(max-width:390px){
+ .trip-plan{padding-inline:13px}
+ .trip-bar h2 svg{display:none}
+ .trip-body .caption{font-size:.85rem}
+}

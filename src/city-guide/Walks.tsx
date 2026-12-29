@@ -1,8 +1,9 @@
-import {useEffect,useMemo,useRef,useState} from 'react'
+import {useCallback,useEffect,useMemo,useRef,useState} from 'react'
 import {duration,selectedStops} from '../itinerary.ts'
 import {countPlaces} from '../GuideUI.tsx'
 import type {Stop} from '../model.ts'
-import {directions,selection} from './routes.ts'
+import type {SavedTrip} from '../useSavedTrip.ts'
+import {directions} from './routes.ts'
 import {useGuide,type Guide} from './guide.ts'
 import {Icon} from './Icon.tsx'
 import {Details} from './Details.tsx'
@@ -70,33 +71,47 @@ function Catalog({open}:{open:(p:Place)=>void}){
  </div>
 }
 
-export function Walks(){
- const {days,cards,allIds,dayIndex,walkKey,image}=useGuide()
+export function Walks({trip}:{trip:SavedTrip}){
+ const {days,cards,allIds,dayIndex,image}=useGuide()
+ const {selected,changeStops,stopError}=trip
  const [day,setDay]=useState(0)
  const [catalog,show]=useState(false)
- const [selected,set]=useState(allIds)
  const [focus,select]=useState('')
  const [detail,open]=useState<Place|null>(null)
- const [error,fail]=useState(false)
  const row=useRef<HTMLDivElement>(null)
  const walk=days[day], tip=cards[day].tip
  const list=useMemo(()=>selectedStops(walk.stops,selected[day]),[walk,selected,day])
+ const choose=useCallback((i:number)=>{
+  setDay(i);select('');show(false)
+  const url=new URL(location.href)
+  url.searchParams.set('day',String(i+1));url.hash='route'
+  if(url.href!==location.href)history.pushState(history.state,'',url)
+ },[])
  useEffect(()=>{
-  const read=()=>{setDay(dayIndex(location.search));select('')}
+  const read=()=>{setDay(dayIndex(location.search));select('');show(false);open(null)}
   read()
-  set(days.map(({stops},i)=>{
-   try{return selection(stops,JSON.parse(localStorage.getItem(walkKey(i))||'null'))}
-   catch{return allIds[i]}
-  }))
-  const routes=document.querySelectorAll('a[href="#route"]')
-  const reset=()=>show(false)
-  routes.forEach(el=>el.addEventListener('click',reset))
+  // Keep the draft budget and place selections when opening a day from the plan or season tips.
+  function followDay(event:MouseEvent){
+   if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return
+   const link=event.target instanceof Element?event.target.closest<HTMLAnchorElement>('a[href$="#route"]'):null
+   if(!link||link.target||link.hasAttribute('download'))return
+   const url=new URL(link.href)
+   if(url.origin!==location.origin||url.pathname!==location.pathname)return
+   if(link.getAttribute('href')==='#route'||!url.searchParams.has('day')){show(false);return}
+   event.preventDefault()
+   choose(dayIndex(url.search))
+   requestAnimationFrame(()=>{
+    document.getElementById('routes-title')?.focus({preventScroll:true})
+    document.getElementById('route')?.scrollIntoView()
+   })
+  }
+  document.addEventListener('click',followDay)
   window.addEventListener('popstate',read)
   return ()=>{
+   document.removeEventListener('click',followDay)
    window.removeEventListener('popstate',read)
-   routes.forEach(el=>el.removeEventListener('click',reset))
   }
- },[allIds,dayIndex,days,walkKey])
+ },[choose,dayIndex])
  useEffect(()=>{
   const el=row.current
   if(!el||catalog||el.scrollWidth<=el.clientWidth)return
@@ -104,16 +119,9 @@ export function Walks(){
   const left=card.getBoundingClientRect().left-el.getBoundingClientRect().left+el.scrollLeft
   el.scrollTo({left:left-(el.clientWidth-card.clientWidth)/2,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
  },[day,catalog])
- function choose(i:number){
-  setDay(i);select('');show(false)
-  const url=new URL(location.href)
-  url.searchParams.set('day',String(i+1));url.hash='route'
-  history.replaceState(history.state,'',url)
- }
  function update(i:number,ids:string[]){
-  set(old=>old.map((prev,index)=>index===i?ids:prev))
+  changeStops(i,ids)
   select('')
-  try{localStorage.setItem(walkKey(i),JSON.stringify(ids));fail(false)}catch{fail(true)}
  }
  function toggle(i:number,id:string){
   const ids=selected[i]
@@ -140,7 +148,7 @@ export function Walks(){
  const full=list.length===walk.stops.length
  return <section className="section" id="route" aria-labelledby="routes-title">
   <div className="section-head">
-   <h2 id="routes-title">Что <span>посмотреть?</span></h2>
+   <h2 id="routes-title" tabIndex={-1}>Что <span>посмотреть?</span></h2>
    <div className="choices" id="views" role="group" aria-label="Вид путеводителя">
     <button aria-pressed={!catalog} onClick={()=>show(false)}><Icon id="cal"/>По дням</button>
     <button aria-pressed={catalog} onClick={()=>show(true)}><Icon id="tiles"/>Все места</button>
@@ -203,6 +211,6 @@ export function Walks(){
   </div>}
   {detail&&<Details {...detail} included={selected[detail.day].includes(detail.stop.id)}
    close={()=>open(null)} go={()=>go(detail)} toggle={()=>toggle(detail.day,detail.stop.id)}/>}
-  {error&&<div id="notice" role="status">Браузер блокирует сохранение. Выбор действует до перезагрузки.</div>}
+  {stopError&&<div id="notice" role="status">Браузер блокирует сохранение. Выбор действует до перезагрузки.</div>}
  </section>
 }

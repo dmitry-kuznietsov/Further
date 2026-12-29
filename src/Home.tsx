@@ -8,8 +8,8 @@ export function Home(){
   <div className="hero-topline"><span className="hero-signal"/>Путешествия начинаются с любопытства</div>
   <div className="hero-content"><p className="eyebrow">ПОРА ОТКРЫТЬ НОВОЕ</p>
    <h1 id="hero-title"><span className="hero-first-line">Не откладывай.</span><br/><em>Лети дальше.</em></h1>
-   <p className="hero-copy">Выберите город в Европе, соберите маршрут на день и найдите рейс для следующей поездки.</p>
-   <a className="hero-scroll" href="#destinations">Смотреть направления</a></div>
+   <p className="hero-copy">Выберите город в Европе, соберите свой маршрут и найдите рейс для следующей поездки.</p>
+   <a className="hero-scroll" href="#destinations">Выбрать город</a></div>
  </section>
  <section className="search-section shell" id="flight-search">
   <div className="search-heading"><div><p className="eyebrow muted">ПОИСК РЕЙСОВ ПО ЕВРОПЕ</p><h2>Куда полетим<span>?</span></h2></div>
@@ -17,9 +17,9 @@ export function Home(){
   <div id="search"><Search/></div>
  </section>
  <div id="spotlight"><Spotlight/></div>
- <section className="shell catalog" id="destinations"><Catalog/></section>
+ <section className="shell catalog" id="destinations" aria-labelledby="catalog-title"><Catalog/></section>
  <section className="how-it-works shell" id="how-it-works">
   <div className="how-heading"><p className="eyebrow">ТРИ ШАГА</p><h2>От идеи<br/><em>до маршрута.</em></h2></div>
-  <div className="steps">{[['Выберите город','Сравните страны или откройте нужный город в каталоге.'],['Соберите прогулку','Отметьте интересные места в гиде и посмотрите их на карте.'],['Найдите рейс','Укажите даты и проверьте предложения Wizz Air или Ryanair.']].map(([t,d],i)=><div className="step" key={t}><span className="step-number">0{i+1}</span><h3>{t}</h3><p>{d}</p></div>)}</div>
+  <div className="steps">{[['Выберите город','Откройте гид из общего списка или найдите город с помощью фильтра по стране.'],['Соберите прогулку','Отметьте интересные места в гиде и посмотрите их на карте.'],['Найдите рейс','Укажите даты и проверьте предложения Wizz Air или Ryanair.']].map(([t,d],i)=><div className="step" key={t}><span className="step-number">0{i+1}</span><h3>{t}</h3><p>{d}</p></div>)}</div>
  </section></>
 }

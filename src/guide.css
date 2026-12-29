@@ -22,7 +22,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--ocean);outline-offs
 .skip{position:absolute;z-index:2;top:-150px;background:var(--paper);padding:16px;border-radius:20px;left:var(--gutter)}
 .skip:focus-visible{top:12px}
 .wrap{width:min(1360px,100% - var(--gutter)*2);margin-inline:auto}
-.top,.brand,nav,.top-tools,.pill,.theme,.region,.section-head,.choices,.guide-meta,footer,.choose-city,.city-switch,.useful{display:flex;align-items:center}
+.top,.brand,nav,.top-tools,.pill,.theme,.region,.section-head,.choices,footer,.useful{display:flex;align-items:center}
 .top{height:86px;justify-content:space-between;gap:24px}
 .brand{font-size:1.75rem;line-height:1;font-weight:820;letter-spacing:-.055em;gap:10px}
 .brand b,h1 span{color:var(--accent)}

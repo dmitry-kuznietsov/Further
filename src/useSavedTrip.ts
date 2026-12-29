@@ -1,18 +1,38 @@
-import {useEffect,useState} from 'react'
-import {lastCity,newPlan,storageKey,validPlan,type TripPlan} from './budget.ts'
+import {useEffect,useMemo,useState} from 'react'
+import {newPlan,storageKey,validPlan,type TripPlan} from './budget.ts'
+import {routeData,selection} from './city-guide/routes.ts'
 import type {GuideCity} from './walks.ts'
 
 export function useSavedTrip(slug:GuideCity){
+ const key=storageKey(slug)
  const [plan,set]=useState(()=>newPlan(slug))
  const [saved,remember]=useState<TripPlan>()
  const [error,fail]=useState(false)
- const key=storageKey(slug)
+ const {days,walkKey,allIds}=useMemo(()=>routeData(slug),[slug])
+ const [selected,setSelected]=useState(allIds)
+ const [stopError,failStops]=useState(false)
  useEffect(()=>{
+  let previous:TripPlan|undefined
   try{
-   const previous:unknown=JSON.parse(localStorage.getItem(key)||'null')
-   if(validPlan(previous)){set(previous);remember(previous)}
+   const value:unknown=JSON.parse(localStorage.getItem(key)||'null')
+   if(validPlan(value))previous=value
   }catch{}
- },[key])
+  set(previous??newPlan(slug))
+  remember(previous)
+  fail(false)
+  failStops(false)
+  setSelected(days.map(({stops},i)=>{
+   try{return selection(stops,JSON.parse(localStorage.getItem(walkKey(i))||'null'))}
+   catch{return allIds[i]}
+  }))
+ },[key,slug,allIds,days,walkKey])
+
+ // Walk selections persist independently of trip length and the saved budget.
+ function changeStops(i:number,ids:string[]){
+  setSelected(old=>old.map((prev,index)=>index===i?ids:prev))
+  try{localStorage.setItem(walkKey(i),JSON.stringify(ids));failStops(false)}
+  catch{failStops(true)}
+ }
  function change(patch:Partial<TripPlan>){
   set(p=>({...p,...patch}))
   fail(false)
@@ -20,7 +40,6 @@ export function useSavedTrip(slug:GuideCity){
  function save(){
   try{
    localStorage.setItem(key,JSON.stringify(plan))
-   if(slug==='madrid'||slug==='barcelona')localStorage.setItem(lastCity,slug)
    remember(plan);fail(false)
   }catch{fail(true)}
  }
@@ -28,5 +47,8 @@ export function useSavedTrip(slug:GuideCity){
   try{localStorage.removeItem(key);remember(undefined);fail(false)}
   catch{fail(true)}
  }
- return {plan,change,save,remove,saved,error,active:JSON.stringify(saved)===JSON.stringify(plan)}
+ return {plan,change,save,remove,saved,error,active:JSON.stringify(saved)===JSON.stringify(plan),
+  selected,changeStops,stopError}
 }
+
+export type SavedTrip=ReturnType<typeof useSavedTrip>

@@ -1,5 +1,5 @@
 import {useEffect,useRef,useState,type ReactNode} from 'react'
-import type {Stop} from '../model.ts'
+import {base,type Stop} from '../model.ts'
 import {duration} from '../itinerary.ts'
 import {directions} from './routes.ts'
 import {Icon} from './Icon.tsx'
@@ -53,6 +53,7 @@ export function Credits(){
      <li key={id}><a href={url} target="_blank" rel="noreferrer">{names[id]}</a> · {author} · <a href={'https://creativecommons.org/'+license+'/'} rel="noreferrer" target="_blank">{license.startsWith('publicdomain/mark')?'Общественное достояние':license.startsWith('publicdomain')?'CC0':'CC '+license.slice(9).replace('/',' ').toUpperCase()}</a></li>)}</ul>
     <p>Карта © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">участники OpenStreetMap</a> (ODbL).
      Данные <a href="https://openfreemap.org/" target="_blank" rel="noreferrer">OpenFreeMap</a> в формате <a href="https://openmaptiles.org/" target="_blank" rel="noreferrer">OpenMapTiles</a>. Оформление Further.</p>
+    <p>Контуры на обзорной карте взяты из Natural Earth через <a href={base+'assets/World-Atlas-LICENSE.txt'} target="_blank" rel="noreferrer">World Atlas</a>.</p>
    </div>
   </Dialog>}
  </>

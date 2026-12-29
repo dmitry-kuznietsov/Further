@@ -70,7 +70,11 @@ export function Search(){
   set({...initial,...saved,out,back:saved.back>=out?saved.back:day(35)>=out?day(35):out,
     from:airport(saved.from)?.code||'',to:airport(to)?.code||airport(saved.to)?.code||''})
   readySet(true)
-  if(to)history.replaceState(history.state,'',location.pathname+location.hash)
+  if(to){
+   const url=new URL(location.href)
+   url.searchParams.delete('to')
+   history.replaceState(history.state,'',url)
+  }
  },[])
  useEffect(()=>{if(ready)try{sessionStorage.setItem('further-flight',JSON.stringify(trip))}catch{}},[trip,ready])
  const run=(type:'wizz'|'ryanair')=>{

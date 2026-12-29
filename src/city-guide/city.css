@@ -294,3 +294,12 @@ footer .brand{margin-right:auto;font-size:1.48rem}
 @media(max-width:665px){
  #paris-guide .hero .cover{object-position:69% center;mask-image:linear-gradient(transparent,#000 9%)}
 }
+.city-location{background:var(--paper);border-radius:22px;margin-top:18px}
+.city-location summary{cursor:pointer;color:var(--ocean);font-weight:650;padding:19px var(--space)}
+.city-location>div{display:grid;grid-template-columns:minmax(200px,330px) minmax(0,1fr);align-items:center;gap:var(--space);padding:4px var(--space) var(--space)}
+.city-location p{color:var(--text);max-width:60ch;font-size:1.04rem;line-height:1.6}
+.city-location a{display:inline-block;margin-top:12px}
+.city-location svg{border-radius:16px;background:#d9f0fc;width:100%;max-width:380px}
+.city-location text{font-size:22px;font-weight:740;text-anchor:middle;fill:#133f5b;stroke:#fff;stroke-width:5;stroke-linejoin:round;paint-order:stroke}
+.city-location circle{fill:#df5038;stroke:#fff;stroke-width:4}
+@media(max-width:700px){.city-location>div{grid-template-columns:1fr}}

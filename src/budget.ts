@@ -44,4 +44,3 @@ export function estimate({prices,people,days}:TripPlan){
 
 export const tripCountry=(slug:GuideCity)=>cities.find(city=>city.slug===slug)!.country
 export const storageKey=(slug:GuideCity)=>'further-'+tripCountry(slug)+'-trip-'+slug
-export const lastCity='further-spain-last'

@@ -1,0 +1,27 @@
+#weather .section-head{flex-wrap:wrap}
+.season-card{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);gap:var(--space);align-items:center}
+.season-picture{display:block;width:100%;height:clamp(195px,18vw,265px);object-fit:cover;border-radius:20px}
+.season-tip h3{font-size:clamp(1.3rem,1.9vw,1.65rem);letter-spacing:-.03em;line-height:1.2}
+.season-tip p{font-size:1.05rem;line-height:1.55;text-wrap:pretty;margin:12px 0 18px;color:var(--text)}
+.season-tip .useful{gap:10px 22px;flex-wrap:wrap}
+.season-chart{padding-right:var(--space);border-right:1px solid var(--line);font-size:.94rem;color:var(--quiet)}
+.season-range,.season-ticks{display:flex;justify-content:space-between;align-items:center;gap:8px;font-variant-numeric:tabular-nums}
+.season-range{flex-wrap:wrap;color:var(--ink);font-weight:650;font-size:1.1rem;margin:16px 0 9px}
+.season-track{height:10px;border-radius:20px;background:var(--soft);position:relative;overflow:hidden}
+.season-track div{height:100%;position:absolute;background:var(--ocean);border-radius:20px;transition:width .34s,left .34s}
+#madrid-guide .season-track div{background:var(--accent)}
+.season-ticks{margin:8px 0 14px}
+@media(max-width:800px){
+ .season-card{grid-template-columns:minmax(0,1fr)}
+ .season-chart{padding:0 0 20px;border-right:none;border-bottom:1px solid var(--line)}
+ .season-tip p{font-size:1rem}
+ #quarter button{padding-inline:13px}
+}
+@media(max-width:665px){
+ #quarter{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;padding:4px;gap:0}
+ #quarter button{font-size:clamp(.8125rem,3.8vw,.92rem);padding:0 1px}
+ #weather .season-card{padding:16px;gap:18px}
+ .season-picture{height:clamp(160px,48vw,220px);border-radius:14px}
+ .season-range{font-size:1rem}
+}
+@media(prefers-reduced-motion:reduce){.season-track div{transition:none}}

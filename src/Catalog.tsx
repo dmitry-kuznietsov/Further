@@ -1,51 +1,116 @@
 import {useEffect,useRef,useState} from 'react'
-import {base,route,photo,type City,type Country} from './model.ts'
+import {catalogUrl,route,photo,type City} from './model.ts'
 import {cities} from './cities.ts'
 import {countries} from './countries.ts'
+import './catalog.css'
 
-export function Card({city,country}:{city?:City;country?:Country}) {
- const choices=country?cities.filter(c=>c.country===country.slug):[]
- const cover=city||choices[0], place=country||cover
- const detail=country?choices.map(c=>c.name).join(' · '):countries.find(c=>c.slug===cover.country)!.name+(cover.dayCount?' · до '+cover.dayCount+' дней':' · 1 день')
- return <a className={'travel-card tone-'+cover.tone} href={route(country?'countries':'cities',place.slug)}
-  aria-label={(country?'Открыть страну — ':'Открыть гид — ')+place.name}>
-   <img loading="lazy" src={photo(cover.slug)} alt={cover.alt}/>
-   <div><h3>{place.name}</h3>
-   <p>{country?country.intro:cover.description}</p><small>{detail}</small></div>
+const filters=[...countries].sort((a,b)=>a.name.localeCompare(b.name,'ru'))
+const topics=['Прогулки','Районы','Еда']
+const comparison:Record<string,string[]>={
+ barcelona:[
+  'Осмотрите Саграда Фамилия и Готический квартал. Закат встретьте на пляже Барселонета.',
+  'Из Эль-Борна легко дойти до порта и старого города. К домам Гауди ближе Эшампле.',
+  'Хлеб с помидорами и оливковым маслом, а к кофе — крема каталана с карамельной корочкой.'
+ ],
+ madrid:[
+  'Посмотрите картины Гойи в Прадо, обойдите пруд в Ретиро и поужинайте в Ла-Латине.',
+  'В Лас-Летрас удобно жить рядом с музеями. Для поздних ужинов в тапас-барах выбирайте Ла-Латину.',
+  'Чуррос с горячим шоколадом на завтрак, а у Пласа-Майор — багет с жареными кольцами кальмара.'
+ ]
+}
+
+function CityCard({city,detail}:{city:City;detail:string}){
+ const country=countries.find(c=>c.slug===city.country)!
+ return <a className={'travel-card tone-'+city.tone} href={route('cities',city.slug)} id={'city-'+city.slug}
+  aria-label={'Открыть гид — '+city.name} aria-describedby={'detail-'+city.slug+' meta-'+city.slug}>
+   <img loading="lazy" src={photo(city.slug)} alt={city.alt}/>
+   <div><h3>{city.name}</h3>
+    <p id={'detail-'+city.slug}>{detail}</p>
+    <small id={'meta-'+city.slug}>{country.name} · {city.dayCount?'1–'+city.dayCount+' дней':'1 день'}</small>
+   </div>
  </a>
 }
 
+function countryFromUrl(){
+ const url=new URL(location.href)
+ const country=url.searchParams.get('country')
+ const current=filters.find(c=>c.slug===country)
+ if(url.searchParams.has('view')||country!==null&&!current){
+  url.searchParams.delete('view')
+  if(!current)url.searchParams.delete('country')
+  history.replaceState(history.state,'',url)
+ }
+ return current?.slug??''
+}
+
 export function Catalog(){
- const [mode,choose]=useState('countries')
+ const [country,select]=useState('')
+ const [topic,choose]=useState(0)
+ const picker=useRef<HTMLSelectElement>(null)
+ const results=country?cities.filter(c=>c.country===country):cities
+ const compare=country==='spain'
+ const single=results.length===1
+ const count=results.length
  useEffect(()=>{
-  const restore=()=>{
-   const p=new URLSearchParams(location.search)
-   choose(p.get('view')==='cities'?'cities':'countries')
+  let frame=0
+  function restore(){
+   cancelAnimationFrame(frame)
+   select(countryFromUrl())
    const saved=history.state?.catalog
-   if(saved&&location.hash==='#destinations'){
-    requestAnimationFrame(()=>{const card=document.querySelector<HTMLAnchorElement>('a.travel-card[href="'+saved.path+'"]')
-      card?.focus({preventScroll:true});window.scrollTo({top:saved.y,behavior:'instant'})})
+   choose(saved?.topic??0)
+   if(saved?.card&&location.hash==='#destinations'){
+    frame=requestAnimationFrame(()=>{
+     const card=document.getElementById(saved.card)
+     if(!card)return
+     card.focus({preventScroll:true})
+     window.scrollTo({top:saved.y,behavior:'instant'})
+    })
    }
   }
-  restore();window.addEventListener('popstate',restore)
-  return ()=>window.removeEventListener('popstate',restore)
+  restore()
+  window.addEventListener('popstate',restore)
+  return ()=>{cancelAnimationFrame(frame);window.removeEventListener('popstate',restore)}
  },[])
  function filter(next:string){
-  choose(next)
-  history.replaceState(null,'',base+(next==='cities'?'?view=cities':'')+'#destinations')
+  if(next===country)return
+  history.pushState(null,'',catalogUrl(next||undefined))
+  select(next)
+  choose(0)
  }
- return <><div className="catalog-heading"><div><p className="eyebrow muted">КОЛЛЕКЦИЯ НАПРАВЛЕНИЙ</p>
-  <h2>Европа <em>на выходные.</em></h2>
-  <p>{mode==='countries'?'Выберите страну, чтобы сравнить города и найти маршрут для прогулки.':'Откройте город, чтобы собрать маршрут на день и выбрать аэропорт.'}</p>
- </div>
- <div role="group" aria-label="Что посмотреть" className="region-filters">{['countries','cities'].map(key=>
-  <button type="button" className={'filter'+(key===mode?' is-active':'')} aria-pressed={key===mode}
-   key={key} onClick={()=>filter(key)}>{key==='countries'?'Страны':'Города'} <span>{key==='countries'?countries.length:cities.length}</span></button>)}</div></div>
- <div className="travel-grid" onClick={e=>{
-  const card=(e.target as Element).closest('a')
-  if(!card||e.metaKey||e.ctrlKey||e.shiftKey)return
-  history.replaceState({catalog:{y:window.scrollY,path:card.getAttribute('href')}},'',base+(mode==='cities'?'?view=cities':'')+'#destinations')
- }}>{mode==='countries'?countries.map(c=><Card key={c.slug} country={c}/>):cities.map(c=><Card key={c.slug} city={c}/>)}</div></>
+ return <>
+  <div className="catalog-heading">
+   <div>
+    <p className="eyebrow muted" role="status">{country
+      ?(single?'1 город':count+' города')+' из '+cities.length
+      :cities.length+' городов · '+filters.length+' стран'}</p>
+    <h2 id="catalog-title">Города <em>Европы.</em></h2>
+   </div>
+   <div className="catalog-filters">
+    <label className="country-picker">
+     <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+      <circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/>
+     </svg>
+     <select ref={picker} aria-label="Страна" value={country} onChange={e=>filter(e.target.value)}>
+      <option value="">Все страны</option>
+      {filters.map(c=><option key={c.slug} value={c.slug}>{c.name}</option>)}
+     </select>
+    </label>
+    {country&&<button type="button" className="catalog-reset" onClick={()=>{filter('');picker.current?.focus()}}>Все страны</button>}
+   </div>
+  </div>
+  {compare&&<div className="compare-topics" role="group" aria-label="Сравнить Барселону и Мадрид">
+   {topics.map((name,i)=><button type="button" key={name} aria-pressed={i===topic}
+    onClick={()=>{choose(i);history.replaceState({...history.state,catalog:{topic:i}},'')}}>{name}</button>)}
+  </div>}
+  <div className={'travel-grid'+(compare?' compare-cities':single?' one-city':'')} aria-live={compare?'polite':undefined} onClick={e=>{
+   const card=(e.target as Element).closest('a')
+   if(!card||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.defaultPrevented)return
+   history.replaceState({...history.state,catalog:{y:window.scrollY,card:card.id,topic}},'',catalogUrl(country||undefined))
+  }}>
+   {results.map(city=><CityCard key={city.slug} city={city}
+    detail={compare?comparison[city.slug]?.[topic]??city.description:single?city.idea:city.description}/>)}
+  </div>
+ </>
 }
 
 export function Spotlight(){

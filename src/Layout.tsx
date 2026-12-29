@@ -1,5 +1,5 @@
 import {useEffect,useState} from 'react'
-import {base} from './model.ts'
+import {base,catalogUrl} from './model.ts'
 
 export function Theme(){
  const [dark,setDark]=useState(false)
@@ -20,7 +20,7 @@ export function Header({href}:{href:string}){
  <div className="header-actions"><div id="theme"><Theme/></div><a className="header-cta" href={href}>Найти рейс</a></div></header></>
 }
 export function Footer(){
- return <footer className="shell bottom"><Brand/><a href={base+'#destinations'}>Все направления</a>
+ return <footer className="shell bottom"><Brand/><a href={catalogUrl()}>Все города</a>
  <a href="https://www.wizzair.com/" rel="noopener noreferrer" target="_blank">Wizz Air</a>
  <a href="https://www.ryanair.com/" rel="noopener noreferrer" target="_blank">Ryanair</a>
  <a href="#top">Наверх ↑</a></footer>

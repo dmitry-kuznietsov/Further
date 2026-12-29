@@ -1,7 +1,9 @@
 import {useEffect,useRef,useState} from 'react'
-import {base} from '../model.ts'
+import {base,catalogUrl} from '../model.ts'
 import {Brand,ThemeControl} from '../GuideUI.tsx'
-import {Budget} from '../Budget.tsx'
+import {TripPlan,CityBudget} from './TripPlan.tsx'
+import {Seasons} from './Seasons.tsx'
+import {Location} from './Location.tsx'
 import {useSavedTrip} from '../useSavedTrip.ts'
 import {AirportOptions,FlightButton} from '../AirportOptions.tsx'
 import {transfers} from '../transfers.ts'
@@ -11,7 +13,7 @@ import {Walks} from './Walks.tsx'
 import {Credits} from './Details.tsx'
 
 function Header(){
- const {country,countryUrl,airports}=useGuide()
+ const {airports}=useGuide()
  const [open,menu]=useState(false)
  const header=useRef<HTMLElement>(null)
  useEffect(()=>{
@@ -25,8 +27,8 @@ function Header(){
  return <header ref={header} className="wrap top" id="top">
   <Brand/>
   <nav aria-label="Разделы путеводителя" id="menu" className={open?'open':''} onClick={()=>menu(false)}>
-   <a href={countryUrl}>{country.name}</a><a href="#route">Маршруты</a><a href="#districts">Где жить</a>
-   <a href="#food">Что попробовать</a><a href="#budget">Бюджет</a><a href="#airports">Транспорт</a>
+   <a href={catalogUrl()}>Все города</a><a href="#route">Маршруты</a><a href="#districts">Районы</a>
+   <a href="#food">Еда</a><a href="#budget">Бюджет</a><a href="#weather">Когда ехать</a><a href="#airports">Транспорт</a>
   </nav>
   <div className="top-tools"><ThemeControl/>
    <FlightButton codes={airports}/>
@@ -42,10 +44,10 @@ function Cover(){
  return <section className="hero" aria-labelledby="name">
   <img className="cover" src={image('cover')} alt={info.alt} fetchPriority="high" width="2172" height="724"/>
   <div className="hero-copy">
-   <a className="region" href={countryUrl}><span className={'flag '+country.code}/>{country.name} · {info.region}</a>
+   <a className="region" title={"Показать города · "+country.name} href={countryUrl}><span className={'flag '+country.code}/>{country.name} · {info.region}</a>
    <h1 id="name">{info.name}<span>.</span></h1>
    <p>{info.intro}</p>
-   <a className="pill hero-link" href="#route"><Icon id="map-icon"/>Собрать маршрут</a>
+   <a className="pill hero-link" href="#plan"><Icon id="map-icon"/>Собрать маршрут</a>
   </div>
  </section>
 }
@@ -69,13 +71,6 @@ function Story({id}:{id:keyof Guide['stories']}){
  </section>
 }
 
-function CityBudget(){
- const {slug,info}=useGuide()
- const {plan,change,active,save,error}=useSavedTrip(slug)
- return <Budget cityGuide name={info.name} slug={slug} plan={plan}
-  change={change} active={active} save={save} error={error}/>
-}
-
 function Airport(){
  const {info:{airport},airports}=useGuide()
  if(!airport)return <AirportOptions codes={airports}/>
@@ -96,16 +91,17 @@ function Airport(){
 }
 
 export function CityGuide({guide}:{guide:Guide}){
+ const trip=useSavedTrip(guide.slug)
  return <GuideContext.Provider value={guide}>
   <Symbols/><a href="#route" className="skip">Перейти к прогулкам</a><Header/>
   <main className="wrap" id="main">
-   <Cover/><Walks/>
+   <Cover/><TripPlan trip={trip}/><Walks trip={trip}/>
    <div className="section guide-pair"><Story id="districts"/><Story id="food"/></div>
-   <CityBudget/><Airport/>
+   <CityBudget trip={trip}/><Seasons/><Airport/><Location/>
   </main>
   <footer className="wrap">
    <a className="brand" href="#top"><img src={base+'assets/further-mark.svg'} width="34" height="34" alt=""/><span>Further<b>.</b></span></a>
-   <a href={guide.countryUrl}>Гид по {guide.country.guideName}</a><Credits/><a href="#top">Наверх</a>
+   <a href={catalogUrl()}>Все города</a><Credits/><a href="#top">Наверх</a>
   </footer>
  </GuideContext.Provider>
 }

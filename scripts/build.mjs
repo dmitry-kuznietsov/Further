@@ -4,7 +4,7 @@ import {dirname,join} from 'node:path'
 import {strict as assert} from 'node:assert'
 const base = '/Further/'
 const host = 'https://dmitry-kuznietsov.github.io'
-await build({build:{manifest:true, rollupOptions:{input:['src/main.tsx','src/spain-main.tsx','src/barcelona/main.tsx','src/madrid/main.tsx','src/rome/main.tsx','src/italy-main.tsx','src/lisbon/main.tsx','src/portugal-main.tsx','src/paris/main.tsx','src/france-main.tsx']}}})
+await build({build:{manifest:true, rollupOptions:{input:['src/main.tsx','src/barcelona/main.tsx','src/madrid/main.tsx','src/rome/main.tsx','src/lisbon/main.tsx','src/paris/main.tsx']}}})
 await build({build:{outDir:'.render',ssr:'src/server.tsx',rollupOptions:{output:{entryFileNames:'render.mjs'}}}})
 const {paths,render,redirects,images,entryFor} = await import('../.render/render.mjs')
 const manifest=JSON.parse(await readFile('dist/.vite/manifest.json','utf8'))
@@ -32,6 +32,11 @@ for(const path of paths){
   const html=render(path,base+main.file,[...css])
   assert.equal((html.match(/<h1[ >]/g)||[]).length,1,path)
   assert.ok(html.includes('<meta name="description"')&&!html.includes('undefined/'),path)
+  assert.ok(!html.includes('/countries/'),'Obsolete country link on '+path)
+  if(path!==base){
+    for(const id of ['plan','route','districts','food','weather','airports',...(entryFor(path)==='src/main.tsx'?[]:['budget'])])
+      assert.equal(html.split('id="'+id+'"').length,2,path+' #'+id)
+  }
   await put(path.slice(base.length)+'index.html',html)
   results.push(html)
 }
