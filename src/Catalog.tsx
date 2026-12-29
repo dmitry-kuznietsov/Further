@@ -1,8 +1,6 @@
-import {route,photo,type City} from './model.ts'
+import {route,photo,english,type City} from './model.ts'
 import {cities} from './cities.ts'
 import {countries} from './countries.ts'
-import {guides} from './guides.ts'
-import {countPlaces} from './GuideUI.tsx'
 import {postcardStats} from './postcard.ts'
 import {Stamp} from './Stamp.tsx'
 
@@ -13,7 +11,9 @@ const destinations=order.flatMap(country=>cities.filter(city=>city.country===cou
 function CityCard({city}:{city:City}){
  const {slug}=city
  const country=countries.find(c=>c.slug===city.country)!
- const stats=postcardStats(guides[slug])
+ const {firstWalk,dailyBudget}=postcardStats(slug)
+ const timeHint='На осмотр мест в первый день — '+firstWalk+' без учёта переходов.'
+ const budgetHint='Около '+dailyBudget+' € в день на человека при поездке вдвоём на 3 дня, без перелёта.'
  return <a className="travel-card postcard" href={route('cities',slug)} id={'city-'+slug} data-city={slug}
   aria-label={'Открыть гид — '+city.name} aria-describedby={'country-'+slug+' detail-'+slug+' meta-'+slug}>
   <div className="picture">
@@ -25,18 +25,20 @@ function CityCard({city}:{city:City}){
     <p id={'detail-'+slug}>{city.description}</p>
    </div>
   </div>
-  <div className="foot" id={'meta-'+slug}>
-   <span className="meta">
+  <span className="sr-only" id={'meta-'+slug}>{timeHint+' '+budgetHint}</span>
+  <div className="foot">
+   <span className="meta" title={timeHint}>
     <svg viewBox="0 0 24 24" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-     <circle cx="5" cy="18.5" r="2.6"/><circle cx="19" cy="5.5" r="2.6"/>
-     <path d="M7.6 18.5h9a3.25 3.25 0 0 0 0-6.5H7.4a3.25 3.25 0 1 1 0-6.5h9"/>
-    </svg>{stats.walks}
+     <circle cx="12" cy="12" r="9.5"/><path d="M12 6.5V12l3.5 2"/>
+    </svg>
+    <span><small>Первая прогулка</small>{firstWalk}</span>
    </span>
-   <span className="meta">
+   <span className="meta" title={budgetHint}>
     <svg viewBox="0 0 24 24" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-     <path d="M20 10c0 5-5.3 10.1-7.3 11.6a1.2 1.2 0 0 1-1.4 0C9.3 20.1 4 15 4 10a8 8 0 1 1 16 0Z"/>
-     <circle cx="12" cy="10" r="2.9"/>
-    </svg>{countPlaces(stats.places)}
+     <path d="M19 8V3.5H5.25a2.25 2.25 0 0 0 0 4.5H19a2 2 0 0 1 2 2v8.5a2 2 0 0 1-2 2H5.25A2.25 2.25 0 0 1 3 18.25V5.75"/>
+     <path d="M21 12h-4a2.25 2.25 0 0 0 0 4.5h4"/>
+    </svg>
+    <span><small>На человека</small>{english?'≈ €'+dailyBudget+'/day':'≈ '+dailyBudget+' €/день'}</span>
    </span>
    <span className="go" aria-hidden="true">
     <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">

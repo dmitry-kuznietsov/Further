@@ -5,6 +5,8 @@ import {cities} from '../src/cities.ts'
 import {countries} from '../src/countries.ts'
 import {guides} from '../src/guides.ts'
 import {postcardStats} from '../src/postcard.ts'
+import {newPlan} from '../src/budget.ts'
+import {duration} from '../src/itinerary.ts'
 import {catalogUrl,base,route} from '../src/model.ts'
 import {countryRedirects,redirects} from '../src/redirects.ts'
 
@@ -65,16 +67,19 @@ test('expanded guides keep the first route in saved order and add four walks',()
  }
 })
 
-test('city postcards reflect the number of walks and distinct stops in each guide',()=>{
- for(const city of cities){
-  const stats=postcardStats(guides[city.slug])
-  assert.deepEqual(stats,{walks:'5 прогулок',places:21},city.slug)
+test('city postcards show time to visit the first walk and a daily budget per traveler',()=>{
+ for(const {slug} of cities){
+  const {firstWalk,dailyBudget}=postcardStats(slug)
+  assert.equal(firstWalk,duration(guides[slug].days[0].stops),slug)
+  const {prices,days,people}=newPlan(slug)
+  assert.equal(days,3)
+  assert.equal(people,2)
+  const roomPerDay=prices.room*(days-1)/people/days
+  assert.equal(dailyBudget,Math.round(roomPerDay+prices.food+prices.transit+prices.sights),slug)
  }
 })
-test('repeat stops count once across walks and walk counts agree in Russian',()=>{
- const day={stops:[{id:'gate'},{id:'bridge'}]}
- for(const [n,word] of [[2,'прогулки'],[11,'прогулок'],[21,'прогулка']]){
-  const days=Array(n).fill(day)
-  assert.deepEqual(postcardStats({days}),{walks:n+' '+word,places:2})
- }
+test('postcard labels retain minutes and round the final daily estimate to whole euros',()=>{
+ assert.deepEqual(postcardStats('lisbon'),{firstWalk:'3 ч 5 мин',dailyBudget:164})
+ assert.deepEqual(postcardStats('prague'),{firstWalk:'4 ч 10 мин',dailyBudget:110})
+ assert.deepEqual(postcardStats('berlin'),{firstWalk:'3 ч 50 мин',dailyBudget:173})
 })

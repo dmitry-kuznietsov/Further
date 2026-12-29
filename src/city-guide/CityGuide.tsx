@@ -1,5 +1,6 @@
 import {useEffect,useRef,useState} from 'react'
-import {base,catalogUrl,squareCover} from '../model.ts'
+import {base,catalogUrl} from '../model.ts'
+import {LanguageSwitch} from '../LanguageSwitch.tsx'
 import {Brand,ThemeControl} from '../GuideUI.tsx'
 import {TripPlan,CityBudget} from './TripPlan.tsx'
 import {Seasons} from './Seasons.tsx'
@@ -13,7 +14,7 @@ import {Walks} from './Walks.tsx'
 import {Credits} from './Details.tsx'
 
 function Header(){
- const {airports}=useGuide()
+ const {airports,slug}=useGuide()
  const [open,menu]=useState(false)
  const header=useRef<HTMLElement>(null)
  useEffect(()=>{
@@ -30,7 +31,7 @@ function Header(){
    <a href={catalogUrl()}>Все города</a><a href="#route">Маршруты</a><a href="#districts">Районы</a>
    <a href="#food">Еда</a><a href="#budget">Бюджет</a><a href="#weather">Когда ехать</a><a href="#airports">Транспорт</a>
   </nav>
-  <div className="top-tools"><ThemeControl/>
+  <div className="top-tools"><LanguageSwitch slug={slug}/><ThemeControl/>
    <FlightButton codes={airports}/>
    <button id="burger" aria-controls="menu" aria-expanded={open} aria-label="Меню" onClick={()=>menu(!open)}>
     <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
@@ -40,10 +41,9 @@ function Header(){
 }
 
 function Cover(){
- const {info,image,country,slug}=useGuide()
- const square=squareCover(slug)
- return <section className={square?'hero square-cover':'hero'} aria-labelledby="name">
-  <img className="cover" src={image('cover')} alt={info.alt} fetchPriority="high" width={square?1024:2172} height={square?1024:724}/>
+ const {info,image,country}=useGuide()
+ return <section className="hero" aria-labelledby="name">
+  <img className="cover" src={image('cover')} alt={info.alt} fetchPriority="high" width="2172" height="724"/>
   <div className="hero-copy">
    <div className="region"><span className={'flag '+country.code}/>{country.name} · {info.region}</div>
    <h1 id="name">{info.name}<span>.</span></h1>

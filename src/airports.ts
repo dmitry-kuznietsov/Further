@@ -1,4 +1,5 @@
 import raw from "../airport-catalog.json" with {type:"json"}
+import {english,language} from './model.ts'
 const allowed=new Set('AL AT BY BE BA BG HR CZ DK EE FI FR DE GR HU IS IE IT XK LV LT LU MT MD ME NL MK NO PL PT RO RS SK SI ES SE CH UA GB'.split(' '))
 const excluded=new Set('FUE LPA ACE TFN TFS VDE MLN SPC GMZ FNC PXO'.split(' '))
 const ru=new Intl.DisplayNames(['ru'],{type:'region'})
@@ -15,13 +16,23 @@ const labels:Record<string,string>={
  SKG:'Салоники',VCE:'Венеция',NAP:'Неаполь',AGP:'Малага',VLC:'Валенсия',SVQ:'Севилья',KRK:'Краков',
  OSL:'Осло',ARN:'Стокгольм',HEL:'Хельсинки',BEG:'Белград',RIX:'Рига',TLL:'Таллин',VNO:'Вильнюс',ZAG:'Загреб'
 }
+const names:Record<string,string>={
+ FCO:'Rome — Fiumicino',CIA:'Rome — Ciampino',CDG:'Paris — Charles de Gaulle',ORY:'Paris — Orly',BVA:'Paris — Beauvais',
+ ATH:'Athens',VIE:'Vienna',PRG:'Prague',BUD:'Budapest',BER:'Berlin',MUC:'Munich',WAW:'Warsaw',OTP:'Bucharest — Otopeni',
+ BBU:'Bucharest — Băneasa',LHR:'London — Heathrow',LGW:'London — Gatwick',STN:'London — Stansted',LTN:'London — Luton',
+ LCY:'London City',SEN:'London — Southend',MXP:'Milan — Malpensa',LIN:'Milan — Linate',BGY:'Milan — Bergamo',
+ SOF:'Sofia',LIS:'Lisbon',BCN:'Barcelona',MAD:'Madrid',AMS:'Amsterdam',VAR:'Varna',BOJ:'Burgas',PDV:'Plovdiv',OPO:'Porto',
+ BRU:'Brussels',CRL:'Brussels — Charleroi',CPH:'Copenhagen',NCE:'Nice',DUB:'Dublin',GVA:'Geneva',ZRH:'Zurich',FRA:'Frankfurt',
+ HAM:'Hamburg',CGN:'Cologne',SKG:'Thessaloniki',VCE:'Venice',NAP:'Naples',AGP:'Málaga',VLC:'Valencia',SVQ:'Seville',KRK:'Kraków',
+ OSL:'Oslo',ARN:'Stockholm',HEL:'Helsinki',BEG:'Belgrade',RIX:'Riga',TLL:'Tallinn',VNO:'Vilnius',ZAG:'Zagreb'
+}
 const aliases:Record<string,string>={BVA:'Paris'}
 const groups:Record<string,string[]>={ROM:['FCO','CIA'],PAR:['CDG','ORY','BVA'],LON:['LHR','LGW','STN','LTN','LCY','SEN'],MIL:['MXP','BGY','LIN'],BUH:['OTP','BBU']}
 export const airports=(raw as [string,string,string,string,number][])
  .filter(([,iata,cc])=>allowed.has(cc)&&!excluded.has(iata))
  .map(([city,code,cc,title,rank])=>{
-  const name=labels[code]||city, country=ru.of(cc)||cc
-  return {code,name,country,cc,title,rank,match:normal([name,city,title,country,en.of(cc),aliases[code]].join(' '))}
+  const name=(english?names:labels)[code]||city, country=(english?en:ru).of(cc)||cc
+  return {code,name,country,cc,title,rank,match:normal([name,city,title,ru.of(cc),en.of(cc),names[code],labels[code],aliases[code]].join(' '))}
  })
 export function airport(code:string){return airports.find(a=>a.code===code)}
 export const label=(code:string)=>airport(code)?airport(code)!.name+' ('+code+')':''
@@ -29,7 +40,7 @@ export function lookup(value:string){
  const key=normal(value), group=groups[key.toUpperCase()]
  if(group)return group.map(airport).filter(a=>!!a)
  return airports.filter(a=>a.code.toLowerCase().startsWith(key)||a.match.includes(key))
-   .sort((a,b)=>Number(b.code.toLowerCase()===key)-Number(a.code.toLowerCase()===key)||Number(normal(b.name).startsWith(key))-Number(normal(a.name).startsWith(key))||b.rank-a.rank||a.name.localeCompare(b.name,'ru'))
+   .sort((a,b)=>Number(b.code.toLowerCase()===key)-Number(a.code.toLowerCase()===key)||Number(normal(b.name).startsWith(key))-Number(normal(a.name).startsWith(key))||b.rank-a.rank||a.name.localeCompare(b.name,language))
 }
 export const day=(delta=0)=>{const d=new Date();d.setDate(d.getDate()+delta);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
 export type Trip={from:string;to:string;out:string;back:string;round:boolean;adults:number}

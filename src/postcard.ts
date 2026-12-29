@@ -1,10 +1,17 @@
-import type {Stop} from './model.ts'
+import {estimate,newPlan} from './budget.ts'
+import {duration} from './itinerary.ts'
+import {walks,type GuideCity} from './walks.ts'
 
-const plural=new Intl.PluralRules('ru')
-const walkForms={one:'прогулка',few:'прогулки',many:'прогулок',other:'прогулок',zero:'прогулок',two:'прогулки'}
+function hasGuide(slug:string):slug is GuideCity{
+ return Object.hasOwn(walks,slug)
+}
 
-export function postcardStats(guide:{days:{stops:Stop[]}[]}){
- const walks=guide.days
- const places=new Set(walks.flatMap(day=>day.stops.map(stop=>stop.id)))
- return {walks:walks.length+' '+walkForms[plural.select(walks.length)],places:places.size}
+export function postcardStats(slug:string){
+ if(!hasGuide(slug))throw new Error('Missing guide for '+slug)
+ const plan=newPlan(slug)
+ const {each}=estimate(plan)
+ return {
+  firstWalk:duration(walks[slug][0].stops),
+  dailyBudget:Math.round(each/plan.days)
+ }
 }

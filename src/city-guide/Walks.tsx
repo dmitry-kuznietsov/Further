@@ -55,8 +55,8 @@ function MapBoard({list,focus,select}:MapProps){
 
 function Catalog({open}:{open:(p:Place)=>void}){
  const {all,image,categories,category}=useGuide()
- const [filter,set]=useState('Все')
- const results=all.filter(({stop})=>filter==='Все'||category[stop.id]===filter)
+ const [filter,set]=useState(categories[0])
+ const results=all.filter(({stop})=>filter===categories[0]||category[stop.id]===filter)
  return <div id="all">
   <div className="filterrow">
    <div id="filters" role="group" aria-label="Категории мест">

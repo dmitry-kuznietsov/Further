@@ -1,9 +1,9 @@
 import {useEffect,useState} from 'react'
-import {base} from './model.ts'
+import {base,english,home} from './model.ts'
 
 const placeForms={one:'место',few:'места',many:'мест',other:'мест',zero:'мест',two:'места'}
 const plural=new Intl.PluralRules('ru')
-export const countPlaces=(count:number)=>count+' '+placeForms[plural.select(count)]
+export const countPlaces=(count:number)=>english?count+(count===1?' place':' places'):count+' '+placeForms[plural.select(count)]
 
 export function ThemeControl(){
  const [dark,setDark]=useState(false)
@@ -20,5 +20,5 @@ export function ThemeControl(){
  </button>
 }
 export function Brand(){
- return <a className="brand" href={base} aria-label="Further, главная"><img src={base+'assets/further-mark.svg'} width="40" height="40" alt=""/><span>Further<b>.</b></span></a>
+ return <a className="brand" href={home} aria-label="Further, главная"><img src={base+'assets/further-mark.svg'} width="40" height="40" alt=""/><span>Further<b>.</b></span></a>
 }

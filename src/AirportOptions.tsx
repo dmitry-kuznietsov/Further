@@ -1,8 +1,8 @@
 import {useRef} from 'react'
-import {base} from './model.ts'
+import {home} from './model.ts'
 import {transfers} from './transfers.ts'
 
-export const flightLink=(code:string)=>base+'?to='+encodeURIComponent(code)+'#flight-search'
+export const flightLink=(code:string)=>home+'?to='+encodeURIComponent(code)+'#flight-search'
 
 type Props={codes:string[]}
 export function FlightButton({codes}:Props){

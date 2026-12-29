@@ -2,6 +2,8 @@ import type {ReactNode} from 'react'
 import {categories,estimate,lengths,newPlan,tripCountry,type Prices,type TripPlan} from './budget.ts'
 import type {GuideCity} from './walks.ts'
 
+import {english} from './model.ts'
+
 type Kind = keyof Prices
 const label:Record<Kind,string>={
  room:'Жильё',food:'Еда',transit:'Транспорт',sights:'Музеи и досуг',flight:'Перелёт'
@@ -11,8 +13,8 @@ const unit:Record<Kind,string>={
  sights:'в день на человека',flight:'туда и обратно на человека'
 }
 const plural=(n:number,single:string,pair:string,many:string)=>n+' '+(n===1?single:n<5?pair:many)
-const format=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2})
-export const euros=(v:number)=>format.format(v)+' €'
+const format=new Intl.NumberFormat(english?'en-IE':'ru-RU',{maximumFractionDigits:2})
+export const euros=(v:number)=>english?'€'+format.format(v):format.format(v)+' €'
 type Props={
  slug:GuideCity
  name:string
@@ -28,7 +30,7 @@ export function Budget({slug,name,plan,change,children}:Props){
  const source='https://www.budgetyourtrip.com/'+(slug==='prague'?'czech-republic':tripCountry(slug))+'/'+slug+(slug==='madrid'?'/':'')
  return <section className="section" id="budget" aria-labelledby="budgetTitle">
   <div className="section-head">
-   <h2 id="budgetTitle">Бюджет <span>поездки</span></h2>
+   <h2 id="budgetTitle">{english?'Trip':'Бюджет'} <span>поездки</span></h2>
    <div role="group" className="choices" aria-label="Количество дней для расчёта">
     {lengths.map(d=><button key={d} aria-pressed={days===d} onClick={()=>change({days:d})}>{d} {d===5?'дней':'дня'}</button>)}
    </div>
@@ -39,7 +41,7 @@ export function Budget({slug,name,plan,change,children}:Props){
      <div><h3>{name}</h3><span>{days} {days===5?'дней':'дня'} · {nightText} · {roomText}</span></div>
      <div className="people" role="group" aria-label="Число путешественников">
       <button aria-label="Уменьшить число путешественников" disabled={people===1} onClick={()=>change({people:people-1})}>−</button>
-      <strong>{plural(people,'человек','человека','человек')}</strong>
+      <strong>{english?people+(people===1?' guest':' guests'):plural(people,'человек','человека','человек')}</strong>
       <button aria-label="Увеличить число путешественников" disabled={people===8} onClick={()=>change({people:people+1})}>+</button>
      </div>
     </div>

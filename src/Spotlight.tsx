@@ -2,13 +2,6 @@ import {useEffect,useRef,useState} from 'react'
 import {route,photo} from './model.ts'
 import {cities} from './cities.ts'
 
-const panoramas:Record<string,string>={
- rome:'Колизей в вечернем свете',
- lisbon:'Жёлтый трамвай на улице Лиссабона',
- paris:'Эйфелева башня в лучах закатного солнца',
- barcelona:'Вид на Барселону из парка Гуэль'
-}
-
 export function Spotlight(){
  const [pos,select]=useState(0),[paused,pause]=useState(false),[visible,show]=useState(false)
  const container=useRef<HTMLElement>(null),rail=useRef<HTMLDivElement>(null)
@@ -30,8 +23,8 @@ export function Spotlight(){
  },[pos,paused])
  return <section className="spotlight shell" aria-label="Идеи для поездки" ref={container}>
   <picture className="spotlight-image" data-city={item.slug}>
-   {panoramas[item.slug]&&<source media="(min-width: 761px)" srcSet={photo('banners/'+item.slug)}/>}
-   <img src={photo(item.slug)} alt={panoramas[item.slug]??item.alt} loading="lazy"/>
+   <source media="(min-width: 761px)" srcSet={photo('banners/'+item.slug)}/>
+   <img src={photo(item.slug)} alt={item.alt} loading="lazy"/>
   </picture>
   <div className="spotlight-shade"></div><div className="spotlight-inner">
    <div className="spotlight-top"><span className="spotlight-kicker"><i/>ИДЕЯ ДЛЯ ПОЕЗДКИ</span><span className="spotlight-meta">

@@ -1,5 +1,6 @@
+import {LanguageSwitch} from './LanguageSwitch.tsx'
 import {useEffect,useState} from 'react'
-import {base,catalogUrl} from './model.ts'
+import {base,catalogUrl,home} from './model.ts'
 
 export function Theme(){
  const [dark,setDark]=useState(false)
@@ -12,12 +13,12 @@ export function Theme(){
    setDark(!dark)
   }}><span className="theme-toggle-icon"/><span className="theme-toggle-text">{dark?'Светлая тема':'Тёмная тема'}</span></button>
 }
-export function Brand(){return <a className="brand" href={base} aria-label="Further — на главную"><img className="brand-mark" alt="" src={base+'assets/further-mark.svg'}/><span>Further<span className="brand-dot">.</span></span></a>}
+export function Brand(){return <a className="brand" href={home} aria-label="Further — на главную"><img className="brand-mark" alt="" src={base+'assets/further-mark.svg'}/><span>Further<span className="brand-dot">.</span></span></a>}
 export function Header({href}:{href:string}){
  return <><div className="home-reading-progress" aria-hidden="true"><span id="home-reading-progress-bar"/></div>
  <a className="skip-link" href="#main">К содержимому</a>
  <header className="site-header shell" id="top"><Brand/>
- <div className="header-actions"><div id="theme"><Theme/></div><a className="header-cta" href={href}>Найти рейс</a></div></header></>
+ <div className="header-actions"><div id="language"><LanguageSwitch/></div><div id="theme"><Theme/></div><a className="header-cta" href={href}>Найти рейс</a></div></header></>
 }
 export function Footer(){
  return <footer className="shell bottom"><Brand/><a href={catalogUrl()}>Все города</a>

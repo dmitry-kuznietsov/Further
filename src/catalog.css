@@ -38,6 +38,13 @@
  .spotlight-image[data-city=lisbon]{--slide:57% 50%}
  .spotlight-image[data-city=paris]{--slide:57% 50%}
  .spotlight-image[data-city=barcelona]{--slide:88% 50%}
+ .spotlight-image[data-city=athens]{--slide:74% 50%}
+ .spotlight-image[data-city=amsterdam]{--slide:60% 50%}
+ .spotlight-image[data-city=vienna]{--slide:80% 50%}
+ .spotlight-image[data-city=prague]{--slide:72% 50%}
+ .spotlight-image[data-city=budapest]{--slide:80% 50%}
+ .spotlight-image[data-city=berlin]{--slide:73% 50%}
+ .spotlight-image[data-city=madrid]{--slide:74% 33%}
 }
 
 .postcard{position:relative;display:block;background:var(--paper);color:var(--type);border-radius:7cqw;overflow:hidden;isolation:isolate;box-shadow:0 12px 32px -11px #1f466933,0 1px 3px #1d334811}
@@ -64,12 +71,17 @@
 .postcard h3{font-size:12.1cqw;line-height:1.07;font-weight:810;letter-spacing:-.06em;margin:0 0 2cqw}
 .postcard h3 b{color:var(--dot)}
 .postcard p{margin:0;font-size:4.25cqw;letter-spacing:-.017em;font-weight:520;line-height:1.36}
-.postcard .foot{display:flex;align-items:center;gap:4.3cqw;padding:4cqw 5.2cqw 4cqw 6cqw}
-.postcard .meta{display:flex;align-items:center;gap:1.7cqw;font-size:max(11px,3.7cqw);line-height:1.3;letter-spacing:-.025em;font-weight:670;white-space:nowrap}
-.postcard .meta svg{width:5.55cqw;height:5.55cqw;stroke:var(--icon)}
-.postcard .meta+.meta{border-left:1px solid #8398a76b;padding-left:4cqw}
-.postcard .go{margin-left:auto;display:grid;place-items:center;width:11.2cqw;height:11.2cqw;background:var(--arrow);border-radius:50%;color:#fff}
+.postcard .foot{display:flex;align-items:center;gap:3.3cqw;padding:4cqw 5.2cqw 4cqw 6cqw}
+.postcard .meta{display:flex;align-items:center;gap:1.75cqw;font-size:max(12px,4cqw);line-height:1.18;letter-spacing:-.025em;font-weight:700;white-space:nowrap}
+.postcard .meta small{display:block;margin-bottom:.6cqw;font-size:max(10px,3.2cqw);font-weight:550;letter-spacing:-.015em}
+.postcard .meta svg{flex:none;width:5.7cqw;height:5.7cqw;stroke:var(--icon)}
+.postcard .meta+.meta{border-left:1px solid #8398a76b;padding-left:3.3cqw}
+.postcard .go{flex:none;margin-left:auto;display:grid;place-items:center;width:11.2cqw;height:11.2cqw;background:var(--arrow);border-radius:50%;color:#fff}
 .postcard .go svg{width:6.1cqw;height:6.1cqw}
+@container(max-width:330px){
+ .postcard .foot{gap:2.4cqw;padding-left:5cqw}
+ .postcard .meta+.meta{padding-left:2.4cqw}
+}
 html[data-theme=dark] .postcard{background:var(--night);color:#f4f7fa}
 html[data-theme=dark] .postcard .meta svg{stroke:var(--glow)}
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){

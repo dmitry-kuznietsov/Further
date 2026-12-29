@@ -3,7 +3,7 @@ import type {City} from './model.ts'
 export const cities:City[] = [
   {"slug":"rome","dayCount":5,"name":"Рим","to":"Рим","country":"italy","code":"ROM","alt":"Рим на закате","description":"От Колизея к улочкам Трастевере","idea":"Трастевере и Колизей","airports":["FCO","CIA"]},
   {"slug":"lisbon","dayCount":5,"name":"Лиссабон","to":"Лиссабон","country":"portugal","code":"LIS","alt":"Жёлтый трамвай на улице Лиссабона","description":"Трамваи и закаты над Тежу","idea":"Алфама и Белен","airports":["LIS"]},
-  {"slug":"paris","dayCount":5,"name":"Париж","to":"Париж","country":"france","code":"PAR","alt":"Парижская улица и Эйфелева башня","description":"По набережным Сены и Монмартру","idea":"Маре и Монмартр","airports":["CDG","ORY","BVA"]},
+  {"slug":"paris","dayCount":5,"name":"Париж","to":"Париж","country":"france","code":"PAR","alt":"Эйфелева башня в Париже","description":"По набережным Сены и Монмартру","idea":"Маре и Монмартр","airports":["CDG","ORY","BVA"]},
   {"slug":"barcelona","name":"Барселона","to":"Барселону","country":"spain","dayCount":5,"code":"BCN","alt":"Мозаика парка Гуэль в Барселоне","description":"От мозаик Гауди к морю","idea":"Парк Гуэль и Готический квартал","airports":["BCN"]},
   {"slug":"athens","dayCount":5,"name":"Афины","to":"Афины","country":"greece","code":"ATH","alt":"Акрополь над Афинами вечером","description":"С Акрополя в переулки Плаки","idea":"Акрополь и Плака","airports":["ATH"]},
   {"slug":"amsterdam","dayCount":5,"name":"Амстердам","to":"Амстердам","country":"netherlands","code":"AMS","alt":"Каналы и старинные дома Амстердама","description":"Вдоль каналов к Девяти улицам","idea":"Йордан и музейный квартал","airports":["AMS"]},

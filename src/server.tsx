@@ -1,6 +1,6 @@
 import {renderToString} from 'react-dom/server'
 import {StaticRouter,Route,Routes} from 'react-router'
-import {base,photo,site,route,coverPath} from './model.ts'
+import {base,home,language,photo,site,route,coverPath} from './model.ts'
 import {cities} from './cities.ts'
 import {countries} from './countries.ts'
 import {Header,Footer} from './Layout.tsx'
@@ -20,7 +20,7 @@ import {budapest} from './budapest/guide.ts'
 import {berlin} from './berlin/guide.ts'
 export {coverPath}
 
-export const paths=[base,...cities.map(c=>route('cities',c.slug))]
+export const paths=[home,...cities.map(c=>route('cities',c.slug))]
 export const images=[...cities.map(c=>c.slug+'.webp'),...countries.map(c=>c.slug==='spain'?'iberia.svg':c.slug+'-map.svg'),'World-Atlas-LICENSE.txt','Onest-LICENSE.txt']
 const guides=new Map([barcelona,madrid,rome,lisbon,paris,athens,amsterdam,vienna,prague,budapest,berlin].map(guide=>[route('cities',guide.slug),guide]))
 export function entryFor(path:string){
@@ -31,21 +31,25 @@ export function entryFor(path:string){
 export function render(path:string,js:string,styles:string[]=[]) {
  if(!paths.includes(path))throw new Error('Unknown route '+path)
  const guide=guides.get(path)
- if(path!==base&&!guide)throw new Error('Missing guide '+path)
+ if(path!==home&&!guide)throw new Error('Missing guide '+path)
  const title=guide?guide.info.name+' на 1–5 дней · '+guide.country.name+' — Further':'Further — города Европы и прогулки с картой'
  const description=guide?guide.info.name+' за 1–5 дней. Пять прогулок с картами, 21 место, районы, кухня, погода, бюджет и дорога из аэропорта.':
   'Выберите город в Европе, составьте план прогулки и найдите рейс на сайте авиакомпании.'
- const body=guide?renderToString(<div id={guide.slug+'-guide'}><CityGuide guide={guide}/></div>):renderToString(<StaticRouter location={path} basename={base}>
+ const body=guide?renderToString(<div id={guide.slug+'-guide'}><CityGuide guide={guide}/></div>):renderToString(<StaticRouter location={path} basename={home}>
    <Header href="#flight-search"/><main id="main"><Routes>
     <Route path="/" element={<Home/>}/>
    </Routes></main><Footer/>
  </StaticRouter>)
  const canonical=site+path.slice(base.length)
+ const suffix=path.slice(home.length)
  const cover=guide?coverPath(guide.slug):'hero-mountains-green'
  return `<!doctype html>
-<html lang="ru" data-theme="light"><head>
+<html lang="${language}" data-theme="light"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title}</title><meta name="description" content="${description}">
+<link rel="alternate" hreflang="ru" href="${site+suffix}">
+<link rel="alternate" hreflang="en" href="${site+'en/'+suffix}">
+<link rel="alternate" hreflang="x-default" href="${site+suffix}">
 <link rel="canonical" href="${canonical}"><meta property="og:url" content="${canonical}">
 <meta property="og:title" content="${title}"><meta property="og:description" content="${description}">
 <meta property="og:image" content="${new URL(photo(cover),site)}">

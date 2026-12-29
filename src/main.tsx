@@ -1,4 +1,5 @@
 import {hydrateRoot} from 'react-dom/client'
+import {LanguageSwitch} from './LanguageSwitch.tsx'
 import {Theme} from './Layout.tsx'
 import {Spotlight} from './Spotlight.tsx'
 import {initCatalog} from './catalogNavigation.ts'
@@ -6,6 +7,7 @@ import './catalog.css'
 import './base.css'
 import './design.css'
 
+hydrateRoot(document.getElementById('language')!,<LanguageSwitch/>)
 hydrateRoot(document.getElementById('theme')!,<Theme/>)
 const catalog=document.getElementById('destinations')
 if(catalog){
