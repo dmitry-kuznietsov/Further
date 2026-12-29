@@ -39,12 +39,17 @@ for(const path of paths){
     assert.deepEqual(cards.map(([,href])=>href).sort(),paths.filter(p=>p!==base).sort(),'A postcard for every guide')
     const stamps=new Set()
     for(const [,href,card] of cards){
+      const slug=href.split('/').at(-2)
+      assert.ok(card.includes('src="'+base+'assets/'+slug+'.webp"'),'Missing city photo for '+href)
       const icon=card.match(/<svg class="stamp".*?<g [^>]+>(.+?)<\/g>/s)?.[1]
       assert.ok(icon&&!stamps.has(icon),'Missing or duplicate stamp on '+href)
       stamps.add(icon)
     }
   }else assert.ok(html.includes('id="quarter"')&&html.includes('class="season-track"'),path+' quarterly temperatures')
   if(path!==base){
+    const slug=path.split('/').at(-2)
+    const cover=base+'assets/'+(entryFor(path)==='src/main.tsx'?'postcards/'+slug:slug+'/cover')+'.webp'
+    assert.ok(html.includes('src="'+cover+'"')&&html.includes('property="og:image" content="'+host+cover+'"'),'Missing guide illustration on '+path)
     for(const id of ['plan','route','districts','food','weather','airports',...(entryFor(path)==='src/main.tsx'?[]:['budget'])])
       assert.equal(html.split('id="'+id+'"').length,2,path+' #'+id)
   }

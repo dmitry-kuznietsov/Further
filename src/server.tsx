@@ -38,13 +38,14 @@ export function render(path:string,js:string,styles:string[]=[]) {
    </Routes></main><Footer/>
  </StaticRouter>)
  const canonical=site+path.slice(base.length)
+ const cover=guide?guide.slug+'/cover':city?'postcards/'+city.slug:'hero-mountains-green'
  return `<!doctype html>
 <html lang="ru" data-theme="light"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title}</title><meta name="description" content="${description}">
 <link rel="canonical" href="${canonical}"><meta property="og:url" content="${canonical}">
 <meta property="og:title" content="${title}"><meta property="og:description" content="${description}">
-<meta property="og:image" content="${new URL(photo(guide?guide.slug+'/cover':city?.slug||'hero-mountains-green'),site)}">
+<meta property="og:image" content="${new URL(photo(cover),site)}">
 <link rel="icon" href="${base}favicon-further.svg">
 ${styles.map(css=>'<link rel="stylesheet" href="'+css+'">').join('')}
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('dalshe-theme')==='dark'?'dark':'light'}catch{}</script>

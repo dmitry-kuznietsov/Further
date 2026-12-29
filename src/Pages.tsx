@@ -21,7 +21,7 @@ export function CityPage({city,country}:{city:City;country:Country}){
  const weather=shortWeather(city.name,centralWeather[city.slug]??westWeather[city.slug])
  const config=JSON.stringify({slug:city.slug,stops:guide.stops,weather}).replaceAll('<','\\u003c')
  return <div className="shell inner"><Crumbs country={country} city={city}/>
-  <section className="guide-head"><img src={photo(city.slug)} alt={city.alt}/>
+  <section className="guide-head"><img src={photo('postcards/'+city.slug)} alt="" fetchPriority="high"/>
    <div><p className="eyebrow muted">{country.name} · ОДИН ДЕНЬ</p><h1>{city.name}<em>.</em></h1>
     <p className="intro">{guide.lead}</p>
     <div className="quick"><a className="header-cta" href="#route">Собрать прогулку</a><a href="#weather">Когда ехать</a><a href="#airports">Как добраться</a></div></div>

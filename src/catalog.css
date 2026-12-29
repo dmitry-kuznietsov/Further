@@ -19,23 +19,24 @@
  .travel-grid li{width:min(100%,460px)}
 }
 
-/* The focal point is measured across the panoramic cover of each full guide. */
-#city-rome{--focal:87% 37%;--ink-rgb:61 34 31;--paper:#fff1e6;--type:#593229;--icon:#a64d30;--arrow:#d75a37;--dot:#ff9667;--stamp:#ffb37d;--night:#3c2927;--glow:#ffb28b}
-#city-lisbon{--focal:93% 37%;--ink-rgb:0 47 57;--paper:#eafaf6;--type:#113e45;--icon:#007a77;--arrow:#009990;--dot:#ffca44;--stamp:#ffe68a;--night:#153739;--glow:#78e3cf}
-#city-paris{--focal:87% 37%;--ink-rgb:47 28 57;--paper:#fff1f4;--type:#4f2c42;--icon:#ab4164;--arrow:#df5277;--dot:#ff97af;--stamp:#ffb7cc;--night:#3a2735;--glow:#ffafbf}
-#city-barcelona{--focal:86% 37%;--ink-rgb:4 31 56;--paper:#fffaf0;--type:#163952;--icon:#047c9c;--arrow:#ff634d;--dot:#ff7356;--stamp:#ffda59;--night:#1d3043;--glow:#7ed9f3}
-#city-madrid{--focal:90% 37%;--ink-rgb:24 31 74;--paper:#f0f1ff;--type:#2b3562;--icon:#4b54aa;--arrow:#6164d1;--dot:#ffb55d;--stamp:#b9c9ff;--night:#272c4b;--glow:#b0bbff}
-#city-athens{--ink-rgb:4 47 85;--paper:#eaf6ff;--type:#123c64;--icon:#146db5;--arrow:#2183dc;--dot:#70ceff;--stamp:#a4e1ff;--night:#162f4d;--glow:#83cbff}
-#city-amsterdam{--ink-rgb:52 35 51;--paper:#fff3e1;--type:#573724;--icon:#ae5214;--arrow:#ed781d;--dot:#ff983d;--stamp:#ffc177;--night:#3d2c25;--glow:#ffc180}
-#city-vienna{--focal:50% 37%;--ink-rgb:13 49 47;--paper:#ebf9f1;--type:#16463e;--icon:#147865;--arrow:#208d73;--dot:#ffada2;--stamp:#92ebcb;--night:#18362e;--glow:#91e6c6}
-#city-prague{--ink-rgb:42 30 72;--paper:#f5efff;--type:#412f63;--icon:#7650ad;--arrow:#8954c2;--dot:#c6a5ff;--stamp:#d3baff;--night:#322647;--glow:#d2baff}
-#city-budapest{--focal:50% 25%;--ink-rgb:64 22 41;--paper:#ffedf1;--type:#592439;--icon:#a42e48;--arrow:#c53254;--dot:#ffa27c;--stamp:#ff9991;--night:#412334;--glow:#ffa69e}
-#city-berlin{--ink-rgb:14 44 38;--paper:#f2fae4;--type:#28452c;--icon:#40752b;--arrow:#56982c;--dot:#c7ef69;--stamp:#c5ed76;--night:#243829;--glow:#c4e888}
+/* Cards and thumbnails share --focal. The wider carousel has a separate crop.
+   Portrait photos use a narrower frame on desktop to show more of the landmark. */
+[data-city=rome]{--slide:50% 9%;--frame:66%;--focal:50% 3%;--ink-rgb:61 34 31;--paper:#fff1e6;--type:#593229;--icon:#a64d30;--arrow:#d75a37;--dot:#ff9667;--stamp:#ffb37d;--night:#3c2927;--glow:#ffb28b}
+[data-city=lisbon]{--slide:50% 77%;--frame:66%;--focal:50% 94%;--ink-rgb:0 47 57;--paper:#eafaf6;--type:#113e45;--icon:#007a77;--arrow:#009990;--dot:#ffca44;--stamp:#ffe68a;--night:#153739;--glow:#78e3cf}
+[data-city=paris]{--slide:50% 13%;--frame:66%;--focal:50% 9%;--ink-rgb:47 28 57;--paper:#fff1f4;--type:#4f2c42;--icon:#ab4164;--arrow:#df5277;--dot:#ff97af;--stamp:#ffb7cc;--night:#3a2735;--glow:#ffafbf}
+[data-city=barcelona]{--slide:50% 24%;--frame:66%;--focal:50% 23%;--ink-rgb:4 31 56;--paper:#fffaf0;--type:#163952;--icon:#047c9c;--arrow:#ff634d;--dot:#ff7356;--stamp:#ffda59;--night:#1d3043;--glow:#7ed9f3}
+[data-city=madrid]{--slide:17% 0%;--focal:6% 50%;--ink-rgb:24 31 74;--paper:#f0f1ff;--type:#2b3562;--icon:#4b54aa;--arrow:#6164d1;--dot:#ffb55d;--stamp:#b9c9ff;--night:#272c4b;--glow:#b0bbff}
+[data-city=athens]{--slide:50% 25%;--frame:66%;--focal:50% 12%;--ink-rgb:4 47 85;--paper:#eaf6ff;--type:#123c64;--icon:#146db5;--arrow:#2183dc;--dot:#70ceff;--stamp:#a4e1ff;--night:#162f4d;--glow:#83cbff}
+[data-city=amsterdam]{--slide:46% 11%;--focal:31% 50%;--ink-rgb:52 35 51;--paper:#fff3e1;--type:#573724;--icon:#ae5214;--arrow:#ed781d;--dot:#ff983d;--stamp:#ffc177;--night:#3d2c25;--glow:#ffc180}
+[data-city=vienna]{--slide:50% 24%;--ink-rgb:13 49 47;--paper:#ebf9f1;--type:#16463e;--icon:#147865;--arrow:#208d73;--dot:#ffada2;--stamp:#92ebcb;--night:#18362e;--glow:#91e6c6}
+[data-city=prague]{--slide:6% 0%;--focal:95% 50%;--ink-rgb:42 30 72;--paper:#f5efff;--type:#412f63;--icon:#7650ad;--arrow:#8954c2;--dot:#c6a5ff;--stamp:#d3baff;--night:#322647;--glow:#d2baff}
+[data-city=budapest]{--slide:71% 6%;--focal:87% 50%;--ink-rgb:64 22 41;--paper:#ffedf1;--type:#592439;--icon:#a42e48;--arrow:#c53254;--dot:#ffa27c;--stamp:#ff9991;--night:#412334;--glow:#ffa69e}
+[data-city=berlin]{--slide:29% 10%;--focal:12% 50%;--ink-rgb:14 44 38;--paper:#f2fae4;--type:#28452c;--icon:#40752b;--arrow:#56982c;--dot:#c7ef69;--stamp:#c5ed76;--night:#243829;--glow:#c4e888}
 
 .postcard{position:relative;display:block;background:var(--paper);color:var(--type);border-radius:7cqw;overflow:hidden;isolation:isolate;box-shadow:0 12px 32px -11px #1f466933,0 1px 3px #1d334811}
 .postcard:focus-visible{outline:3px solid #007ca6;outline-offset:6px}
 .postcard .picture{position:relative;isolation:isolate;height:92cqw;overflow:hidden;background:rgb(var(--ink-rgb));color:#fff;display:flex;align-items:flex-end}
-.postcard .picture img,.postcard .picture:after{position:absolute;inset:0;width:100%;height:100%;z-index:-1;object-fit:cover;object-position:var(--focal,50% 0%)}
+.postcard .picture img,.postcard .picture:after{position:absolute;inset:0;width:100%;height:100%;z-index:-1;object-fit:cover;object-position:var(--focal,center)}
 .postcard .picture:after{content:"";background:linear-gradient(to bottom,transparent 35%,rgba(0,40,67,.04) 44%,rgb(var(--ink-rgb)/.78) 84%,rgb(var(--ink-rgb)/.93))}
 .postcard .tag{display:flex;align-items:center;gap:2cqw;position:absolute;top:5.25cqw;left:5.4cqw;padding:1.75cqw 3.2cqw 1.75cqw 2.45cqw;line-height:1.2;background:#fffdf6;color:#153957;font-size:max(11px,3.26cqw);font-weight:720;border-radius:100px;box-shadow:0 2px 6px #102e4215}
 .postcard .flag{position:relative;overflow:hidden;width:5.3cqw;height:3.65cqw;border-radius:.9cqw;box-shadow:0 0 0 1px #4618180c}

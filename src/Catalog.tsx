@@ -13,13 +13,11 @@ const destinations=order.flatMap(country=>cities.filter(city=>city.country===cou
 function CityCard({city}:{city:City}){
  const {slug}=city
  const country=countries.find(c=>c.slug===city.country)!
- const guide=guides[slug]
- const stats=postcardStats(guide)
- const cover=photo(guide.days?slug+'/cover':'postcards/'+slug)
- return <a className="travel-card postcard" href={route('cities',slug)} id={'city-'+slug}
+ const stats=postcardStats(guides[slug])
+ return <a className="travel-card postcard" href={route('cities',slug)} id={'city-'+slug} data-city={slug}
   aria-label={'Открыть гид — '+city.name} aria-describedby={'country-'+slug+' detail-'+slug+' meta-'+slug}>
   <div className="picture">
-   <img loading="lazy" decoding="async" src={cover} alt=""/>
+   <img loading="lazy" decoding="async" src={photo(slug)} alt=""/>
    <span className="tag" id={'country-'+slug}><i className={'flag flag-'+country.code} aria-hidden="true"/>{country.name}</span>
    <Stamp city={city}/>
    <div className="title">

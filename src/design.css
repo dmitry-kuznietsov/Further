@@ -25,7 +25,7 @@
 .tips{margin:48px 0;padding:32px;border:1px solid var(--line);background:var(--surface);border-radius:26px;grid-template-columns:1fr 1fr}
 .tips p{margin-bottom:0}
 .guide-head{align-items:center;grid-template-columns:1fr 1fr}
-.guide-head>img{width:100%;height:clamp(350px,38vw,505px);border-radius:29px;object-fit:cover}
+.guide-head>img{min-width:0;width:100%;height:clamp(350px,38vw,505px);border-radius:29px;object-fit:cover;object-position:center top}
 .inner .header-cta{font-size:15px;height:48px}
 .inner #airports{margin-top:50px}
 @media(max-width:1000px){
@@ -35,7 +35,7 @@
  .guide-head,.tips{grid-template-columns:minmax(0,1fr)}
  .bottom{gap:15px;font-size:13px}.bottom .brand{width:100%}
  .crumbs{font-size:14px;gap:8px;padding:15px 0 22px}
- .guide-head>img{height:245px;border-radius:20px}
+ .guide-head>img{height:auto;aspect-ratio:5/4;border-radius:20px}
  .inner h1{font-size:clamp(40px,10vw,62px)}
  .tips{padding:22px;margin:34px 0;gap:25px}
  .inner .intro{font-size:17px!important}
