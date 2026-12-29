@@ -30,14 +30,14 @@ import {munich} from './cities/munich/guide.ts'
 export {coverPath}
 
 export const paths=[home,...cities.map(c=>route('cities',c.slug))]
-export const images=[...cities.map(c=>c.slug+'.webp'),...countries.map(c=>c.slug==='spain'?'iberia.svg':c.slug+'-map.svg'),'World-Atlas-LICENSE.txt','Onest-LICENSE.txt']
+export const images=[...cities.map(c=>c.slug+'.webp'),...countries.map(c=>c.slug==='spain'?'iberia.svg':c.slug+'-map.svg'),'World-Atlas-LICENSE.txt','Inter-LICENSE.txt','Montserrat-LICENSE.txt','Onest-LICENSE.txt']
 const guides=new Map([barcelona,madrid,rome,lisbon,paris,athens,amsterdam,vienna,prague,budapest,berlin,london,venice,milan,copenhagen,porto,stockholm,krakow,florence,munich].map(guide=>[route('cities',guide.slug),guide]))
 export function entryFor(path:string){
  const guide=guides.get(path)
  return guide?'src/cities/'+guide.slug+'/main.tsx':'src/main.tsx'
 }
 
-export function render(path:string,js:string,styles:string[]=[]) {
+export function render(path:string,js:string,styles:string[]=[base+'src/styles/fonts.css']) {
  if(!paths.includes(path))throw new Error('Unknown route '+path)
  const guide=guides.get(path)
  if(path!==home&&!guide)throw new Error('Missing guide '+path)

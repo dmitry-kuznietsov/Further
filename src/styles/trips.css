@@ -9,7 +9,7 @@
 .travel-grid li:has(.favourite) .tag{left:calc(7cqw + clamp(34px,10.6cqw,48px));top:4.7cqw;min-height:clamp(34px,10.6cqw,48px)}
 #trips:not(:empty){border-radius:30px;background:var(--surface);padding:clamp(22px,3.2vw,48px);border:1px solid var(--line);margin-bottom:clamp(32px,5vw,72px);scroll-margin-top:12px}
 .trips-head{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
-.trips-head h2{margin:0;font-size:clamp(34px,4vw,60px);letter-spacing:-.055em;line-height:1.1}
+.trips-head h2{margin:0;font-size:clamp(34px,4vw,60px);letter-spacing:-.028em;line-height:1.12}
 .trips-head h2 span{color:var(--coral)}
 .trips-head p{margin:10px 0 0;color:var(--ink);line-height:1.45}
 .trips-head a{color:var(--accent);border:1px solid var(--line);padding:12px 20px;border-radius:28px}

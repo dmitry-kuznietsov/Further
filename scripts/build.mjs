@@ -5,13 +5,15 @@ import {strict as assert} from 'node:assert'
 const base = '/Further/'
 const host = 'https://dmitry-kuznietsov.github.io'
 const {cities}=await import('../src/data/cities.ts')
-const inputs=['src/main.tsx',...cities.map(c=>'src/cities/'+c.slug+'/main.tsx')]
+const fonts='src/styles/fonts.css'
+const inputs=[fonts,'src/main.tsx',...cities.map(c=>'src/cities/'+c.slug+'/main.tsx')]
 const put=async(name,body)=>{
   const path=join('dist',name)
   await mkdir(dirname(path),{recursive:true})
   await writeFile(path,body)
 }
 const results=[],allPaths=[]
+let fontCSS
 for(const language of ['ru','en']){
  const home=base+(language==='en'?'en/':'')
  const mode=language==='en'?'en':'production'
@@ -20,6 +22,14 @@ for(const language of ['ru','en']){
  const {paths,render,redirects,images,entryFor,coverPath}=await import('../.render/'+language+'/render.mjs')
  const manifest=JSON.parse(await readFile('dist/.vite/manifest.json','utf8'))
  allPaths.push(...paths)
+ fontCSS=base+manifest[fonts].file
+ const typography=await readFile('dist/'+manifest[fonts].file,'utf8')
+ for(const family of ['inter','montserrat','onest']){
+  for(const subset of ['latin','cyrillic']){
+   const prefix=base+'static/'+family+'-'+subset+'-wght-normal-'
+   assert.ok(typography.includes(prefix),'Missing local font '+family+' '+subset)
+  }
+ }
  if(language==='ru'){
   for(const name of [...images, 'further-mark.svg','hero-mountains-green.webp']) {
     await mkdir('dist/assets',{recursive:true})
@@ -31,7 +41,7 @@ for(const language of ['ru','en']){
  }
  for(const path of paths){
    const main=manifest[entryFor(path)]
-   const css=new Set()
+   const css=new Set([fontCSS])
    function styles(entry){
      for(const id of entry.imports||[])styles(manifest[id])
      for(const file of entry.css||[])css.add(base+file)
@@ -95,6 +105,6 @@ for(const html of results){
   }
 }
 await put('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+allPaths.map(p=>'  <url><loc>'+host+p+'</loc></url>').join('\n')+'\n</urlset>\n')
-await put('404.html','<!doctype html><html lang="ru"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Страница не найдена · Further</title><body style="font:18px system-ui;color:#33465b;text-align:center;padding:12vh 1em"><h1>Такой страницы нет</h1><a href="/Further/#destinations">Выбрать другой город</a> · <a lang="en" href="/Further/en/#destinations">Explore cities</a></body></html>')
+await put('404.html','<!doctype html><html lang="ru"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Страница не найдена · Further</title><link rel="stylesheet" href="'+fontCSS+'"><body style="font-size:18px;color:#33465b;text-align:center;padding:12vh 1em"><h1>Такой страницы нет</h1><a href="/Further/#destinations">Выбрать другой город</a> · <a lang="en" href="/Further/en/#destinations">Explore cities</a></body></html>')
 await rm('dist/.vite',{recursive:true,force:true})
 console.log('Verified',allPaths.length,'static HTML routes, internal links and assets')

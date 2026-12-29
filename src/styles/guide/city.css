@@ -19,7 +19,7 @@ button svg,a svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:r
 .wrap.top{position:sticky;top:0;z-index:10;height:var(--header-height);width:100%;padding-inline:max(var(--gutter),50% - 680px);background:var(--canvas);box-shadow:0 1px var(--line)}
 .hero{background:#ffdfa9;height:clamp(360px,30.5vw,450px)}
 .hero-copy{top:50%;width:51%}
-.hero h1{font-size:clamp(4.5rem,7.6vw,7.1rem);letter-spacing:-.053em;line-height:1.04;margin:14px 0}
+.hero h1{font-size:clamp(4.2rem,7.4vw,6.85rem);line-height:1.08;margin:14px 0}
 .hero p{font-size:clamp(1.05rem,1.48vw,1.34rem);max-width:22em;text-wrap:balance}
 .hero .hero-link{position:static;display:inline-flex;margin-top:clamp(22px,2.4vw,36px);padding:0 25px;min-height:52px;gap:12px}
 .region{width:fit-content}
@@ -45,7 +45,7 @@ button svg,a svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:r
 .day strong{display:block;font-weight:710;line-height:1.12;letter-spacing:-.034em;font-size:clamp(1.2rem,1.68vw,1.56rem);text-wrap:balance;text-shadow:0 1px 5px #102f4555}
 .day .meta{display:flex;align-items:center;gap:9px;font-size:clamp(.875rem,1vw,.96rem);font-weight:520;margin-top:9px;white-space:nowrap;letter-spacing:-.01em}
 #itinerary{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:start;gap:clamp(30px,4vw,65px);margin-top:clamp(40px,4vw,60px)}
-h3,h4{font-size:clamp(1.4rem,2vw,1.8rem);letter-spacing:-.036em;font-weight:720;line-height:1.18}
+h3,h4{font-size:clamp(1.4rem,2vw,1.8rem);letter-spacing:-.022em;font-weight:700;line-height:1.18}
 .smalltitle{font-size:.84rem;text-transform:uppercase;letter-spacing:.115em;color:var(--ocean);font-weight:740;margin-bottom:10px}
 .day-status{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;margin-bottom:10px}
 .day-status .smalltitle{margin-bottom:0}
@@ -83,7 +83,7 @@ h3,h4{font-size:clamp(1.4rem,2vw,1.8rem);letter-spacing:-.036em;font-weight:720;
 .board{padding:8px;background:var(--paper);border:1px solid var(--line);border-radius:27px}
 .mapstage{position:relative;isolation:isolate}
 #map,#empty{width:100%;height:clamp(350px,50vh,520px);border-radius:21px;overflow:hidden;background:var(--soft);z-index:0}
-#map{font-family:Onest,system-ui,sans-serif;background:#eaeae6}
+#map{font-family:var(--display);background:#eaeae6}
 #map .leaflet-control-attribution{font-size:.75rem;line-height:1.55;padding:1px 14px;color:#23455a}
 #map .leaflet-control-attribution a{color:#145271}
 #map .leaflet-control-zoom,#fit{background:white;border:0;border-radius:14px;overflow:hidden;box-shadow:0 2px 10px #173a532c;color:#293f55}
@@ -93,7 +93,7 @@ h3,h4{font-size:clamp(1.4rem,2vw,1.8rem);letter-spacing:-.036em;font-weight:720;
 #fit{display:grid;place-items:center;width:39px;height:39px;position:absolute;right:15px;top:15px;z-index:3}
 #map .marker{background:#1079a7;color:white;border:2.5px solid white;box-shadow:0 2px 6px #18394a60;border-radius:50%;display:grid;place-items:center;font-size:.98rem;font-weight:750}
 #map .marker.highlight,#map .marker:hover{background:#d54e33}
-#map .leaflet-popup-content{font:500 .9rem/1.45 Onest,system-ui;color:#25435d;margin:13px 15px}
+#map .leaflet-popup-content{font:500 .9rem/1.45 var(--display);color:#25435d;margin:13px 15px}
 #map .street-label span,#map .area-name span{display:block;position:absolute;width:max-content;white-space:nowrap;color:#52616d;font-size:.75rem;font-weight:540;text-shadow:0 1px 1px white,0 -1px 1px white,1px 0 1px white,-1px 0 1px white}
 #map .area-name span{text-transform:uppercase;letter-spacing:.08em;font-weight:720;color:#526a72;font-size:.78rem}
 #empty{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:14px;padding:24px;text-align:center;z-index:4}
@@ -155,7 +155,7 @@ footer .brand{margin-right:auto;font-size:1.48rem}
  #menu a{padding:12px 0;font-size:1rem}
  #menu a+a{border-top:1px solid var(--line)}
  #burger{display:grid;place-items:center;width:40px;height:42px}
- .hero h1{font-size:7.7vw}.hero{height:340px}
+ .hero h1{font-size:7.4vw}.hero{height:340px}
  .hero p{max-width:20em}.hero .cover{object-position:58% 50%}
  #days{grid-template-columns:repeat(5,minmax(178px,1fr));overflow-x:auto;margin:-8px calc(-1 * var(--gutter));padding:8px var(--gutter);scroll-padding-left:var(--gutter);scroll-snap-type:x proximity;scrollbar-width:none;overscroll-behavior-x:contain;gap:16px}
  #days::-webkit-scrollbar{display:none}
@@ -270,6 +270,7 @@ footer .brand{margin-right:auto;font-size:1.48rem}
  #route h2,.guide-pair h2,h2{font-size:1.85rem}
  .list-tools strong,.list-tools .link{font-size:.845rem}
  .local .choices button{font-size:.8125rem;padding:0 3px}
+ #munich-guide #districts .choices{grid-template-columns:.78fr 1.21fr 1.01fr}
  .local-body{padding:14px}
  #stops li{grid-template-columns:53px minmax(0,1fr)}
  .budget,.estimate{padding:13px}.estimate .total{font-size:1.9rem}
@@ -326,7 +327,7 @@ footer .brand{margin-right:auto;font-size:1.48rem}
  #amsterdam-guide .hero .cover{object-position:80% center}
  :is(#prague-guide,#berlin-guide) .hero .cover{mask-image:linear-gradient(transparent,#000 10%)}
  #amsterdam-guide .hero h1{font-size:min(11.9vw,4.2rem)}
- .hero .region{letter-spacing:.09em}
+ .hero .region{letter-spacing:.09em;padding-right:52px}
  .hero p{text-wrap:balance}
 }
 @media(max-width:374px){.hero .region{font-size:.67rem}}

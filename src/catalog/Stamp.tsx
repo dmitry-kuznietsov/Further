@@ -64,6 +64,6 @@ export function Stamp({city}:{city:City}){
   <g color="#183e58" stroke="currentColor" fill="none" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
    {icons[city.slug]}
   </g>
-  <text x="49" y="71" textAnchor="middle" fill="#183e58" fontFamily="Onest, sans-serif" fontWeight="850" fontSize="18" letterSpacing="1.7">{city.code}</text>
+  <text x="49" y="71" textAnchor="middle" fill="#183e58" fontFamily="var(--display)" fontWeight="850" fontSize="18" letterSpacing="1.7">{city.code}</text>
  </svg>
 }

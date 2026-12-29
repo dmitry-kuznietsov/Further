@@ -1,6 +1,6 @@
 .trip-plan{margin:clamp(20px,2.1vw,32px) auto 0;padding-inline:clamp(18px,2.2vw,32px);border:1px solid var(--line);border-radius:var(--corners);background:var(--paper)}
 .trip-bar{display:grid;grid-template-columns:auto auto 1fr auto;grid-template-areas:"heading length price save";gap:12px clamp(18px,2.4vw,36px);align-items:center;padding-block:20px}
-.trip-bar h2{grid-area:heading;display:flex;align-items:center;gap:12px;font-size:clamp(1.35rem,1.9vw,1.72rem);letter-spacing:-.04em}
+.trip-bar h2{grid-area:heading;display:flex;align-items:center;gap:12px;font-size:clamp(1.35rem,1.9vw,1.72rem);letter-spacing:-.028em}
 .trip-plan :is(h2,summary) svg{width:24px;height:24px;flex-shrink:0;fill:none;stroke:var(--ocean);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 #trip-length{grid-area:length}
 #trip-length button{flex:1;padding-inline:clamp(14px,1.55vw,24px)}
