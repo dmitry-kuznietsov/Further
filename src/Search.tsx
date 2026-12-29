@@ -19,7 +19,6 @@ function AirportField({name,title,code,onSelect}:{name:string;title:string;code:
  useEffect(()=>{if(code)setQ('')},[code])
  function show(){popup.current?.scrollTo(0,0);setCountry('');setOpen(true);setCursor(0);setAll(false)}
  return <div className={'search-control city-control'+(open?' is-open':'')} onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget)){setOpen(false);setAll(false)}}}>
-  <span className="control-icon" aria-hidden="true">{name==='origin'?'↗':'↘'}</span>
   <div className="control-copy"><label htmlFor={name}>{title}</label>
   <input id={name} ref={ref} autoComplete="off" placeholder={name==='origin'?'Город вылета':'Город прилёта'}
    role="combobox" aria-expanded={open} aria-controls={name+'-list'} aria-autocomplete="list"

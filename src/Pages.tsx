@@ -50,7 +50,7 @@ export function CityPage({city,country}:{city:City;country:Country}){
    <div className="transfers">{city.airports.map(code=>{
     const info=transfers[code]
     return <article key={code}><div><h3>{info.name} · {code}</h3><p>{info.note}</p>
-     <a className="back" target="_blank" href={info.url} rel="noreferrer">Транспорт и расписание ↗</a></div>
+     <a className="back" target="_blank" href={info.url} rel="noreferrer">Транспорт и расписание</a></div>
      <a className="header-cta" href={base+'?to='+code+'#flight-search'}>Найти рейс в {code}</a></article>
    })}</div>
   </section>

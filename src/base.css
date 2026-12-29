@@ -30,7 +30,6 @@ h1,h2,h3,p{margin-top:0}
 .site-header{height:84px;display:flex;align-items:center;justify-content:space-between;gap:28px}
 .brand{display:inline-flex;align-items:center;gap:11px;white-space:nowrap;font-size:27px;font-weight:800;letter-spacing:-.075em}
 .brand-mark{display:block;flex:0 0 42px;width:42px;height:42px;filter:drop-shadow(0 4px 7px rgba(38,86,130,.16));transition:transform .3s}
-.control-icon{font-family:Arial,sans-serif}
 .brand:hover .brand-mark{transform:rotate(-10deg) scale(1.07)}
 .brand-dot{color:var(--coral)}
 .header-actions{display:flex;align-items:center;gap:10px}
@@ -79,7 +78,6 @@ html[data-theme="dark"] .theme-toggle-icon::before{content:"";position:absolute;
 .search-control:hover{border-color:var(--accent);transform:translateY(-1px)}
 .search-control.is-open,.search-control:focus-within{border-color:var(--accent);background:var(--surface);box-shadow:0 0 0 4px rgba(92,175,226,.14)}
 .search-control.is-open{z-index:60;transform:none}
-.control-icon{flex:0 0 46px;width:46px;height:46px;display:grid;place-items:center;border-radius:14px;background:var(--accent-soft);color:#1971a2;font-size:21px}
 .control-copy{min-width:0;flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
 .control-copy label,.control-label{color:var(--muted);font-size:11px;font-weight:800}
 .control-copy input{width:100%;min-width:0;padding:0;border:0;outline:0;background:transparent;color:var(--ink);font-size:17px;font-weight:700;letter-spacing:-.025em}
@@ -283,7 +281,6 @@ html[data-theme="dark"] .hero h1{color:#f6f9ff}
 html[data-theme="dark"] .hero h1 em{color:#93dbff}
 html[data-theme="dark"] .hero .eyebrow{color:#abdef6}
 html[data-theme="dark"] .header-cta{background:#9bdbff;color:#152638;border-color:#9bdbff}
-html[data-theme="dark"] .control-icon{color:#a4dcfa}
 html[data-theme="dark"] .card-badge{background:rgba(19,31,48,.86);color:#fff;border-color:rgba(255,255,255,.2)}
 html[data-theme="dark"] .how-it-works{background:radial-gradient(circle at 84% 10%,#3a3e67 0,transparent 43%),radial-gradient(circle at 9% 90%,#503747 0,transparent 42%),linear-gradient(115deg,#2c293b,#263348);color:#f5f3fa}
 html[data-theme="dark"] .how-it-works::before{border-color:rgba(218,208,238,.16);box-shadow:0 0 0 48px rgba(255,255,255,.025),0 0 0 112px rgba(255,255,255,.02)}
@@ -334,7 +331,6 @@ html[data-theme="dark"] .tone-sand{--card:#3c3531;--card-muted:#c9b9ae}
   .detail-row #passenger-control{grid-column:1/-1}
   .detail-row.is-oneway #passenger-control{grid-column:2}
   .search-control{min-height:74px}
-  .control-icon{flex-basis:38px;width:38px;height:38px;border-radius:11px;font-size:18px}
   .control-copy input{font-size:15px}.control-copy strong{font-size:14px}
   .airline-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:550px;margin-inline:auto}
   .airline-button{width:100%}
@@ -363,7 +359,6 @@ html[data-theme="dark"] .tone-sand{--card:#3c3531;--card-muted:#c9b9ae}
   .detail-row,.detail-row.is-oneway{grid-template-columns:1fr 1fr}
   .detail-row #passenger-control{grid-column:1/-1}
   .detail-row.is-oneway #passenger-control{grid-column:2}
-  .control-icon{flex:0 0 33px;width:33px;height:33px;font-size:16px}
   .control-copy strong{font-size:12px}.control-copy label,.control-label{font-size:10px}
   .airline-actions{gap:9px}
   .airline-button{justify-content:center;min-height:68px;padding:10px 8px;border-radius:16px;text-align:center}

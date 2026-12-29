@@ -85,7 +85,7 @@ export function Planner({stops,slug}:{stops:Stop[];slug:string}){
      <p>{stop.note}</p>
      <div><span>{duration([stop])}</span>
       <button type="button" onClick={()=>locate(stop)} aria-label={'Показать на карте — '+stop.name}>{checked?'На карте':'Добавить на карту'}</button>
-      <a target="_blank" rel="noopener noreferrer" href={pointLink(stop)} aria-label={'Открыть в OpenStreetMap — '+stop.name}>OSM ↗</a></div>
+      <a target="_blank" rel="noopener noreferrer" href={pointLink(stop)} aria-label={'Открыть в OpenStreetMap — '+stop.name}>OSM</a></div>
     </article>
    })}</div>
    <div className="summary">

@@ -21,7 +21,7 @@ export function Header({href}:{href:string}){
 }
 export function Footer(){
  return <footer className="shell bottom"><Brand/><a href={base+'#destinations'}>Все направления</a>
- <a href="https://www.wizzair.com/" rel="noopener noreferrer" target="_blank">Wizz Air ↗</a>
- <a href="https://www.ryanair.com/" rel="noopener noreferrer" target="_blank">Ryanair ↗</a>
+ <a href="https://www.wizzair.com/" rel="noopener noreferrer" target="_blank">Wizz Air</a>
+ <a href="https://www.ryanair.com/" rel="noopener noreferrer" target="_blank">Ryanair</a>
  <a href="#top">Наверх ↑</a></footer>
 }

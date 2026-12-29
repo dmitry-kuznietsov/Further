@@ -10,7 +10,7 @@ export function Card({city,country}:{city?:City;country?:Country}) {
  return <a className={'travel-card tone-'+cover.tone} href={route(country?'countries':'cities',place.slug)}
   aria-label={(country?'Открыть страну — ':'Открыть гид — ')+place.name}>
    <img loading="lazy" src={photo(cover.slug)} alt={cover.alt}/>
-   <div><h3>{place.name}<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h3>
+   <div><h3>{place.name}</h3>
    <p>{country?country.intro:cover.description}</p><small>{detail}</small></div>
  </a>
 }
