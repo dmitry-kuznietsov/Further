@@ -4,9 +4,11 @@ import {dirname,join} from 'node:path'
 import {strict as assert} from 'node:assert'
 const base = '/Further/'
 const host = 'https://dmitry-kuznietsov.github.io'
-await build({build:{manifest:true, rollupOptions:{input:['src/main.tsx','src/barcelona/main.tsx','src/madrid/main.tsx','src/rome/main.tsx','src/lisbon/main.tsx','src/paris/main.tsx']}}})
+const {cities}=await import('../src/cities.ts')
+const inputs=['src/main.tsx',...cities.map(c=>'src/'+c.slug+'/main.tsx')]
+await build({build:{manifest:true,rollupOptions:{input:inputs}}})
 await build({build:{outDir:'.render',ssr:'src/server.tsx',rollupOptions:{output:{entryFileNames:'render.mjs'}}}})
-const {paths,render,redirects,images,entryFor} = await import('../.render/render.mjs')
+const {paths,render,redirects,images,entryFor,coverPath} = await import('../.render/render.mjs')
 const manifest=JSON.parse(await readFile('dist/.vite/manifest.json','utf8'))
 const put=async(name,body)=>{
   const path=join('dist',name)
@@ -18,7 +20,7 @@ for(const name of [...images, 'further-mark.svg','hero-mountains-green.webp']) {
   await mkdir('dist/assets',{recursive:true})
   await cp('assets/'+name,'dist/assets/'+name)
 }
-for(const dir of ['barcelona','madrid','rome','lisbon','paris','postcards'])await cp('assets/'+dir,'dist/assets/'+dir,{recursive:true})
+for(const dir of [...cities.map(c=>c.slug),'postcards','banners'])await cp('assets/'+dir,'dist/assets/'+dir,{recursive:true})
 for (const name of ['favicon-further.svg','airport-catalog.json']) await cp(name,'dist/'+name)
 const results=[]
 for(const path of paths){
@@ -37,6 +39,9 @@ for(const path of paths){
     assert.ok(!html.includes('country-picker')&&!html.includes('?country='),'Old country filter')
     const cards=[...html.matchAll(/<a class="travel-card postcard" href="([^"]+)"[^>]*>(.*?)<\/a>/gs)]
     assert.deepEqual(cards.map(([,href])=>href).sort(),paths.filter(p=>p!==base).sort(),'A postcard for every guide')
+    for(const panorama of ['rome','lisbon','paris','barcelona']){
+      await access('dist/assets/banners/'+panorama+'.webp')
+    }
     const stamps=new Set()
     for(const [,href,card] of cards){
       const slug=href.split('/').at(-2)
@@ -48,9 +53,10 @@ for(const path of paths){
   }else assert.ok(html.includes('id="quarter"')&&html.includes('class="season-track"'),path+' quarterly temperatures')
   if(path!==base){
     const slug=path.split('/').at(-2)
-    const cover=base+'assets/'+(entryFor(path)==='src/main.tsx'?'postcards/'+slug:slug+'/cover')+'.webp'
+    assert.equal((html.match(/class="day"/g)||[]).length,5,path+' walk cards')
+    const cover=base+'assets/'+coverPath(slug)+'.webp'
     assert.ok(html.includes('src="'+cover+'"')&&html.includes('property="og:image" content="'+host+cover+'"'),'Missing guide illustration on '+path)
-    for(const id of ['plan','route','districts','food','weather','airports',...(entryFor(path)==='src/main.tsx'?[]:['budget'])])
+    for(const id of ['plan','route','districts','food','weather','airports','budget'])
       assert.equal(html.split('id="'+id+'"').length,2,path+' #'+id)
   }
   await put(path.slice(base.length)+'index.html',html)

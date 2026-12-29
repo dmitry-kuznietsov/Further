@@ -1,10 +1,10 @@
-import {base,photo,type Stop} from '../model.ts'
+import {base,coverPath,photo,type Stop} from '../model.ts'
 import {walks,type GuideCity} from '../walks.ts'
 
 export function routeData(slug:GuideCity){
  const days=walks[slug]
  const allIds=days.map(d=>d.stops.map(p=>p.id))
- const image=(id:string)=>photo(id===slug?id:slug+'/'+id)
+ const image=(id:string)=>photo(id==='cover'?coverPath(slug):id===slug?id:slug+'/'+id)
  const mapTiles=base+'assets/'+slug+'/map/{x}-{y}.webp'
  const walkKey=(i:number)=>'further-walk-'+slug+(i?'-day-'+(i+1):'')
  function dayIndex(search:string){

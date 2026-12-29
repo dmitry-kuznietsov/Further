@@ -1,0 +1,31 @@
+export const mapData={
+ left:8800,top:5372,columns:4,rows:4,
+ areas:[
+  [52.51789,13.40406,"Mitte"],
+  [52.49765,13.41191,"Kreuzberg"],
+  [52.5289,13.36919,"Europacity"],
+  [52.51866,13.38845,"Dorotheenstadt"],
+  [52.50975,13.3899,"Friedrichstadt"],
+  [52.52806,13.3785,"Charitéviertel"],
+  [52.52575,13.39954,"Spandauer Vorstadt"],
+  [52.53125,13.40246,"Rosenthaler Vorstadt"],
+  [52.53209,13.38848,"Oranienburger Vorstadt"],
+  [52.50296,13.39106,"Zeitungsviertel"],
+  [52.48999,13.39223,"Bergmannkiez"],
+  [52.53458,13.41893,"Kollwitzkiez"],
+  [52.50718,13.41588,"Luisenstadt"],
+  [52.49101,13.41605,"Graefekiez"],
+  [52.53191,13.43433,"Bötzowkiez"],
+  [52.51511,13.43256,"Andreasviertel"],
+  [52.49866,13.4436,"Wrangelkiez"],
+  [52.48944,13.42963,"Reuterkiez"],
+  [52.49583,13.4299,"Reichenberger kiez"],
+  [52.4963,13.38303,"Möckernkiez"],
+  [52.50095,13.39954,"Spring-Siedlung"],
+  [52.48824,13.3691,"Monumentenkiez"],
+  [52.52562,13.42507,"Barnimkiez"],
+  [52.51822,13.42398,"Stralauer Vorstadt"],
+  [52.51281,13.4114,"Neu-Cölln am Wasser"]
+ ] as [number,number,string][],
+ loadStreets:()=>import('./streets.json')
+}

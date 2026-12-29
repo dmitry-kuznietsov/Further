@@ -10,6 +10,13 @@ export type TripPlan = {days:Stay; people:number; prices:Prices}
 // Rounded mid-range daily spending from Budget Your Trip (December 2026).
 // The source gives half the price of a double room. Flights are optional.
 const initial: Record<GuideCity,Prices> = {
+ athens:{room:126,food:64,transit:27,sights:36,flight:0},
+ amsterdam:{room:204,food:80,transit:20,sights:36,flight:0},
+ vienna:{room:187,food:57,transit:19,sights:38,flight:0},
+ berlin:{room:128,food:90,transit:18,sights:22,flight:0},
+ // Rounded to EUR at ECB reference rates (December 2026), 24.544 CZK and 365.58 HUF.
+ prague:{room:130,food:43,transit:8,sights:16,flight:0},
+ budapest:{room:106,food:40,transit:11,sights:22,flight:0},
  paris:{room:306,food:72,transit:21,sights:76,flight:0},
  lisbon:{room:126,food:73,transit:25,sights:24,flight:0},
  rome:{room:180,food:84,transit:21,sights:36,flight:0},

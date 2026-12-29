@@ -1,5 +1,6 @@
 import type {GuideCity} from '../walks.ts'
 import {quarterRanges,type WeatherInfo} from '../weather.ts'
+import {centralWeather} from '../weather-central.ts'
 import {westWeather} from '../weather-west.ts'
 
 type Period={
@@ -15,7 +16,21 @@ type SeasonsData={
 
 const spainWeather:[string,string]=['Данные Spain.info','https://www.spain.info/en/weather/']
 
+const climate={...centralWeather,...westWeather}
+function fromClimate(city:GuideCity,stops:[string,string,string,string]):SeasonsData{
+ const {source,tips}=climate[city]
+ if(tips?.length!==4)throw new Error('Four seasonal tips required for '+city)
+ const period=(i:number)=>({...tips[i],stop:stops[i]})
+ return {source,periods:[period(0),period(1),period(2),period(3)]}
+}
+
 const guides:Record<GuideCity,SeasonsData>={
+ athens:fromClimate('athens',['museum','garden','parthenon','winds']),
+ amsterdam:fromClimate('amsterdam',['nine','brouwers','magere','rijks']),
+ vienna:fromClimate('vienna',['stephansdom','belvedere','mq','graben']),
+ prague:fromClimate('prague',['old-town','petrin','charles','castle']),
+ budapest:fromClimate('budapest',['basilica','bridge','bastion','baths']),
+ berlin:fromClimate('berlin',['insel','monbijou','bebel','gate']),
  barcelona:{
   source:spainWeather,
   periods:[
@@ -89,11 +104,11 @@ type GuideWeather=Omit<WeatherInfo,'name'|'periods'>&{
 
 function guideWeather(slug:GuideCity):GuideWeather{
  const {source,periods}=guides[slug]
- const climate=westWeather[slug]
- const ranges=climate?quarterRanges(climate.months):[]
+ const data=climate[slug]
+ const ranges=data?quarterRanges(data.months):[]
  return {
-  source:climate?.source??source,
-  more:climate?source:undefined,
+  source:data?.source??source,
+  more:data&&source[1]!==data.source[1]?source:undefined,
   periods:periods.map((tip,i)=>({...tip,temperatures:tip.temperatures??ranges[i]}))
  }
 }

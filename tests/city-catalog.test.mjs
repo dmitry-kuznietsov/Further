@@ -44,21 +44,31 @@ test('old country sections and guide bookmarks go to matching city sections',()=
  assert.equal(redirected(france,'','#transport'),paris+'#airports')
  assert.equal(redirected(france,'?day=4','#route'),paris+'?day=4#route')
  assert.equal(redirected(france,'?day=8','#cities'),paris)
- assert.equal(redirected('countries/germany/index.html','?day=3','#weather'),base+'cities/berlin/#weather')
+ assert.equal(redirected('countries/germany/index.html','?day=3','#weather'),base+'cities/berlin/?day=3#weather')
  assert.equal(redirected('guide.html','?city=PAR&day=5','#route'),paris+'?day=5#route')
  assert.equal(redirected('city.html','?city=ROM','#airports'),base+'cities/rome/#airports')
 })
-test('each one-day city includes a weekend plan and local transport',()=>{
- for(const city of cities.filter(c=>!c.dayCount)){
-  const {visit}=guides[city.slug]
-  for(const field of ['weekend','travel'])assert.ok(visit[field].trim(),city.slug+' '+field)
+test('expanded guides keep the first route in saved order and add four walks',()=>{
+ const first={
+  athens:['parthenon', 'museum', 'plaka', 'winds', 'monastiraki'],
+  amsterdam:['centraal', 'brouwers', 'noordermarkt', 'westerkerk', 'nine'],
+  vienna:['stephansdom', 'graben', 'hofburg', 'maria', 'mq'],
+  prague:['castle', 'nerudova', 'mala', 'charles', 'old-town'],
+  budapest:['parliament', 'shoes', 'basilica', 'bridge', 'bastion'],
+  berlin:['reichstag', 'gate', 'memorial', 'bebel', 'insel'],
+ }
+ for(const [slug,ids] of Object.entries(first)){
+  const {days,stops}=guides[slug]
+  assert.deepEqual(stops.map(p=>p.id),ids)
+  assert.deepEqual(days.map(d=>d.stops.length),[5,4,4,4,4])
+  for(const d of days)assert.equal(new URL(d.link[1]).protocol,'https:')
  }
 })
 
 test('city postcards reflect the number of walks and distinct stops in each guide',()=>{
  for(const city of cities){
   const stats=postcardStats(guides[city.slug])
-  assert.deepEqual(stats,city.dayCount===5?{walks:'5 прогулок',places:21}:{walks:'1 прогулка',places:5},city.slug)
+  assert.deepEqual(stats,{walks:'5 прогулок',places:21},city.slug)
  }
 })
 test('repeat stops count once across walks and walk counts agree in Russian',()=>{

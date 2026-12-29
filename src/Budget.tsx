@@ -25,7 +25,7 @@ export function Budget({slug,name,plan,change,children}:Props){
  const {nights,rooms,total,each,costs}=estimate(plan)
  const roomText=plural(rooms,'номер','номера','номеров')
  const nightText=plural(nights,'ночь','ночи','ночей')
- const source='https://www.budgetyourtrip.com/'+tripCountry(slug)+'/'+slug+(slug==='madrid'?'/':'')
+ const source='https://www.budgetyourtrip.com/'+(slug==='prague'?'czech-republic':tripCountry(slug))+'/'+slug+(slug==='madrid'?'/':'')
  return <section className="section" id="budget" aria-labelledby="budgetTitle">
   <div className="section-head">
    <h2 id="budgetTitle">Бюджет <span>поездки</span></h2>
@@ -64,7 +64,7 @@ export function Budget({slug,name,plan,change,children}:Props){
     </div>
     <div className="distribution" aria-hidden="true">{categories.map(key=><span key={key} style={{flexGrow:costs[key]}}/>)}</div>
     <dl>{categories.map(key=><div key={key}><dt>{label[key]}</dt><dd>{key==='flight'&&!prices.flight?'Не включён':euros(costs[key])}</dd></div>)}</dl>
-    <p className="budget-note">Начальные цены взяты из <a className="source" href={source} target="_blank" rel="noreferrer">Budget Your Trip</a> за декабрь 2026 года. Это ориентир. Стоимость перелёта укажите отдельно.</p>
+    <p className="budget-note">Начальные цены взяты из <a className="source" href={source} target="_blank" rel="noreferrer">Budget Your Trip</a> за декабрь 2026 года. Это ориентир.{(slug==='prague'||slug==='budapest')&&<> Цены пересчитаны в евро по <a className="source" href={'https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-'+(slug==='prague'?'czk':'huf')+'.en.html'} target="_blank" rel="noreferrer">курсу ЕЦБ</a> за тот же месяц.</>} Стоимость перелёта укажите отдельно.</p>
     {children}
     <a className="source" href="#plan">К плану поездки</a>
    </div>

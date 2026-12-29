@@ -5,13 +5,14 @@ import {walks} from '../src/walks.ts'
 import {seasons} from '../src/city-guide/seasons.ts'
 import {westWeather} from '../src/weather-west.ts'
 import {centralWeather} from '../src/weather-central.ts'
-import {degrees,shortWeather,temperatureScale,quarterRanges} from '../src/weather.ts'
+import {degrees,temperatureScale,quarterRanges} from '../src/weather.ts'
 
 const climate={...centralWeather,...westWeather}
-for(const {slug,name,dayCount} of cities){
+for(const {slug} of cities){
  test(slug+' has four sourced quarters, city tips and a stable scale',()=>{
-  const data=dayCount?seasons[slug]:shortWeather(name,climate[slug])
+  const data=seasons[slug]
   const {source,periods}=data
+  assert.ok(new Set(periods.map(({stop})=>walks[slug].findIndex(day=>day.stops.some(s=>s.id===stop)))).size>1)
   assert.equal(new URL(source[1]).protocol,'https:')
   assert.ok(source[0])
   assert.equal(periods.length,4)
@@ -23,10 +24,8 @@ for(const {slug,name,dayCount} of cities){
    assert.ok(title&&text)
    assert.ok(Number.isInteger(min)&&Number.isInteger(max)&&min<max)
    assert.ok(0<=offset(min)&&offset(max)<=100)
-   if(dayCount){
-    const matches=walks[slug].flatMap(day=>day.stops).filter(p=>p.id===stop)
-    assert.equal(matches.length,1,stop)
-   }
+   const matches=walks[slug].flatMap(day=>day.stops).filter(p=>p.id===stop)
+   assert.equal(matches.length,1,stop)
   }
   if(climate[slug])assert.deepEqual(periods.map(p=>p.temperatures),quarterRanges(climate[slug].months))
  })

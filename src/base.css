@@ -348,6 +348,7 @@ html[data-theme="dark"] .step p{color:#cbd3e3}
   .detail-row .control-copy strong{font-size:14px}
 }
 @media(max-width:344px){
+  .spotlight-place{min-height:50px;justify-content:center}
   .spotlight-kicker{max-width:84px;gap:7px;line-height:1.35}
   .spotlight-kicker i{flex:none}
 }

@@ -24,12 +24,6 @@ export function quarterRanges(months:Range[]):Range[]{
  })
 }
 
-export function shortWeather(name:string,{source,months,tips}:WeatherCity):WeatherInfo{
- if(tips?.length!==4)throw new Error('Expected four weather tips for '+name)
- const ranges=quarterRanges(months)
- return {name,source,periods:tips.map((tip,i)=>({...tip,temperatures:ranges[i]}))}
-}
-
 // One axis for all four quarters of a city. Madrid and Barcelona retain the 0–30 scale.
 export function temperatureScale({periods}:WeatherInfo){
  const first=Math.min(0,...periods.map(p=>Math.floor(p.temperatures[0]/10)*10))

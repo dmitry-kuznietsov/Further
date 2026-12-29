@@ -2,21 +2,19 @@ import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {access,readFile} from 'node:fs/promises'
 import {selection,directions,routeData} from '../src/city-guide/routes.ts'
-import * as barcelona from '../src/barcelona/content.ts'
-import * as rome from '../src/rome/content.ts'
-import * as lisbon from '../src/lisbon/content.ts'
-import * as paris from '../src/paris/content.ts'
-import * as madrid from '../src/madrid/content.ts'
+import {cities} from '../src/cities.ts'
 import {base} from '../src/model.ts'
 import {storageKey} from '../src/budget.ts'
 
-for(const [slug,content] of Object.entries({barcelona,madrid,rome,lisbon,paris})){
+for(const {slug,country,dayCount} of cities){
+const content=await import('../src/'+slug+'/content.ts')
 const {days,walkKey,dayIndex,image}=routeData(slug)
 const {categories,category,days:cards,stories,mapData,info}=content
 test(slug+' day links and saved walks remain compatible',()=>{
  assert.equal(days.length,5)
+ assert.equal(dayCount,days.length)
  assert.equal(walkKey(0),'further-walk-'+slug)
- assert.equal(storageKey(slug),'further-'+({rome:'italy',lisbon:'portugal',paris:'france',barcelona:'spain',madrid:'spain'})[slug]+'-trip-'+slug)
+ assert.equal(storageKey(slug),'further-'+country+'-trip-'+slug)
  for(const [i,d] of days.entries()){
   assert.equal(dayIndex('?day='+(i+1)),i)
   if(i)assert.equal(walkKey(i),'further-walk-'+slug+'-day-'+(i+1))
@@ -47,6 +45,9 @@ test(slug+' includes the photos, credits, categories and local map for every wal
  assert.equal(cards.length,days.length)
  assert.equal(stops.length,21)
  assert.equal(new Set(stops.map(p=>p.id)).size,21)
+ assert.equal(new Set(stops.map(p=>p.name)).size,21)
+ assert.equal(new Set(stops.map(p=>[p.lat,p.lng].join(','))).size,21)
+ for(const d of days)assert.ok(d.title&&d.overview&&d.stops.every(p=>p.note&&p.minutes>0))
  assert.equal(stories.districts.length,3)
  assert.equal(stories.food.length,3)
  assert.equal(categories[0],'Все')

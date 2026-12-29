@@ -1,6 +1,6 @@
 import {renderToString} from 'react-dom/server'
 import {StaticRouter,Route,Routes} from 'react-router'
-import {base,photo,site,route} from './model.ts'
+import {base,photo,site,route,coverPath} from './model.ts'
 import {cities} from './cities.ts'
 import {countries} from './countries.ts'
 import {Header,Footer} from './Layout.tsx'
@@ -12,11 +12,17 @@ import {lisbon} from './lisbon/guide.ts'
 import {paris} from './paris/guide.ts'
 export {redirects} from './redirects.ts'
 import {Home} from './Home.tsx'
-import {CityPage} from './Pages.tsx'
+import {athens} from './athens/guide.ts'
+import {amsterdam} from './amsterdam/guide.ts'
+import {vienna} from './vienna/guide.ts'
+import {prague} from './prague/guide.ts'
+import {budapest} from './budapest/guide.ts'
+import {berlin} from './berlin/guide.ts'
+export {coverPath}
 
 export const paths=[base,...cities.map(c=>route('cities',c.slug))]
-export const images=[...cities.map(c=>c.slug+'.webp'),'iberia.svg','italy-map.svg','portugal-map.svg','france-map.svg','World-Atlas-LICENSE.txt','Onest-LICENSE.txt']
-const guides=new Map([barcelona,madrid,rome,lisbon,paris].map(guide=>[route('cities',guide.slug),guide]))
+export const images=[...cities.map(c=>c.slug+'.webp'),...countries.map(c=>c.slug==='spain'?'iberia.svg':c.slug+'-map.svg'),'World-Atlas-LICENSE.txt','Onest-LICENSE.txt']
+const guides=new Map([barcelona,madrid,rome,lisbon,paris,athens,amsterdam,vienna,prague,budapest,berlin].map(guide=>[route('cities',guide.slug),guide]))
 export function entryFor(path:string){
  const guide=guides.get(path)
  return guide?'src/'+guide.slug+'/main.tsx':'src/main.tsx'
@@ -24,21 +30,18 @@ export function entryFor(path:string){
 
 export function render(path:string,js:string,styles:string[]=[]) {
  if(!paths.includes(path))throw new Error('Unknown route '+path)
- const city=cities.find(c=>route('cities',c.slug)===path)
- const country=countries.find(c=>city?.country===c.slug)
  const guide=guides.get(path)
- const title=city?city.name+(guide?' на 1–5 дней':' за один день')+' · '+country!.name+' — Further':'Further — города Европы и прогулки с картой'
+ if(path!==base&&!guide)throw new Error('Missing guide '+path)
+ const title=guide?guide.info.name+' на 1–5 дней · '+guide.country.name+' — Further':'Further — города Европы и прогулки с картой'
  const description=guide?guide.info.name+' за 1–5 дней. Пять прогулок с картами, 21 место, районы, кухня, погода, бюджет и дорога из аэропорта.':
-  city?city.idea+'. Маршрут на день, план на выходные, лучшие сезоны и рейсы в '+city.to+'.':'Выберите город в Европе, составьте план прогулки и найдите рейс на сайте авиакомпании.'
- const href=city?(city.airports.length===1?base+'?to='+city.airports[0]+'#flight-search':'#airports'):'#flight-search'
+  'Выберите город в Европе, составьте план прогулки и найдите рейс на сайте авиакомпании.'
  const body=guide?renderToString(<div id={guide.slug+'-guide'}><CityGuide guide={guide}/></div>):renderToString(<StaticRouter location={path} basename={base}>
-   <Header href={href}/><main id="main"><Routes>
+   <Header href="#flight-search"/><main id="main"><Routes>
     <Route path="/" element={<Home/>}/>
-    <Route path="/cities/:slug/" element={city&&country&&<CityPage city={city} country={country}/>}/>
    </Routes></main><Footer/>
  </StaticRouter>)
  const canonical=site+path.slice(base.length)
- const cover=guide?guide.slug+'/cover':city?'postcards/'+city.slug:'hero-mountains-green'
+ const cover=guide?coverPath(guide.slug):'hero-mountains-green'
  return `<!doctype html>
 <html lang="ru" data-theme="light"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">

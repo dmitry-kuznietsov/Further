@@ -9,11 +9,11 @@ function countryRedirect(slug:string){
  const target=city?route('cities',city.slug):catalogUrl()
  const url=new URL(target,site)
  url.hash=''
- const sections=['plan','route','weather','districts','food','airports',...(city?.dayCount?['budget']:[])]
+ const sections=['plan','route','weather','districts','food','airports','budget']
  const script=city?`
 const day=new URLSearchParams(location.search).get('day')
 const part=location.hash==='#transport'?'airports':location.hash.slice(1)
-const query=/^[1-${city.dayCount||1}]$/.test(day)?'?day='+day:''
+const query=/^[1-${city.dayCount}]$/.test(day)?'?day='+day:''
 const hash=${JSON.stringify(sections)}.includes(part)?'#'+part:query?'#route':''
 location.replace('${target}'+query+hash)`:`location.replace('${target}')`
  return `<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="robots" content="noindex">

@@ -110,12 +110,12 @@ h3,h4{font-size:clamp(1.4rem,2vw,1.8rem);letter-spacing:-.036em;font-weight:720;
 .guide-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
 .guide-pair section{display:flex;flex-direction:column}
 .guide-pair h2{margin-bottom:26px;font-size:clamp(2rem,3.25vw,3.1rem)}
-.local{background:var(--blue);overflow:hidden;border-radius:var(--corners);flex:1}
+.local{--inset:clamp(10px,1.15vw,16px);background:var(--blue);overflow:hidden;border-radius:var(--corners);flex:1}
 #food .local{background:var(--melon)}
-.local .pict{width:100%;aspect-ratio:2.48;overflow:hidden;border-radius:var(--corners)}
-.local .pict img{width:100%;height:100%;object-fit:cover}
+.local .pict{margin:var(--inset) var(--inset) 0;aspect-ratio:2.48;overflow:hidden;border-radius:calc(var(--corners) - var(--inset))}
+.local .pict img{display:block;width:100%;height:100%;object-fit:cover}
 .local-body{padding:clamp(22px,2.4vw,35px)}
-.local .choices{width:fit-content;margin-bottom:22px;background:color-mix(in srgb,var(--paper) 52%,transparent)}
+.local .choices{width:fit-content;max-width:100%;margin-bottom:22px;background:color-mix(in srgb,var(--paper) 52%,transparent)}
 .local .choices button{padding:0 clamp(12px,1.5vw,22px);min-height:39px;color:var(--text)}
 .local h3,.airport h3{font-size:clamp(1.42rem,2.1vw,1.9rem)}
 .box{border-radius:var(--corners);background:var(--paper);border:1px solid var(--line);padding:var(--space)}
@@ -281,7 +281,7 @@ footer .brand{margin-right:auto;font-size:1.48rem}
 @media(max-width:600px){
  #lisbon-guide .hero .cover{object-position:85% 50%}
 }
-#paris-guide .local .choices button{white-space:normal;line-height:1.15}
+.local .choices button{white-space:normal;line-height:1.15;min-width:0}
 @media(max-width:990px){
  #paris-guide #districts .choices{grid-template-columns:.75fr 1.18fr 1.07fr}
 }
@@ -302,3 +302,51 @@ footer .brand{margin-right:auto;font-size:1.48rem}
 .city-location text{font-size:22px;font-weight:740;text-anchor:middle;fill:#133f5b;stroke:#fff;stroke-width:5;stroke-linejoin:round;paint-order:stroke}
 .city-location circle{fill:#df5038;stroke:#fff;stroke-width:4}
 @media(max-width:700px){.city-location>div{grid-template-columns:1fr}}
+
+/* Square postcard illustrations sit beside the introduction on wider screens. */
+.square-cover{--sky:#a5dfe6;--ground:#fff0d4;background:linear-gradient(160deg,var(--sky),var(--ground) 72%)}
+#amsterdam-guide .square-cover{--sky:#ffc6ab;--ground:#fff1d2}
+#vienna-guide .square-cover{--sky:#9be0ef;--ground:#fcf0cf}
+#prague-guide .square-cover{--sky:#f4cfc5;--ground:#fff1d5}
+#budapest-guide .square-cover{--sky:#ffb194;--ground:#fff0c1}
+#berlin-guide .square-cover{--sky:#8bd8ed;--ground:#ffefbe}
+@media(min-width:666px){
+ .square-cover .cover{left:auto;width:61%;object-position:center 16%;mask-image:linear-gradient(to right,transparent 0%,black 24%)}
+ .square-cover .hero-copy{width:45%}
+ .square-cover h1{font-size:clamp(46px,6.45vw,95px)}
+ .square-cover .region{font-size:clamp(.7rem,1.06vw,.9rem)}
+ #amsterdam-guide .square-cover h1{font-size:clamp(42px,5.9vw,88px)}
+ #athens-guide .square-cover .cover{object-position:center 13%}
+ #amsterdam-guide .square-cover .cover{object-position:center 3%}
+ #prague-guide .square-cover .cover,#berlin-guide .square-cover .cover{object-position:center 6%}
+ #budapest-guide .square-cover .cover{object-position:center 12%}
+}
+@media(max-width:665px){
+ .square-cover:before{display:none}
+ .square-cover .cover{height:58%;object-position:center 13%;mask-image:linear-gradient(transparent,#000 22%)}
+ .square-cover .hero-copy{width:89%}
+ .square-cover p{max-width:24em;text-wrap:balance}
+ .square-cover .region{letter-spacing:.09em}
+ .square-cover h1{font-size:min(11.9vw,4.2rem)}
+ #athens-guide .square-cover .cover,#prague-guide .square-cover .cover,#berlin-guide .square-cover .cover{object-position:center 17%}
+}
+
+.flag{flex-shrink:0}
+@media(max-width:374px){
+ .square-cover .cover{height:55%}
+ .square-cover .region{font-size:.67rem}
+}
+/* Keep architectural details in the visible area of the smaller crops. */
+:is(.spot,.day,.local) img[src$="/berlin/tower.webp"],
+:is(.spot,.day,.local) img[src$="/berlin/engel.webp"]{object-position:center 28%}
+:is(.spot,.day,.local) img[src$="/berlin/marien.webp"],
+:is(.spot,.day,.local) img[src$="/berlin/synagogue.webp"],
+:is(.spot,.day,.local) img[src$="/amsterdam/westerkerk.webp"],
+#districts img[src$="/prague/old-town.webp"],
+#districts img[src$="/prague/pavilion.webp"]{object-position:center 9%}
+:is(.spot,.day,.local) img[src$="/berlin/rathaus.webp"],
+:is(.spot,.day,.local) img[src$="/amsterdam/oude.webp"],
+:is(.spot,.day,.local) img[src$="/amsterdam/rembrandthuis.webp"],
+#districts img[src$="/budapest/market.webp"],
+#districts img[src$="/budapest/basilica.webp"]{object-position:center 16%}
+:is(.spot,.day) img[src$="/prague/petrin.webp"]{object-position:center top}

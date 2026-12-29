@@ -1,5 +1,5 @@
 import {useEffect,useRef,useState} from 'react'
-import {base,catalogUrl} from '../model.ts'
+import {base,catalogUrl,squareCover} from '../model.ts'
 import {Brand,ThemeControl} from '../GuideUI.tsx'
 import {TripPlan,CityBudget} from './TripPlan.tsx'
 import {Seasons} from './Seasons.tsx'
@@ -40,9 +40,10 @@ function Header(){
 }
 
 function Cover(){
- const {info,image,country}=useGuide()
- return <section className="hero" aria-labelledby="name">
-  <img className="cover" src={image('cover')} alt={info.alt} fetchPriority="high" width="2172" height="724"/>
+ const {info,image,country,slug}=useGuide()
+ const square=squareCover(slug)
+ return <section className={square?'hero square-cover':'hero'} aria-labelledby="name">
+  <img className="cover" src={image('cover')} alt={info.alt} fetchPriority="high" width={square?1024:2172} height={square?1024:724}/>
   <div className="hero-copy">
    <div className="region"><span className={'flag '+country.code}/>{country.name} · {info.region}</div>
    <h1 id="name">{info.name}<span>.</span></h1>
@@ -97,7 +98,7 @@ export function CityGuide({guide}:{guide:Guide}){
   <main className="wrap" id="main">
    <Cover/><TripPlan trip={trip}/><Walks trip={trip}/>
    <div className="section guide-pair"><Story id="districts"/><Story id="food"/></div>
-   <CityBudget trip={trip}/><Seasons/><Airport/><Location/>
+   <CityBudget trip={trip}/><Seasons/><div id="transport"><Airport/></div><Location/>
   </main>
   <footer className="wrap">
    <a className="brand" href="#top"><img src={base+'assets/further-mark.svg'} width="34" height="34" alt=""/><span>Further<b>.</b></span></a>
