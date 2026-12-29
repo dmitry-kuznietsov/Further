@@ -1,26 +1,3 @@
-<!doctype html>
-<html lang="ru"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Путеводитель · Further</title><link rel="stylesheet" href="./styles.css">
-<script src="./destinations.js"></script>
-</head><body>
-<header class="site-header shell"><a class="brand" href="./index.html"><img src="./assets/further-mark.svg" class="brand-mark" alt="">Further.</a>
-<a href="./index.html#destinations">Все города</a></header>
-<main class="shell city-main"></main>
-<script>
-try { document.documentElement.dataset.theme = localStorage.getItem('dalshe-theme')==='dark'?'dark':'light'; } catch {}
-const city = destinations.find(item => item.code===new URLSearchParams(location.search).get('city'));
-if(!city) location.replace('./index.html#destinations');
-else {
-  document.title=city.name+' · Further';
-  document.querySelector('main').innerHTML = `<section class="city-hero">
-    <img class="city-hero-image" src="./assets/${city.image}.webp" alt="${city.alt}">
-    <div class="city-hero-overlay"></div>
-    <div class="city-hero-content"><p class="eyebrow">${city.country}</p>
-    <h1 style="font-size:clamp(35px,8vw,95px)">${city.name}</h1>
-    <p>${city.description}</p></div></section>
-    <section class="city-section"><div class="city-section-heading"><div><p class="eyebrow">Идея для прогулки</p><h2>${city.idea}</h2></div>
-    <div><p>Аэропорты · ${city.airports}</p>
-    <a class="header-cta" href="./index.html?to=${city.code}#flight-search">Найти рейс</a></div></div></section>`;
-}
-</script></body></html>
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="robots" content="noindex"><title>Further</title>
+<a href="/Further/#destinations">К каталогу направлений</a>
+<script>const routes={"ROM":"/Further/cities/rome/","LIS":"/Further/cities/lisbon/","PAR":"/Further/cities/paris/","BCN":"/Further/cities/barcelona/","ATH":"/Further/cities/athens/","AMS":"/Further/cities/amsterdam/","VIE":"/Further/cities/vienna/","PRG":"/Further/cities/prague/","BUD":"/Further/cities/budapest/","MAD":"/Further/cities/madrid/","BER":"/Further/cities/berlin/"};const key=new URLSearchParams(location.search).get('city')||'ROM';location.replace(Object.hasOwn(routes,key)?routes[key]+location.hash:'/Further/#destinations')</script></html>

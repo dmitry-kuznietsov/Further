@@ -6,7 +6,8 @@
     "dev": "vite --host 0.0.0.0",
     "check": "tsc --noEmit && node --experimental-strip-types --test tests/*.test.mjs",
     "build": "npm run check && node scripts/build.mjs",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "pages": "npm run build && node scripts/pages.mjs"
   },
   "dependencies": {
     "leaflet": "1.9.4",
