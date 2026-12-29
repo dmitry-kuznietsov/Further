@@ -1,63 +1,32 @@
-// Направления и данные для карточек.
-const destinations = [
-  { name: 'Рим', search: 'Рим (ROM)', code: 'ROM', region: 'europe', country: 'Италия 🇮🇹', image: 'rome', alt: 'Рим на закате', description: 'Солнце, площади, паста', airports: 'Фьюмичино · Чампино', idea: 'Трастевере и Колизей', tone: 'peach' },
-  { name: 'Киото', search: 'Киото — Осака (KIX)', code: 'KIX', region: 'asia', country: 'Япония 🇯🇵', image: 'kyoto', alt: 'Традиционная улица в Киото весной', description: 'Тихие улочки и храмы', airports: 'Кансай (Осака)', idea: 'Гион и Фусими Инари', tone: 'lavender' },
-  { name: 'Лиссабон', search: 'Лиссабон (LIS)', code: 'LIS', region: 'europe', country: 'Португалия 🇵🇹', image: 'lisbon', alt: 'Жёлтый трамвай на улице Лиссабона', description: 'Трамваи и океанский воздух', airports: 'Умберту Делгаду', idea: 'Алфама и Белен', tone: 'yellow' },
-  { name: 'Бангкок', search: 'Бангкок (BKK)', code: 'BKK', region: 'asia', country: 'Таиланд 🇹🇭', image: 'bangkok', alt: 'Бангкок у реки на закате', description: 'Энергия большого города', airports: 'Суварнабхуми · Донмыанг', idea: 'Ват Арун и речные рынки', tone: 'mint' },
-  { name: 'Париж', search: 'Париж (PAR)', code: 'PAR', region: 'europe', country: 'Франция 🇫🇷', image: 'paris', alt: 'Парижская улица и Эйфелева башня', description: 'Кофе и длинные прогулки', airports: 'Шарль-де-Голль · Орли', idea: 'Маре и Монмартр', tone: 'cream' },
-  { name: 'Сеул', search: 'Сеул (SEL)', code: 'SEL', region: 'asia', country: 'Южная Корея 🇰🇷', image: 'seoul', alt: 'Дворец и современный Сеул вечером', description: 'Старое рядом с новым', airports: 'Инчхон · Кимпхо', idea: 'Букчон и дворцы', tone: 'blue' },
-  { name: 'Барселона', search: 'Барселона (BCN)', code: 'BCN', region: 'europe', country: 'Испания 🇪🇸', image: 'barcelona', alt: 'Мозаика парка Гуэль в Барселоне', description: 'Цвет, солнце и море', airports: 'Эль-Прат', idea: 'Парк Гуэль и Готический квартал', tone: 'coral' },
-  { name: 'Бали', search: 'Бали (DPS)', code: 'DPS', region: 'asia', country: 'Индонезия 🇮🇩', image: 'bali', alt: 'Зелёные рисовые террасы на Бали', description: 'Рисовые поля и океан', airports: 'Нгурах-Рай', idea: 'Убуд и рисовые террасы', tone: 'green' },
-  { name: 'Афины', search: 'Афины (ATH)', code: 'ATH', region: 'europe', country: 'Греция 🇬🇷', image: 'athens', alt: 'Акрополь над Афинами вечером', description: 'Античность и море', airports: 'Элефтериос Венизелос', idea: 'Акрополь и Плака', tone: 'sky' },
-  { name: 'Сингапур', search: 'Сингапур (SIN)', code: 'SIN', region: 'asia', country: 'Сингапур 🇸🇬', image: 'singapore', alt: 'Сады у залива в Сингапуре', description: 'Сад в центре будущего', airports: 'Чанги', idea: 'Сады у залива и Марина-Бэй', tone: 'pink' },
-  { name: 'Стамбул', search: 'Стамбул (IST)', code: 'IST', region: 'europe', country: 'Турция 🇹🇷', image: 'istanbul', alt: 'Стамбул и Босфор вечером', description: 'Два берега, тысяча историй', airports: 'Стамбул · Сабиха Гёкчен', idea: 'Босфор и Галата', tone: 'lime' },
-  { name: 'Ханой', search: 'Ханой (HAN)', code: 'HAN', region: 'asia', country: 'Вьетнам 🇻🇳', image: 'hanoi', alt: 'Улица Ханоя утром', description: 'Улочки и ароматный кофе', airports: 'Нойбай', idea: 'Старый квартал и Хоанкием', tone: 'sand' },
-  { name: 'Амстердам', search: 'Амстердам (AMS)', code: 'AMS', region: 'europe', country: 'Нидерланды 🇳🇱', image: 'amsterdam', alt: 'Каналы и старинные дома Амстердама', description: 'Каналы, велосипеды, уют', airports: 'Схипхол', idea: 'Йордан и музейный квартал', tone: 'blue' },
-  { name: 'Токио', search: 'Токио (TYO)', code: 'TYO', region: 'asia', country: 'Япония 🇯🇵', image: 'tokyo', alt: 'Вечерний Токио', description: 'Город ярких контрастов', airports: 'Ханэда · Нарита', idea: 'Сибуя и Асакуса', tone: 'lavender' },
-  { name: 'Вена', search: 'Вена (VIE)', code: 'VIE', region: 'europe', country: 'Австрия 🇦🇹', image: 'vienna', alt: 'Дворец Бельведер в Вене', description: 'Кофейни и имперские фасады', airports: 'Вена-Швехат', idea: 'Бельведер и старый город', tone: 'cream' },
-  { name: 'Дубай', search: 'Дубай (DXB)', code: 'DXB', region: 'asia', country: 'ОАЭ 🇦🇪', image: 'dubai', alt: 'Вечерняя панорама Дубая', description: 'Архитектура будущего', airports: 'Международный Дубай · Аль-Мактум', idea: 'Бурдж-Халифа и старые рынки', tone: 'yellow' },
-  { name: 'Прага', search: 'Прага (PRG)', code: 'PRG', region: 'europe', country: 'Чехия 🇨🇿', image: 'prague', alt: 'Карлов мост и башни Праги', description: 'Мосты и старые улицы', airports: 'Вацлав Гавел', idea: 'Карлов мост и Пражский град', tone: 'peach' },
-  { name: 'Гонконг', search: 'Гонконг (HKG)', code: 'HKG', region: 'asia', country: 'Гонконг 🇭🇰', image: 'hongkong', alt: 'Залив Виктория в Гонконге', description: 'Огни, паромы и высота', airports: 'Международный Гонконг', idea: 'Пик Виктория и набережная', tone: 'mint' },
-  { name: 'Будапешт', search: 'Будапешт (BUD)', code: 'BUD', region: 'europe', country: 'Венгрия 🇭🇺', image: 'budapest', alt: 'Парламент Будапешта у Дуная', description: 'Огни на берегах Дуная', airports: 'Ференц Лист', idea: 'Парламент и Рыбацкий бастион', tone: 'sky' },
-  { name: 'Куала-Лумпур', search: 'Куала-Лумпур (KUL)', code: 'KUL', region: 'asia', country: 'Малайзия 🇲🇾', image: 'kualalumpur', alt: 'Башни Петронас в Куала-Лумпуре', description: 'Небоскрёбы и зелёные парки', airports: 'Международный Куала-Лумпур', idea: 'Башни Петронас и Бату', tone: 'pink' },
-  { name: 'Мадрид', search: 'Мадрид (MAD)', code: 'MAD', region: 'europe', country: 'Испания 🇪🇸', image: 'madrid', alt: 'Улица Гран-Виа в Мадриде', description: 'Поздние ужины и искусство', airports: 'Адольфо Суарес Мадрид-Барахас', idea: 'Прадо и парк Ретиро', tone: 'coral' },
-  { name: 'Дели', search: 'Дели (DEL)', code: 'DEL', region: 'asia', country: 'Индия 🇮🇳', image: 'delhi', alt: 'Ворота Индии в Дели', description: 'Истории на каждом шагу', airports: 'Индира Ганди', idea: 'Ворота Индии и Старый Дели', tone: 'sand' },
-  { name: 'Берлин', search: 'Берлин (BER)', code: 'BER', region: 'europe', country: 'Германия 🇩🇪', image: 'berlin', alt: 'Бранденбургские ворота в Берлине', description: 'Свобода и новые идеи', airports: 'Берлин-Бранденбург', idea: 'Музейный остров и Кройцберг', tone: 'lime' },
-  { name: 'Абу-Даби', search: 'Абу-Даби (AUH)', code: 'AUH', region: 'asia', country: 'ОАЭ 🇦🇪', image: 'abudhabi', alt: 'Мечеть шейха Зайда в Абу-Даби', description: 'Белый камень и солнце', airports: 'Заид', idea: 'Мечеть шейха Зайда и Лувр', tone: 'green' }
-];
-
 // Популярные аэропорты и справочник стран.
 const airports = [
   ['София', 'SOF', 'Болгария', '🇧🇬'], ['Лондон', 'LON', 'Великобритания', '🇬🇧'], ['Париж', 'PAR', 'Франция', '🇫🇷'], ['Рим', 'ROM', 'Италия', '🇮🇹'],
   ['Милан', 'MIL', 'Италия', '🇮🇹'], ['Берлин', 'BER', 'Германия', '🇩🇪'], ['Мюнхен', 'MUC', 'Германия', '🇩🇪'], ['Амстердам', 'AMS', 'Нидерланды', '🇳🇱'],
   ['Барселона', 'BCN', 'Испания', '🇪🇸'], ['Мадрид', 'MAD', 'Испания', '🇪🇸'], ['Лиссабон', 'LIS', 'Португалия', '🇵🇹'], ['Афины', 'ATH', 'Греция', '🇬🇷'],
   ['Прага', 'PRG', 'Чехия', '🇨🇿'], ['Вена', 'VIE', 'Австрия', '🇦🇹'], ['Будапешт', 'BUD', 'Венгрия', '🇭🇺'], ['Варшава', 'WAW', 'Польша', '🇵🇱'],
-  ['Бухарест', 'BUH', 'Румыния', '🇷🇴'], ['Стамбул', 'IST', 'Турция', '🇹🇷'], ['Анталья', 'AYT', 'Турция', '🇹🇷'], ['Дубай', 'DXB', 'ОАЭ', '🇦🇪'],
-  ['Абу-Даби', 'AUH', 'ОАЭ', '🇦🇪'], ['Доха', 'DOH', 'Катар', '🇶🇦'], ['Токио', 'TYO', 'Япония', '🇯🇵'], ['Осака', 'OSA', 'Япония', '🇯🇵'],
-  ['Киото — Осака', 'KIX', 'Япония', '🇯🇵'], ['Сеул', 'SEL', 'Южная Корея', '🇰🇷'], ['Бангкок', 'BKK', 'Таиланд', '🇹🇭'], ['Сингапур', 'SIN', 'Сингапур', '🇸🇬'],
-  ['Ханой', 'HAN', 'Вьетнам', '🇻🇳'], ['Хошимин', 'SGN', 'Вьетнам', '🇻🇳'], ['Куала-Лумпур', 'KUL', 'Малайзия', '🇲🇾'], ['Бали', 'DPS', 'Индонезия', '🇮🇩'],
-  ['Гонконг', 'HKG', 'Китай', '🇭🇰'], ['Пекин', 'BJS', 'Китай', '🇨🇳'], ['Шанхай', 'SHA', 'Китай', '🇨🇳'], ['Дели', 'DEL', 'Индия', '🇮🇳'], ['Мумбаи', 'BOM', 'Индия', '🇮🇳']
+  ['Бухарест', 'BUH', 'Румыния', '🇷🇴'], ['Рим — Фьюмичино','FCO','Италия','🇮🇹'], ['Рим — Чампино','CIA','Италия','🇮🇹'],
+  ['Париж — Шарль-де-Голль','CDG','Франция','🇫🇷'], ['Париж — Орли','ORY','Франция','🇫🇷'], ['Париж — Бове','BVA','Франция','🇫🇷'],
+  ['Лондон — Станстед','STN','Великобритания','🇬🇧'], ['Лондон — Лутон','LTN','Великобритания','🇬🇧'],
+  ['Милан — Мальпенса','MXP','Италия','🇮🇹'], ['Милан — Бергамо','BGY','Италия','🇮🇹'], ['Бухарест — Отопени','OTP','Румыния','🇷🇴']
 ].map(([name, code, country, flag]) => ({ name, code, country, flag, countryCode: [...flag].map((char) => String.fromCharCode(char.codePointAt(0) - 127397)).join(''), rank: 3 }));
 
 const metroAirports = {
   LON: ['LHR', 'LGW', 'LTN', 'STN', 'LCY', 'SEN'],
   PAR: ['CDG', 'ORY', 'BVA'], ROM: ['FCO', 'CIA'], MIL: ['MXP', 'LIN', 'BGY'],
-  BUH: ['OTP', 'BBU'], TYO: ['HND', 'NRT'], OSA: ['KIX', 'ITM'],
-  SEL: ['ICN', 'GMP'], BJS: ['PEK', 'PKX']
+  BUH: ['OTP', 'BBU']
 };
 const metroAliases = new Map(Object.entries(metroAirports).flatMap(([metro, codes]) => codes.map((code) => [code, airports.find((item) => item.code === metro)?.name || ''])));
 const airportDisplayNames = {
   LHR: 'Лондон — Хитроу', LGW: 'Лондон — Гатвик', LTN: 'Лондон — Лутон', STN: 'Лондон — Станстед', LCY: 'Лондон — Сити', SEN: 'Лондон — Саутенд',
   CDG: 'Париж — Шарль-де-Голль', ORY: 'Париж — Орли', BVA: 'Париж — Бове',
   FCO: 'Рим — Фьюмичино', CIA: 'Рим — Чампино', MXP: 'Милан — Мальпенса', LIN: 'Милан — Линате', BGY: 'Милан — Бергамо',
-  OTP: 'Бухарест — Отопени', BBU: 'Бухарест — Бэняса', HND: 'Токио — Ханэда', NRT: 'Токио — Нарита', ITM: 'Осака — Итами',
-  ICN: 'Сеул — Инчхон', GMP: 'Сеул — Кимпхо', PEK: 'Пекин — Шоуду', PKX: 'Пекин — Дасин'
+  OTP: 'Бухарест — Отопени', BBU: 'Бухарест — Бэняса'
 };
 
 const countryNames = new Intl.DisplayNames(['ru'], { type: 'region' });
 const countryNamesEnglish = new Intl.DisplayNames(['en'], { type: 'region' });
 const countryFlag = (code) => /^[A-Z]{2}$/.test(code) ? [...code].map((char) => String.fromCodePoint(char.charCodeAt(0) + 127397)).join('') : '✈';
-const supportedCountries = new Set(`AL AD AT AZ BY BE BA BG HR CY CZ DK EE FI FR DE GR HU IS IE IT XK LV LI LT LU MT MD MC ME NL MK NO PL PT RO RU SM RS SK SI ES SE CH TR UA GB VA AX FO GI GG IM JE AF AM BH BD BT BN KH CN GE HK IN ID IR IQ IL JP JO KZ KW KG LA LB MO MY MV MN MM NP KP OM PK PS PH QA SA SG KR LK SY TW TJ TH TL TM AE UZ VN YE`.split(' '));
+const supportedCountries = new Set('AL AT BY BE BA BG HR CZ DK EE FI FR DE GR HU IS IE IT XK LV LT LU MT MD ME NL MK NO PL PT RO SM RS SK SI ES SE CH UA GB AD LI MC VA'.split(' '));
 const normalizeSearch = (value) => String(value).toLocaleLowerCase('ru-RU').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 const escapeHTML = (value) => String(value).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
 let airportCatalog = airports;
@@ -117,17 +86,17 @@ let passengers = 1;
 // Генерация карточек направлений.
 $('#destination-grid').innerHTML = destinations.map((item, index) => `
   <article class="destination-card tone-${item.tone} reveal" data-region="${item.region}" style="--delay:${(index % 4) * 60}ms">
-    <button class="destination-action" type="button" data-code="${item.code}" data-name="${item.search}" aria-label="Выбрать направление: ${item.name}">
+    <a class="destination-action" href="./${item.code === 'ROM' ? 'city' : 'guide'}.html?city=${item.code}" aria-label="Открыть путеводитель — ${item.name}">
       <span class="card-photo"><img src="./assets/${item.image}.webp" alt="${item.alt}" loading="lazy"><span class="card-badge">${item.country}</span></span>
-      <span class="card-body"><span><small>${pad(index + 1)} / ${item.region === 'europe' ? 'ЕВРОПА' : 'АЗИЯ'}</small><strong>${item.name}</strong><span class="card-description">${item.description}</span></span></span>
-      <span class="card-details"><span><small>АЭРОПОРТЫ</small><strong>${item.airports}</strong></span><span><small>ЧТО ПОСМОТРЕТЬ</small><strong>${item.idea}</strong></span></span>
-    </button>
-    ${item.code === 'ROM' ? '<a class="city-card-link" href="./city.html?city=ROM">Путеводитель по городу ↗</a>' : item.code === 'KIX' ? '<a class="city-card-link" href="./cities/kyoto.html">Путеводитель по городу ↗</a>' : ''}
+      <span class="card-body"><span><strong>${item.name} ↗</strong><span class="card-description">${item.description}</span></span></span>
+      <span class="card-details"><span><small>ПРОГУЛКА</small><strong>${item.idea}</strong></span></span>
+    </a>
   </article>`).join('');
 
 function showMessage(text, error = false) { message.textContent = text; message.classList.toggle('error', error); }
 // Баннер и карусель городов.
-const ideaPool = [10, 0, 3, 4, 7, 5, 1, 2, 6, 8, 9, 11].map((index) => destinations[index]);
+const ideaPool = destinations;
+$('#idea-counter').textContent = '01 / ' + pad(ideaPool.length);
 let ideaIndex = 0;
 const ideaPhoto = $('.spotlight-image');
 const ideaRail = $('#idea-rail');
@@ -190,7 +159,7 @@ function setIdeaDestination(item) {
   destination.value = item.search;
   destination.dataset.code = item.code;
   destination.removeAttribute('aria-invalid');
-  showMessage(`${item.name} выбран. Укажите город вылета и проверьте даты.`);
+  showMessage(`Направление — ${item.name}. Укажите город вылета и проверьте даты.`);
 }
 $$('.spotlight-option').forEach((button) => button.addEventListener('click', () => {
   const index = Number(button.dataset.ideaIndex);
@@ -223,7 +192,7 @@ function renderCityOptions(input, keepScroll = false) {
   const panel = $(`#${input.id}-options`);
   const previousScroll = panel.scrollTop;
   const query = normalizeSearch(input.value.trim());
-  const popularCodes = input === destination ? ['ROM', 'KIX', 'LIS', 'BKK', 'PAR', 'SEL', 'DPS'] : ['SOF', 'LON', 'PAR', 'ROM', 'IST', 'DXB', 'BKK'];
+  const popularCodes = input === destination ? ['ROM','LIS','BCN','PAR','MAD','ATH','VIE'] : ['SOF','LON','PAR','ROM','BER','VIE','BUD'];
   const showingCountries = !query && input.dataset.mode === 'countries';
   const scored = query ? airportCatalog.filter((item) => !input.dataset.requireAirport || !metroAirports[item.code]).map((item) => {
     const name = normalizeSearch(item.name);
@@ -241,7 +210,7 @@ function renderCityOptions(input, keepScroll = false) {
   const countryMarkup = availableCountries.map((item) => `<button type="button" class="country-option" role="option" data-country="${escapeHTML(item.name)}"><span class="option-flag" aria-hidden="true">${item.flag}</span><strong>${escapeHTML(item.name)}</strong><small>${item.count}</small></button>`).join('');
   panel.innerHTML = showingCountries
     ? `<div class="popover-title">Все страны · ${availableCountries.length}</div>${countryMarkup}`
-    : `<div class="popover-title">${query ? `Найдено аэропортов: ${scored.length}${scored.length > limit ? ` · показаны первые ${limit}` : ''}` : 'Популярные города'}</div>${cityMarkup || '<p class="no-results">Не нашли аэропорт. Попробуйте название города, страны или трёхбуквенный код.</p>'}${query && scored.length > limit ? `<button type="button" class="show-more-airports"><strong>Показать ещё аэропорты</strong><small>+${Math.min(40, scored.length - limit)}</small></button>` : ''}${!query ? `<button type="button" class="all-countries"><span class="option-flag" aria-hidden="true">◎</span><strong>Все страны Европы и Азии</strong><small>${availableCountries.length}</small></button>` : ''}`;
+    : `<div class="popover-title">${query ? `Найдено аэропортов: ${scored.length}${scored.length > limit ? ` · показаны первые ${limit}` : ''}` : 'Популярные города'}</div>${cityMarkup || '<p class="no-results">Не нашли аэропорт. Попробуйте название города, страны или трёхбуквенный код.</p>'}${query && scored.length > limit ? `<button type="button" class="show-more-airports"><strong>Показать ещё аэропорты</strong><small>+${Math.min(40, scored.length - limit)}</small></button>` : ''}${!query ? `<button type="button" class="all-countries"><span class="option-flag" aria-hidden="true">◎</span><strong>Все страны Европы</strong><small>${availableCountries.length}</small></button>` : ''}`;
   panel.scrollTop = keepScroll ? previousScroll : 0;
   openPopover(panel, input);
 }
@@ -393,7 +362,7 @@ function readSearch(specificAirports = false) {
   if (!validCode(from) || !validCode(to)) {
     const missing = !validCode(from) ? origin : destination;
     missing.setAttribute('aria-invalid', 'true');
-    showMessage('Выберите аэропорт Европы или Азии из списка.', true);
+    showMessage('Выберите аэропорт Европы из списка.', true);
     missing.focus(); return null;
   }
   if (from === to) { destination.setAttribute('aria-invalid', 'true'); showMessage('Города вылета и прилёта должны отличаться.', true); destination.focus(); return null; }
@@ -472,12 +441,8 @@ destinationLess.addEventListener('click', () => {
   $('#destinations').scrollIntoView({ behavior: 'smooth', block: 'start' });
 });
 renderDestinations();
-$('.destination-action').forEach((button) => button.addEventListener('click', () => {
-  destination.value = button.dataset.name; destination.dataset.code = button.dataset.code;
-  showMessage(`${button.dataset.name.replace(/ \([A-Z]{3}\)$/, '')} выбран. Укажите город вылета и проверьте даты.`);
-  $('#flight-search').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  window.setTimeout(() => origin.focus({ preventScroll: true }), 350);
-}));
+const requestedCity = destinations.find(item => item.code === new URLSearchParams(location.search).get('to'));
+if (requestedCity) setIdeaDestination(requestedCity);
 
 // Появление блоков при прокрутке.
 if ('IntersectionObserver' in window) {
@@ -489,37 +454,3 @@ if ('IntersectionObserver' in window) {
 }
 
 
-// Reading progress: update the fill width from the real document scroll position.
-(() => {
-  const progressBar = document.getElementById('home-reading-progress-bar');
-  if (!progressBar) return;
-
-  let frameRequested = false;
-  const updateProgress = () => {
-    const root = document.documentElement;
-    const scrollTop = window.scrollY || root.scrollTop || document.body.scrollTop || 0;
-    const scrollableHeight = Math.max(
-      document.body.scrollHeight,
-      root.scrollHeight,
-      document.body.offsetHeight,
-      root.offsetHeight
-    ) - window.innerHeight;
-    const progress = scrollableHeight > 0
-      ? Math.min(100, Math.max(0, (scrollTop / scrollableHeight) * 100))
-      : 0;
-    progressBar.style.width = progress + '%';
-    frameRequested = false;
-  };
-
-  const scheduleUpdate = () => {
-    if (frameRequested) return;
-    frameRequested = true;
-    window.requestAnimationFrame(updateProgress);
-  };
-
-  window.addEventListener('scroll', scheduleUpdate, { passive: true });
-  window.addEventListener('resize', scheduleUpdate, { passive: true });
-  window.addEventListener('load', scheduleUpdate);
-  window.addEventListener('pageshow', scheduleUpdate);
-  scheduleUpdate();
-})();

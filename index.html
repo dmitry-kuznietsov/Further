@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6f8fc">
-  <meta name="description" content="Откройте Европу и Азию по-новому. Выберите маршрут и перейдите к поиску билетов на Wizz Air или Ryanair.">
+  <meta name="description" content="Откройте Европу по-новому. Выберите маршрут и перейдите к поиску билетов на Wizz Air или Ryanair.">
   <title>Further — лететь навстречу новому</title>
   <link rel="icon" type="image/svg+xml" href="./favicon-further.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,7 +14,8 @@
   <link rel="preload" href="./assets/hero-mountains-green.webp" as="image">
   <link rel="stylesheet" href="./styles.css">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('dalshe-theme')==='dark'?'dark':'light'}catch(e){}</script>
-  <script src="./app.js" defer></script>
+  <script src="./destinations.js" defer></script>
+  <script src="./app.js?v=europe" defer></script>
   <script src="./reading-progress.js" defer></script>
 </head>
 <body>
@@ -56,25 +57,25 @@
 
     <!-- Баннер с каруселью городов -->
     <section class="spotlight shell reveal" aria-labelledby="spotlight-title">
-      <div class="spotlight-image"><img id="idea-image" src="./assets/istanbul.webp" alt="Стамбул и Босфор вечером" loading="lazy"></div>
+      <div class="spotlight-image"><img id="idea-image" src="./assets/rome.webp" alt="Рим на закате" loading="lazy"></div>
       <div class="spotlight-shade" aria-hidden="true"></div>
       <div class="spotlight-inner">
-        <div class="spotlight-top"><span class="spotlight-kicker"><i aria-hidden="true"></i> НАПРАВЛЕНИЕ ПО НАСТРОЕНИЮ</span><span class="spotlight-meta"><button id="idea-play-toggle" type="button" aria-label="Остановить карусель городов">Пауза</button><span id="idea-counter">01 / 12</span></span></div>
-        <div class="spotlight-main"><h2 id="spotlight-title">Выбирай момент.<br><em>Город найдётся.</em></h2><div class="spotlight-place"><strong id="idea-city" aria-live="polite">Стамбул</strong></div><div class="spotlight-actions"><button id="idea-pick" class="idea-pick" type="button">К форме поиска</button></div></div>
+        <div class="spotlight-top"><span class="spotlight-kicker"><i aria-hidden="true"></i> НАПРАВЛЕНИЕ ПО НАСТРОЕНИЮ</span><span class="spotlight-meta"><button id="idea-play-toggle" type="button" aria-label="Остановить карусель городов">Пауза</button><span id="idea-counter">01 / 11</span></span></div>
+        <div class="spotlight-main"><h2 id="spotlight-title">Выбирай момент.<br><em>Город найдётся.</em></h2><div class="spotlight-place"><strong id="idea-city" aria-live="polite">Рим</strong></div><div class="spotlight-actions"><button id="idea-pick" class="idea-pick" type="button">К форме поиска</button></div></div>
         <div class="spotlight-rail" id="idea-rail" role="group" aria-label="Карусель городов — прокрутите для выбора"></div>
       </div>
     </section>
     <!-- Каталог направлений с фильтрами и пагинацией -->
     <section class="destinations shell" id="destinations" aria-labelledby="destinations-title">
-      <div class="section-heading reveal"><div><p class="eyebrow muted">КОЛЛЕКЦИЯ ВДОХНОВЕНИЯ</p><h2 id="destinations-title">Места, которые<br><em>зовут в дорогу.</em></h2></div><div class="section-side"><p>От городов для длинных прогулок до уголков, где хочется просто остановиться и смотреть по сторонам.</p><div class="region-filters" role="group" aria-label="Регион направлений"><button class="filter is-active" type="button" data-filter="all" aria-pressed="true">Все <span>24</span></button><button class="filter" type="button" data-filter="europe" aria-pressed="false">Европа <span>12</span></button><button class="filter" type="button" data-filter="asia" aria-pressed="false">Азия <span>12</span></button></div></div></div>
+      <div class="section-heading reveal"><div><p class="eyebrow muted">КОЛЛЕКЦИЯ ВДОХНОВЕНИЯ</p><h2 id="destinations-title">Места, которые<br><em>зовут в дорогу.</em></h2></div><div class="section-side"><p>От городов для длинных прогулок до уголков, где хочется просто остановиться и смотреть по сторонам.</p></div></div>
       <div class="destination-grid" id="destination-grid"></div>
-      <div class="destination-more-wrap"><p id="destination-progress" aria-live="polite">Показано 8 из 24</p><div class="destination-controls"><button class="destination-more" id="destination-more" type="button"><span>Показать больше</span><small id="destination-more-count">+8</small></button><button class="destination-less" id="destination-less" type="button" hidden>Показать меньше</button></div></div>
-      <p class="destination-note">Нажмите на место — оно появится в форме поиска. И пусть планы станут ближе.</p>
+      <div class="destination-more-wrap"><p id="destination-progress" aria-live="polite">Показано 8 из 11</p><div class="destination-controls"><button class="destination-more" id="destination-more" type="button"><span>Показать больше</span><small id="destination-more-count">+8</small></button><button class="destination-less" id="destination-less" type="button" hidden>Показать меньше</button></div></div>
+      <p class="destination-note">Нажмите на карточку, чтобы открыть путеводитель и выбрать рейс.</p>
     </section>
     <!-- Три шага от идеи до поиска билета -->
     <section class="how-it-works shell reveal" id="how-it-works" aria-labelledby="how-title"><div class="how-heading"><p class="eyebrow">ВСЁ ОЧЕНЬ ПРОСТО</p><h2 id="how-title">От идеи<br><em>до маршрута.</em></h2></div><div class="steps"><div class="step"><span class="step-number">01</span><h3>Выберите место</h3><p>Найдите город в коллекции или введите свой маршрут.</p></div><div class="step"><span class="step-number">02</span><h3>Откройте поиск</h3><p>Перейдите с выбранными датами на Wizz Air или Ryanair.</p></div><div class="step"><span class="step-number">03</span><h3>Летите дальше</h3><p>Проверьте рейсы и оформите билет у авиакомпании.</p></div></div></section>
   </main>
   <!-- Подвал и ссылки на авиакомпании -->
-  <footer class="site-footer shell"><div class="footer-main"><div class="footer-intro"><span class="footer-eyebrow"><span aria-hidden="true">✈︎</span> ЕВРОПА / АЗИЯ / ГДЕ УГОДНО</span><h2>Мир больше,<br><em>чем планы.</em></h2><p>Выбери направление и лети за новыми историями.</p><a class="footer-search" href="#flight-search">Найти свой маршрут</a></div><div class="footer-airlines"><span class="footer-airlines-label">ПЕРЕЙТИ К АВИАКОМПАНИИ</span><a class="footer-airline footer-wizz" href="https://www.wizzair.com/" target="_blank" rel="noopener noreferrer"><span class="footer-airline-mark" aria-hidden="true">W</span><span><small>ИСКАТЬ БИЛЕТЫ НА</small><strong>Wizz Air</strong></span></a><a class="footer-airline footer-ryanair" href="https://www.ryanair.com/" target="_blank" rel="noopener noreferrer"><span class="footer-airline-mark" aria-hidden="true">R</span><span><small>ИСКАТЬ БИЛЕТЫ НА</small><strong>Ryanair</strong></span></a></div></div><div class="footer-base"><a class="brand" href="#top" aria-label="Further — наверх"><img class="brand-mark" src="./assets/further-mark.svg" alt=""><span>Further<span class="brand-dot">.</span></span></a><p>Цены билетов здесь не отображаются. Актуальность рейсов и условия покупки проверяйте на сайте авиакомпании.</p><a class="back-top" href="#top" aria-label="Наверх страницы">Наверх</a></div></footer>
+  <footer class="site-footer shell"><div class="footer-main"><div class="footer-intro"><span class="footer-eyebrow"><span aria-hidden="true">✈︎</span> ПО ЕВРОПЕ</span><h2>Мир больше,<br><em>чем планы.</em></h2><p>Выбери направление и лети за новыми историями.</p><a class="footer-search" href="#flight-search">Найти свой маршрут</a></div><div class="footer-airlines"><span class="footer-airlines-label">ПЕРЕЙТИ К АВИАКОМПАНИИ</span><a class="footer-airline footer-wizz" href="https://www.wizzair.com/" target="_blank" rel="noopener noreferrer"><span class="footer-airline-mark" aria-hidden="true">W</span><span><small>ИСКАТЬ БИЛЕТЫ НА</small><strong>Wizz Air</strong></span></a><a class="footer-airline footer-ryanair" href="https://www.ryanair.com/" target="_blank" rel="noopener noreferrer"><span class="footer-airline-mark" aria-hidden="true">R</span><span><small>ИСКАТЬ БИЛЕТЫ НА</small><strong>Ryanair</strong></span></a></div></div><div class="footer-base"><a class="brand" href="#top" aria-label="Further — наверх"><img class="brand-mark" src="./assets/further-mark.svg" alt=""><span>Further<span class="brand-dot">.</span></span></a><p>Цены билетов здесь не отображаются. Актуальность рейсов и условия покупки проверяйте на сайте авиакомпании.</p><a class="back-top" href="#top" aria-label="Наверх страницы">Наверх</a></div></footer>
 </body>
 </html>

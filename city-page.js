@@ -233,10 +233,7 @@ function initPlanner(){
   if(!chosen.length){
    const li=document.createElement('li');li.textContent=copy[lang].planEmpty;list.append(li);
   }else chosen.forEach(index=>{const li=document.createElement('li');li.textContent=names[lang][index];list.append(li);});
-  count.textContent=chosen.length+' '+copy[lang].planPlaces;
-  const km=[0,1,2,3,4].filter(i=>chosen.includes(i)).length;
-  const distance=chosen.length<2?0:chosen.length===2?1.8:chosen.length===3?2.7:chosen.length===4?3.5:4.2;
-  walk.textContent=(lang==='ru'?'около ':'about ')+distance.toLocaleString(lang==='ru'?'ru-RU':'en-US')+' km';
+  count.textContent=chosen.length+' '+(lang==='ru'?['мест','место','места','места','места','мест'][chosen.length]:chosen.length===1?'stop':'stops');
   const min=chosen.reduce((sum,i)=>sum+[150,45,45,30,90][i],0);
   const max=chosen.reduce((sum,i)=>sum+[180,60,60,45,120][i],0);
   time.textContent=chosen.length?Math.round(min/60)+'–'+Math.round(max/60)+' '+copy[lang].planHours:'—';

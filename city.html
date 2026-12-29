@@ -10,14 +10,14 @@
 <link rel="stylesheet" href="./styles.css">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('dalshe-theme')==='dark'?'dark':'light'}catch(e){}</script>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script><script src="./city-page.js" defer></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script><script src="./city-page.js?v=europe" defer></script>
 </head>
 <body>
 <div class="city-reading-progress" aria-hidden="true"><span id="city-reading-progress-bar"></span></div>
 <a class="skip-link" href="#main">К содержимому</a>
 <header class="site-header shell">
 <a class="brand" href="./index.html#top"><img class="brand-mark" src="./assets/further-mark.svg" alt=""><span>Further<span class="brand-dot">.</span></span></a>
-<div class="header-actions"><button class="theme-toggle" id="language-toggle" type="button">EN</button><button class="theme-toggle" id="theme-toggle" type="button"><span class="theme-toggle-icon"></span><span class="theme-toggle-text">Тёмная тема</span></button><a class="header-cta" href="./index.html#flight-search" data-i18n="flight">Найти рейс</a></div>
+<div class="header-actions"><button class="theme-toggle" id="language-toggle" type="button">EN</button><button class="theme-toggle" id="theme-toggle" type="button"><span class="theme-toggle-icon"></span><span class="theme-toggle-text">Тёмная тема</span></button><a class="header-cta" href="./index.html?to=ROM#flight-search" data-i18n="flight">Найти рейс</a></div>
 </header>
 <main id="main" class="city-main shell">
 <nav class="city-breadcrumb"><a href="./index.html#destinations" data-i18n="all">Все направления</a><span>/</span><span data-i18n="italy">Италия</span></nav>
@@ -57,7 +57,7 @@
   <div class="city-planner-result" aria-live="polite">
    <div class="city-planner-result-top"><span data-i18n="planYourRoute">ВАШ МАРШРУТ</span><strong id="planner-count">5 мест</strong></div>
    <ol id="planner-itinerary"><li>Колизей и Форум</li><li>Капитолийский холм</li><li>Пантеон</li><li>Фонтан Треви</li><li>Трастевере</li></ol>
-   <div class="city-planner-stats"><div><strong id="planner-walk">около 4 км</strong><span data-i18n="planDistance">пешком</span></div><div><strong id="planner-time">5–7 ч</strong><span data-i18n="planTime">на посещение</span></div></div>
+   <div class="city-planner-stats"><div hidden><strong id="planner-walk">около 4 км</strong><span data-i18n="planDistance">пешком</span></div><div><strong id="planner-time">5–7 ч</strong><span data-i18n="planTime">на посещение</span></div></div>
    <div class="city-planner-actions"><button type="button" id="planner-map" data-i18n="planShowMap">Показать на карте</button><button type="button" id="planner-reset" data-i18n="planReset">Выбрать всё</button></div>
   </div>
  </div>
@@ -68,7 +68,7 @@
 <p data-i18n="tip3"><strong>Вода:</strong> В городе есть питьевые фонтанчики nasoni, можно пополнять бутылку.</p>
 <p data-i18n="tip4"><strong>Темп:</strong> Не планируйте слишком много на один день — расстояния на карте обманчивы.</p>
 </div></section>
-<section class="city-bottom-cta"><div><h2 data-i18n="ctaTitle">Рим уже ждёт.</h2><p data-i18n="ctaCopy">Выберите даты и проверьте варианты перелёта.</p></div><a href="./index.html#flight-search" class="header-cta" data-i18n="flight">Найти рейс</a></section>
+<section class="city-bottom-cta"><div><h2 data-i18n="ctaTitle">Рим уже ждёт.</h2><p data-i18n="ctaCopy">Выберите даты и проверьте варианты перелёта.</p></div><a href="./index.html?to=ROM#flight-search" class="header-cta" data-i18n="flight">Найти рейс</a></section>
 </main>
 <footer class="site-footer shell city-footer"><div class="footer-base"><a class="brand" href="./index.html#top"><img class="brand-mark" src="./assets/further-mark.svg" alt=""><span>Further<span class="brand-dot">.</span></span></a><p>Further · <span data-i18n="footer">Путешествия начинаются с любопытства.</span></p><a class="back-top" href="#main" data-i18n="top">Наверх</a></div></footer>
 </body></html>
