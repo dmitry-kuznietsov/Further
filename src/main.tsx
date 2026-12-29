@@ -1,14 +1,17 @@
 import 'leaflet/dist/leaflet.css'
 import {hydrateRoot} from 'react-dom/client'
 import {Theme} from './Layout.tsx'
-import {Catalog,Spotlight} from './Catalog.tsx'
+import {Spotlight} from './Spotlight.tsx'
+import {initCatalog} from './catalogNavigation.ts'
+import './catalog.css'
 import './base.css'
 import './design.css'
 import {Weather} from './Weather.tsx'
 
 hydrateRoot(document.getElementById('theme')!,<Theme/>)
-if(document.getElementById('destinations')){
- hydrateRoot(document.getElementById('destinations')!,<Catalog/>)
+const catalog=document.getElementById('destinations')
+if(catalog){
+ initCatalog(catalog)
  hydrateRoot(document.getElementById('spotlight')!,<Spotlight/>)
  import('./Search.tsx').then(({Search})=>hydrateRoot(document.getElementById('search')!,<Search/>))
 }

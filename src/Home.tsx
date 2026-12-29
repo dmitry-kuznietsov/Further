@@ -1,4 +1,5 @@
-import {Catalog,Spotlight} from './Catalog.tsx'
+import {Catalog} from './Catalog.tsx'
+import {Spotlight} from './Spotlight.tsx'
 import {Search} from './Search.tsx'
 
 export function Home(){

@@ -4,6 +4,7 @@ import {runInNewContext} from 'node:vm'
 import {cities} from '../src/cities.ts'
 import {countries} from '../src/countries.ts'
 import {guides} from '../src/guides.ts'
+import {postcardStats} from '../src/postcard.ts'
 import {catalogUrl,base,route} from '../src/model.ts'
 import {countryRedirects,redirects} from '../src/redirects.ts'
 
@@ -51,5 +52,19 @@ test('each one-day city includes a weekend plan and local transport',()=>{
  for(const city of cities.filter(c=>!c.dayCount)){
   const {visit}=guides[city.slug]
   for(const field of ['weekend','travel'])assert.ok(visit[field].trim(),city.slug+' '+field)
+ }
+})
+
+test('city postcards reflect the number of walks and distinct stops in each guide',()=>{
+ for(const city of cities){
+  const stats=postcardStats(guides[city.slug])
+  assert.deepEqual(stats,city.dayCount===5?{walks:'5 прогулок',places:21}:{walks:'1 прогулка',places:5},city.slug)
+ }
+})
+test('repeat stops count once across walks and walk counts agree in Russian',()=>{
+ const day={stops:[{id:'gate'},{id:'bridge'}]}
+ for(const [n,word] of [[2,'прогулки'],[11,'прогулок'],[21,'прогулка']]){
+  const days=Array(n).fill(day)
+  assert.deepEqual(postcardStats({days}),{walks:n+' '+word,places:2})
  }
 })

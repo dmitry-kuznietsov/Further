@@ -2,7 +2,7 @@ export type Country = {
   slug:string; name:string; code:string
 }
 export type City = {
-  slug:string; country:string; name:string; to:string; code:string; tone:string; alt:string
+  slug:string; country:string; name:string; to:string; code:string; alt:string
   description:string; idea:string; airports:string[]; dayCount?:number
 }
 export type Stop = {id:string; name:string; note:string; minutes:number; lat:number; lng:number}

@@ -18,7 +18,7 @@ for(const name of [...images, 'further-mark.svg','hero-mountains-green.webp']) {
   await mkdir('dist/assets',{recursive:true})
   await cp('assets/'+name,'dist/assets/'+name)
 }
-for(const slug of ['barcelona','madrid','rome','lisbon','paris'])await cp('assets/'+slug,'dist/assets/'+slug,{recursive:true})
+for(const dir of ['barcelona','madrid','rome','lisbon','paris','postcards'])await cp('assets/'+dir,'dist/assets/'+dir,{recursive:true})
 for (const name of ['favicon-further.svg','airport-catalog.json']) await cp(name,'dist/'+name)
 const results=[]
 for(const path of paths){
@@ -33,8 +33,17 @@ for(const path of paths){
   assert.equal((html.match(/<h1[ >]/g)||[]).length,1,path)
   assert.ok(html.includes('<meta name="description"')&&!html.includes('undefined/'),path)
   assert.ok(!html.includes('/countries/'),'Obsolete country link on '+path)
-  if(path===base)assert.ok(!html.includes('country-picker')&&!html.includes('?country='),'Old country filter')
-  else assert.ok(html.includes('id="quarter"')&&html.includes('class="season-track"'),path+' quarterly temperatures')
+  if(path===base){
+    assert.ok(!html.includes('country-picker')&&!html.includes('?country='),'Old country filter')
+    const cards=[...html.matchAll(/<a class="travel-card postcard" href="([^"]+)"[^>]*>(.*?)<\/a>/gs)]
+    assert.deepEqual(cards.map(([,href])=>href).sort(),paths.filter(p=>p!==base).sort(),'A postcard for every guide')
+    const stamps=new Set()
+    for(const [,href,card] of cards){
+      const icon=card.match(/<svg class="stamp".*?<g [^>]+>(.+?)<\/g>/s)?.[1]
+      assert.ok(icon&&!stamps.has(icon),'Missing or duplicate stamp on '+href)
+      stamps.add(icon)
+    }
+  }else assert.ok(html.includes('id="quarter"')&&html.includes('class="season-track"'),path+' quarterly temperatures')
   if(path!==base){
     for(const id of ['plan','route','districts','food','weather','airports',...(entryFor(path)==='src/main.tsx'?[]:['budget'])])
       assert.equal(html.split('id="'+id+'"').length,2,path+' #'+id)

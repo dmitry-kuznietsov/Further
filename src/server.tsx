@@ -46,8 +46,6 @@ export function render(path:string,js:string,styles:string[]=[]) {
 <meta property="og:title" content="${title}"><meta property="og:description" content="${description}">
 <meta property="og:image" content="${new URL(photo(guide?guide.slug+'/cover':city?.slug||'hero-mountains-green'),site)}">
 <link rel="icon" href="${base}favicon-further.svg">
-${guide?'':`<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap">`}
 ${styles.map(css=>'<link rel="stylesheet" href="'+css+'">').join('')}
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('dalshe-theme')==='dark'?'dark':'light'}catch{}</script>
 <script type="module" src="${js}"></script></head><body>${body}</body></html>`
