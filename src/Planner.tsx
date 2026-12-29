@@ -56,7 +56,40 @@ function WalkMap({chosen,active,focusStop}:{chosen:Stop[];active:string;focusSto
  </div>
 }
 
-export function Planner({stops,slug}:{stops:Stop[];slug:string}){
+type PlannerProps={stops?:Stop[];slug:string;days?:{title:string;stops:Stop[]}[]}
+export function Planner({stops,slug,days}:PlannerProps){
+ const [index,select]=useState(0)
+ useEffect(()=>{
+  if(!days)return
+  const read=()=>{
+   const value=Number(new URLSearchParams(location.search).get('day'))
+   select(Number.isInteger(value)&&value>0&&value<=days.length?value-1:0)
+  }
+  read()
+  window.addEventListener('popstate',read)
+  return ()=>window.removeEventListener('popstate',read)
+ },[days])
+ function change(i:number){
+  select(i)
+  const url=new URL(location.href)
+  url.searchParams.set('day',String(i+1))
+  url.hash='route'
+  history.replaceState(history.state,'',url)
+ }
+ const day=days?.[index]
+ const storageKey=index===0?slug:slug+'-day-'+(index+1)
+ return <>
+  {days&&day&&<div className="daily-walk">
+   <div role="group" aria-label="День прогулки">{days.map((d,i)=>
+    <button type="button" key={d.title} aria-pressed={i===index} onClick={()=>change(i)}>День {i+1}</button>
+   )}</div>
+   <h3 aria-live="polite">{day.title}</h3>
+  </div>}
+  <DayPlanner key={storageKey} stops={day?.stops??stops??[]} slug={storageKey}/>
+ </>
+}
+
+function DayPlanner({stops,slug}:{stops:Stop[];slug:string}){
  const all=stops.map(s=>s.id)
  const key='further-walk-'+slug
  const [ids,set]=useState(all),[active,focusStop]=useState('')

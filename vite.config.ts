@@ -11,8 +11,8 @@ export default defineConfig({
         const url = new URL(req.url || '/', 'http://localhost')
         if (!url.pathname.startsWith('/Further/') || !url.pathname.endsWith('/')) return next()
         try {
-          const {render} = await server.ssrLoadModule('/src/server.tsx')
-          const html = render(url.pathname, '/Further/src/main.tsx', '')
+          const {render,entryFor} = await server.ssrLoadModule('/src/server.tsx')
+          const html = render(url.pathname, '/Further/'+entryFor(url.pathname), '')
           res.setHeader('content-type','text/html;charset=utf-8')
           res.end(await server.transformIndexHtml(url.pathname,html))
         } catch(e) { next(e) }

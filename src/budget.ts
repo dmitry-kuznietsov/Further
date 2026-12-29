@@ -1,0 +1,39 @@
+import type {SpainCity} from './spain.ts'
+
+export const lengths = [2,3,5] as const
+export type Stay = typeof lengths[number]
+export const categories = ['room','food','transit','sights','flight'] as const
+export type Prices = Record<typeof categories[number],number>
+export type TripPlan = {days:Stay; people:number; prices:Prices}
+
+// Rounded mid-range daily spending from Budget Your Trip (December 2026).
+// The source gives half the price of a double room. Flights are optional.
+const initial: Record<SpainCity,Prices> = {
+ barcelona:{room:184,food:58,transit:19,sights:33,flight:0},
+ madrid:{room:156,food:59,transit:18,sights:33,flight:0}
+}
+export const newPlan=(city:SpainCity):TripPlan=>({days:3,people:2,prices:{...initial[city]}})
+
+export function validPlan(value:unknown):value is TripPlan{
+ if(!value||typeof value!=='object')return false
+ const p=value as TripPlan
+ return lengths.includes(p.days)&&Number.isInteger(p.people)&&p.people>=1&&p.people<=8&&
+  categories.every(key=>{
+   const price=p.prices?.[key]
+   return Number.isInteger(price)&&price>=0&&price<=99999
+  })
+}
+
+export function estimate({prices,people,days}:TripPlan){
+ const nights=days-1
+ const rooms=Math.ceil(people/2)
+ const costs={
+  room:prices.room*nights*rooms,
+  food:prices.food*people*days,
+  transit:prices.transit*people*days,
+  sights:prices.sights*people*days,
+  flight:prices.flight*people
+ }
+ const total=Object.values(costs).reduce((a,b)=>a+b,0)
+ return {costs,nights,rooms,total,each:total/people}
+}

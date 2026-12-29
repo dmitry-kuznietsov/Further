@@ -1,0 +1,1 @@
+function l(t,n){return t.filter(e=>n.includes(e.id))}function s(t){const n=t.reduce((r,i)=>r+i.minutes,0),e=Math.floor(n/60),o=n%60;return[e?e+" ч":"",o?o+" мин":""].filter(Boolean).join(" ")||"—"}function u(t){return"https://www.openstreetmap.org/?mlat="+t.lat+"&mlon="+t.lng+"#map=17/"+t.lat+"/"+t.lng}export{s as d,u as p,l as s};

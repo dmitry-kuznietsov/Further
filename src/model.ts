@@ -3,10 +3,11 @@ export type Country = {
 }
 export type City = {
   slug:string; country:string; name:string; to:string; code:string; tone:string; alt:string
-  description:string; idea:string; airports:string[]
+  description:string; idea:string; airports:string[]; dayCount?:number
 }
 export type Stop = {id:string; name:string; note:string; minutes:number; lat:number; lng:number}
 export type Guide = {
+  days?:{title:string; stops:Stop[]}[]
   lead:string; district:string; food:string; tip:string; stops:Stop[]
 }
 export const base='/Further/'

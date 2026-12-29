@@ -4,11 +4,10 @@ import {dirname,join} from 'node:path'
 import {strict as assert} from 'node:assert'
 const base = '/Further/'
 const host = 'https://dmitry-kuznietsov.github.io'
-await build({build:{manifest:true, rollupOptions:{input:'src/main.tsx'}}})
+await build({build:{manifest:true, rollupOptions:{input:['src/main.tsx','src/spain-main.tsx']}}})
 await build({build:{outDir:'.render',ssr:'src/server.tsx',rollupOptions:{output:{entryFileNames:'render.mjs'}}}})
-const {paths,render,redirects,images} = await import('../.render/render.mjs')
+const {paths,render,redirects,images,entryFor} = await import('../.render/render.mjs')
 const manifest=JSON.parse(await readFile('dist/.vite/manifest.json','utf8'))
-const main=manifest['src/main.tsx']
 const put=async(name,body)=>{
   const path=join('dist',name)
   await mkdir(dirname(path),{recursive:true})
@@ -22,6 +21,7 @@ for(const name of [...images, 'further-mark.svg','hero-mountains-green.webp']) {
 for (const name of ['favicon-further.svg','airport-catalog.json']) await cp(name,'dist/'+name)
 const results=[]
 for(const path of paths){
+  const main=manifest[entryFor(path)]
   const html=render(path,base+main.file,base+main.css[0])
   assert.equal((html.match(/<h1[ >]/g)||[]).length,1,path)
   assert.ok(html.includes('<meta name="description"')&&!html.includes('undefined/'),path)

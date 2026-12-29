@@ -53,3 +53,49 @@ test('selected stops keep editorial order and sum visit times only',()=>{
  assert.equal(chosen[0].id,'trevi')
  assert.equal(duration(chosen),'1 ч 10 мин')
 })
+
+import {walks} from '../src/spain.ts'
+test('each Spanish city has five separate walks with 21 unique local places',()=>{
+ const stops=new Set()
+ for (const [slug,days] of Object.entries(walks)){
+  const city=cities.find(c=>c.slug===slug)
+  assert.equal(days.length,5)
+  assert.equal(city.dayCount,days.length)
+  assert.deepEqual(guides[slug].days,days)
+  assert.deepEqual(guides[slug].stops,days[0].stops)
+  const locations=days.flatMap(day=>day.stops)
+  assert.equal(locations.length,21)
+  assert.equal(new Set(locations.map(p=>p.name)).size,21)
+  assert.equal(new Set(locations.map(p=>p.id)).size,21)
+  for(const d of days){
+   assert.ok(d.title && d.overview && d.stops.length>=4)
+   for(const p of d.stops){
+    assert.ok(p.note && p.minutes>0 && !stops.has(p.lat+","+p.lng))
+    stops.add(p.lat+","+p.lng)
+    const [lat,lng]=slug==='barcelona'?[41.39,2.16]:[40.41,-3.70]
+    assert.ok(Math.abs(lat-p.lat)<.05&&Math.abs(lng-p.lng)<.05,p.name)
+   }
+  }
+ }
+})
+
+import {newPlan,validPlan,estimate} from '../src/budget.ts'
+test('the budget charges rooms per night and airfares once per traveller',()=>{
+ const trip={people:3,days:5,prices:{room:120,food:30,transit:5,sights:15,flight:100}}
+ assert.equal(validPlan(trip),true)
+ assert.deepEqual(estimate(trip),{
+  nights:4,rooms:2,total:2010,each:670,
+  costs:{room:960,food:450,transit:75,sights:225,flight:300}
+ })
+ assert.equal(estimate({...trip,people:1,days:2}).total,320)
+ assert.equal(estimate({...trip,people:2,days:3}).total,740)
+ assert.equal(estimate(newPlan('madrid')).costs.flight,0)
+ assert.notEqual(estimate(newPlan('barcelona')).total,estimate(newPlan('madrid')).total)
+})
+test('invalid saved expenses or route lengths are ignored',()=>{
+ const base=newPlan('barcelona')
+ for(const bad of [null,{}, {people:0},{people:9},{days:4},{prices:null},{prices:{...base.prices,room:-1}}]){
+  assert.equal(validPlan(bad),false)
+  if(bad&&Object.keys(bad).length)assert.equal(validPlan({...base,...bad}),false)
+ }
+})

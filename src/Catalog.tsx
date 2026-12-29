@@ -6,7 +6,7 @@ import {countries} from './countries.ts'
 export function Card({city,country}:{city?:City;country?:Country}) {
  const choices=country?cities.filter(c=>c.country===country.slug):[]
  const cover=city||choices[0], place=country||cover
- const detail=country?choices.map(c=>c.name).join(' · '):countries.find(c=>c.slug===cover.country)!.name+' · 1 день'
+ const detail=country?choices.map(c=>c.name).join(' · '):countries.find(c=>c.slug===cover.country)!.name+(cover.dayCount?' · до '+cover.dayCount+' дней':' · 1 день')
  return <a className={'travel-card tone-'+cover.tone} href={route(country?'countries':'cities',place.slug)}
   aria-label={(country?'Открыть страну — ':'Открыть гид — ')+place.name}>
    <img loading="lazy" src={photo(cover.slug)} alt={cover.alt}/>

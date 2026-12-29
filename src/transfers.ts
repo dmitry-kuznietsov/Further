@@ -3,8 +3,8 @@ const paris='https://www.iledefrance-mobilites.fr/en/acceder-aux-aeroports'
 export const transfers:Record<string,Transfer>={
  FCO:{name:'Фьюмичино',note:'Прямой поезд Leonardo Express идёт до вокзала Термини.',url:'https://www.trenitalia.com/en/connections/leonardo-express.html'},
  CIA:{name:'Чампино',note:'Ciampino Airlink объединяет автобус до станции Чампино и поезд до Термини.',url:'https://www.trenitalia.com/en/connections/ciampino-airlink.html'},
- BCN:{name:'Барселона — Эль-Прат',note:'Линия метро L9 Sud подходит к обоим терминалам. Для поездки в центр нужна пересадка.',url:'https://www.aena.es/en/josep-tarradellas-barcelona-el-prat/getting-there/underground.html'},
- MAD:{name:'Мадрид — Барахас',note:'Линия метро 8 ведёт к узлу Nuevos Ministerios. Выбирайте остановку по номеру терминала.',url:'https://www.aena.es/en/adolfo-suarez-madrid-barajas/getting-there/underground.html'},
+ BCN:{name:'Барселона — Эль-Прат',note:'Из обоих терминалов ходит метро L9 Sud. Чтобы попасть на площадь Каталонии, пересядьте на линию L1 на станции Torrassa.',url:'https://www.tmb.cat/en/visit-barcelona/public-transport/metro-airport'},
+ MAD:{name:'Мадрид — Барахас',note:'Линия метро 8 идёт до Nuevos Ministerios. Для терминалов 1, 2 и 3 есть общая станция, для терминала 4 — отдельная.',url:'https://www.aena.es/en/adolfo-suarez-madrid-barajas/getting-there/underground.html'},
  LIS:{name:'Лиссабон — Умберту Делгаду',note:'От аэропорта идёт красная линия метро. Проверьте пересадку до своей станции в центре.',url:'https://www.lisbonairport.pt/en/lis/access-parking/getting-to-and-from-the-airport/public-transportation'},
  CDG:{name:'Шарль-де-Голль',note:'Поезда RER B идут через центр Парижа. Проверьте станцию посадки для вашего терминала.',url:paris},
  ORY:{name:'Орли',note:'Линия метро 14 связывает аэропорт с центром Парижа.',url:paris},

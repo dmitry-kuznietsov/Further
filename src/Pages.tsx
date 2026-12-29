@@ -28,20 +28,21 @@ export function CountryPage({country}:{country:Country}){
 
 export function CityPage({city,country}:{city:City;country:Country}){
  const guide=guides[city.slug]
- const config=JSON.stringify({slug:city.slug,stops:guide.stops}).replaceAll('<','\\u003c')
+ const schedule=guide.days?.map(({title,stops})=>({title,stops}))
+ const config=JSON.stringify({slug:city.slug,stops:schedule?undefined:guide.stops,days:schedule}).replaceAll('<','\\u003c')
  return <div className="shell inner"><Crumbs country={country} city={city}/>
   <section className="guide-head"><img src={photo(city.slug)} alt={city.alt}/>
-   <div><p className="eyebrow muted">{country.name} · ОДИН ДЕНЬ</p><h1>{city.name}<em>.</em></h1>
+   <div><p className="eyebrow muted">{country.name} · {schedule?'ДО ПЯТИ ДНЕЙ':'ОДИН ДЕНЬ'}</p><h1>{city.name}<em>.</em></h1>
     <p className="intro">{guide.lead}</p>
-    <div className="quick"><a className="header-cta" href="#route">Собрать прогулку ↓</a><a href="#airports">Как добраться</a></div></div>
+    <div className="quick"><a className="header-cta" href="#route">Собрать прогулку</a><a href="#airports">Как добраться</a></div></div>
   </section>
   <div className="tips"><article><h2>Где остановиться</h2><p>{guide.district}</p></article>
    <article><h2>Что попробовать</h2><p>{guide.food}</p></article></div>
   <section className="walk" id="route">
-   <p className="eyebrow muted">МАРШРУТ НА ДЕНЬ</p>
+   <p className="eyebrow muted">{schedule?'ПРОГУЛКИ ПО ДНЯМ':'МАРШРУТ НА ДЕНЬ'}</p>
    <h2>{city.name} <em>в вашем ритме.</em></h2>
-   <p>Оставьте в списке интересные места. Выбор сохраняется в этом браузере.</p>
-   <div id="planner"><Planner slug={city.slug} stops={guide.stops}/></div>
+   <p>{schedule?'Смените день, чтобы увидеть другие места. Выбор сохраняется отдельно для каждого дня.':'Оставьте в списке интересные места. Выбор сохраняется в этом браузере.'}</p>
+   <div id="planner"><Planner slug={city.slug} stops={guide.stops} days={schedule}/></div>
    <script id="walk-config" type="application/json" dangerouslySetInnerHTML={{__html:config}}/>
   </section>
   <aside className="hint"><h2>Перед прогулкой</h2><p>{guide.tip}</p></aside>
