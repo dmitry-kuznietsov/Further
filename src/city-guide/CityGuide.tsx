@@ -101,8 +101,8 @@ export function CityGuide({guide}:{guide:Guide}){
    <CityBudget trip={trip}/><Seasons/><div id="transport"><Airport/></div><Location/>
   </main>
   <footer className="wrap">
-   <a className="brand" href="#top"><img src={base+'assets/further-mark.svg'} width="34" height="34" alt=""/><span>Further<b>.</b></span></a>
-   <a href={catalogUrl()}>Все города</a><Credits/><a href="#top">Наверх</a>
+   <a className="brand" href="#main"><img src={base+'assets/further-mark.svg'} width="34" height="34" alt=""/><span>Further<b>.</b></span></a>
+   <a href={catalogUrl()}>Все города</a><Credits/><a href="#main">Наверх</a>
   </footer>
  </GuideContext.Provider>
 }

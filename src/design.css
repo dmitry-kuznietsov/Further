@@ -3,10 +3,6 @@
 .hero-scroll,.idea-pick{display:inline-flex;align-items:center}
 .spotlight h2{overflow-wrap:anywhere}
 .spotlight-place strong{font-size:clamp(20px,2.1vw,30px);letter-spacing:-.03em}
-.search-control.field{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:6px;cursor:pointer}
-.field span{font-size:12px;font-weight:700;color:var(--muted)}
-.field input,.field select{min-width:0;width:100%;height:28px;display:block;font:inherit;font-weight:700;color:var(--ink);border:0;background:transparent;padding:0}
-.field select option{background:var(--surface)}
 .city-option[aria-selected=true]{background:var(--accent-soft)}
 .city-menu .all-countries{display:block;padding:13px;font-weight:700;text-align:center}
 .airline-button{cursor:pointer}
@@ -39,7 +35,7 @@
  .inner h1{font-size:clamp(40px,10vw,62px)}
  .tips{padding:22px;margin:34px 0;gap:25px}
  .inner .intro{font-size:17px!important}
- .control-copy input{font-size:16px}.field input,.field select{font-size:16px}
+ .control-copy input{font-size:16px}
  .spotlight-main h2{font-size:clamp(33px,9vw,49px)}
 }
 @media(max-width:480px){
@@ -52,7 +48,6 @@
  .detail-row,.detail-row.is-oneway{grid-template-columns:1fr}
  .detail-row #passenger-control,.detail-row.is-oneway #passenger-control{grid-column:1}
  .spotlight-place strong{font-size:20px}
- .field{min-height:68px}
 }
 @media(max-width:365px){
  .site-header{gap:4px}.brand{gap:6px;font-size:21px}.brand-mark{width:30px;height:30px;flex-basis:30px}

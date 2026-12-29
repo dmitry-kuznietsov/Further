@@ -133,7 +133,9 @@ export function Walks({trip}:{trip:SavedTrip}){
   requestAnimationFrame(()=>{
    const el=document.getElementById('map')!
    const rect=el.getBoundingClientRect()
-   if(rect.top<0||rect.bottom>window.innerHeight)el.scrollIntoView({block:'center'})
+   const headerBottom=document.getElementById('top')!.getBoundingClientRect().bottom
+   if(rect.top<headerBottom||rect.bottom>window.innerHeight)
+    el.scrollIntoView({block:rect.height>window.innerHeight-headerBottom?'start':'center'})
   })
  }
  function go({day:i,stop}:Place){

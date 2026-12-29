@@ -1,6 +1,9 @@
-import {useEffect,useRef,useState} from 'react'
-import {airlineUrl,airport,airports,day,label,lookup,validate,type Trip} from './airports.ts'
+import {useEffect,useLayoutEffect,useRef,useState} from 'react'
+import {airlineUrl,airport,airports,dateOK,day,label,lookup,validate,type Trip} from './airports.ts'
 
+import {DatePicker} from './DatePicker.tsx'
+import {PassengerPicker} from './PassengerPicker.tsx'
+import {withDeparture} from './flightDates.ts'
 import {base,language} from './model.ts'
 
 function Flag({cc}:{cc:string}){
@@ -72,15 +75,52 @@ function AirportField({name,title,code,onSelect}:{name:string;title:string;code:
  </div>
 }
 const initial:Trip={from:'',to:'',out:'',back:'',round:true,adults:1}
+type Picker='departure'|'return'|'passenger'
+function usePickerControls(){
+ const [picker,setPicker]=useState<Picker|null>(null)
+ const control=(kind:Picker)=>({open:picker===kind,onOpen:(open:boolean)=>setPicker(open?kind:null)})
+ useLayoutEffect(()=>{
+  if(!picker)return
+  const wrapper=document.getElementById(picker+'-control')!
+  const panel=wrapper.querySelector<HTMLElement>('.popover')!
+  const position=()=>{
+   const r=wrapper.getBoundingClientRect()
+   const above=r.bottom+panel.offsetHeight+12>innerHeight&&r.top>panel.offsetHeight+12
+   wrapper.classList.toggle('opens-above',above)
+  }
+  position()
+  const outside=(e:Event)=>{if(!wrapper.contains(e.target as Node))setPicker(null)}
+  const escape=(e:KeyboardEvent)=>{
+   if(e.key==='Escape'){
+    setPicker(null)
+    wrapper.querySelector<HTMLButtonElement>('.control-button')?.focus({preventScroll:true})
+   }
+  }
+  window.addEventListener('resize',position)
+  document.addEventListener('pointerdown',outside)
+  document.addEventListener('focusin',outside)
+  document.addEventListener('keydown',escape)
+  return ()=>{
+   window.removeEventListener('resize',position)
+   document.removeEventListener('pointerdown',outside)
+   document.removeEventListener('focusin',outside)
+   document.removeEventListener('keydown',escape)
+  }
+ },[picker])
+ return control
+}
 export function Search(){
+ const control=usePickerControls()
  const [trip,set]=useState(initial),[ready,readySet]=useState(false),[message,notify]=useState(''),[revision,bump]=useState(0)
  function patch(change:Partial<Trip>){set(t=>({...t,...change}));notify('')}
  useEffect(()=>{
   let saved:Trip=initial
   try{saved=JSON.parse(sessionStorage.getItem('further-flight')||'null')||initial}catch{}
   const to=new URLSearchParams(location.search).get('to')||''
-  const out=saved.out>=day()?saved.out:day(28)
-  set({...initial,...saved,out,back:saved.back>=out?saved.back:day(35)>=out?day(35):out,
+  const out=dateOK(saved.out)&&saved.out>=day()?saved.out:day(28)
+  set({...initial,...withDeparture(out,dateOK(saved.back)?saved.back:''),
+    adults:Number.isInteger(saved.adults)&&saved.adults>=1&&saved.adults<=8?saved.adults:1,
+    round:saved.round!==false,
     from:airport(saved.from)?.code||'',to:airport(to)?.code||airport(saved.to)?.code||''})
   readySet(true)
   if(to){
@@ -106,9 +146,11 @@ export function Search(){
    <AirportField key={'d'+revision} title="Куда" name="destination" code={trip.to} onSelect={to=>patch({to})}/>
   </div>
   <div className={'detail-row'+(trip.round?'':' is-oneway')}>
-   <label className="search-control field"><span>Вылет</span><input type="date" min={ready?day():''} value={trip.out} onChange={e=>patch({out:e.target.value,back:trip.back<e.target.value?e.target.value:trip.back})}/></label>
-   {trip.round&&<label className="search-control field"><span>Обратно</span><input type="date" min={trip.out} value={trip.back} onChange={e=>patch({back:e.target.value})}/></label>}
-   <label className="search-control field" id="passenger-control"><span>Пассажиры</span><select value={trip.adults} onChange={e=>patch({adults:Number(e.target.value)})}>{Array.from({length:8},(_,i)=><option value={i+1} key={i}>{i+1} {i?'взрослых':'взрослый'}</option>)}</select></label>
+   <DatePicker kind="departure" value={trip.out} min={ready?day():''} {...control('departure')}
+    onChange={out=>patch(withDeparture(out,trip.back))}/>
+   {trip.round&&<DatePicker kind="return" value={trip.back} min={trip.out} {...control('return')}
+    onChange={back=>patch({back})}/>}
+   <PassengerPicker value={trip.adults} onChange={adults=>patch({adults})} {...control('passenger')}/>
   </div>
   <div className="airline-actions">{(['wizz','ryanair'] as const).map(type=>
    <button type="button" key={type} className={'airline-button '+type+'-button'} onClick={()=>run(type)}>

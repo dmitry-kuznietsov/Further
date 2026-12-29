@@ -268,5 +268,19 @@
   "Проверьте дату вылета.": "Check your departure date.",
   "Проверьте дату возвращения.": "Check your return date.",
   "Выберите от 1 до 8 пассажиров.": "Select between 1 and 8 passengers.",
-  "Язык": "Language"
+  "Язык": "Language",
+  "Предыдущий год": "Previous year",
+  "Предыдущий месяц": "Previous month",
+  "Следующий год": "Next year",
+  "Следующий месяц": "Next month",
+  "Выбрать месяц и год —": "Choose month and year —",
+  "Выберите месяц, затем день": "Choose a month, then a day",
+  "Нажмите на месяц, чтобы быстро его изменить": "Select the month name to jump to another month",
+  "Выбрать дату": "Choose date",
+  "Дата вылета": "Departure date",
+  "Дата обратного рейса": "Return date",
+  "Взрослые": "Adults",
+  "Уменьшить число пассажиров": "Remove a passenger",
+  "Увеличить число пассажиров": "Add a passenger",
+  "Готово": "Done"
 }

@@ -1,3 +1,4 @@
+import {isoDate} from './flightDates.ts'
 import raw from "../airport-catalog.json" with {type:"json"}
 import {english,language} from './model.ts'
 const allowed=new Set('AL AT BY BE BA BG HR CZ DK EE FI FR DE GR HU IS IE IT XK LV LT LU MT MD ME NL MK NO PL PT RO RS SK SI ES SE CH UA GB'.split(' '))
@@ -42,9 +43,9 @@ export function lookup(value:string){
  return airports.filter(a=>a.code.toLowerCase().startsWith(key)||a.match.includes(key))
    .sort((a,b)=>Number(b.code.toLowerCase()===key)-Number(a.code.toLowerCase()===key)||Number(normal(b.name).startsWith(key))-Number(normal(a.name).startsWith(key))||b.rank-a.rank||a.name.localeCompare(b.name,language))
 }
-export const day=(delta=0)=>{const d=new Date();d.setDate(d.getDate()+delta);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+export const day=(delta=0)=>{const d=new Date();d.setDate(d.getDate()+delta);return isoDate(d)}
 export type Trip={from:string;to:string;out:string;back:string;round:boolean;adults:number}
-const dateOK=(s:string)=>/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s))&&new Date(s).toISOString().slice(0,10)===s
+export const dateOK=(s:string)=>/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s))&&new Date(s).toISOString().slice(0,10)===s
 export function validate(t:Trip){
  if(!airport(t.from))return 'Выберите аэропорт вылета в Европе.'
  if(!airport(t.to))return 'Выберите аэропорт прилёта в Европе.'
