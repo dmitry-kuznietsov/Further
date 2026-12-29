@@ -1,3 +1,6 @@
+import {useLayoutEffect,useRef,useState} from 'react'
+import {english} from '../model.ts'
+import {defaultOrder,moveDay,replaceWalk} from '../schedule.ts'
 import {Budget,euros} from '../Budget.tsx'
 import {countPlaces} from '../GuideUI.tsx'
 import {estimate,lengths,type Stay} from '../budget.ts'
@@ -38,48 +41,160 @@ function SaveControls({trip,compact=false}:Props&{compact?:boolean}){
  </div>
 }
 
-export function TripPlan({trip}:Props){
- const {days,slug,airports}=useGuide()
+export type PickerTarget={slot:number}|{walk:number}
+type PlanProps=Props&{picker:PickerTarget|null;setPicker:(target:PickerTarget|null)=>void}
+type PickerProps=Props&{target:PickerTarget;close:()=>void;choose:(slot:number,walk:number)=>void}
+
+function WalkInfo({walk,trip}:{walk:number}&Props){
+ const {days}=useGuide()
+ const stops=selectedStops(days[walk].stops,trip.selected[walk])
+ return <span className="walk-info">
+  <Icon id="pin"/>{stops.length?countPlaces(stops.length):'Места не выбраны'}
+  {stops.length>0&&<><Icon id="clock"/>{duration(stops)}</>}
+ </span>
+}
+
+function WalkPicker({trip,target,close,choose}:PickerProps){
+ const dialog=useRef<HTMLDialogElement>(null)
+ const {cards,days,image}=useGuide()
+ const {order,days:count}=trip.plan
+ const adding='walk' in target
+ const options=adding?order.slice(0,count):defaultOrder()
+ useLayoutEffect(()=>{
+  const el=dialog.current!
+  el.showModal()
+  return ()=>el.close()
+ },[])
+ return <dialog id="walk-picker" ref={dialog} aria-labelledby="picker-title" aria-describedby="picker-help"
+  onCancel={close} onClick={e=>{if(e.target===e.currentTarget)close()}}>
+  <div className="picker-heading">
+   <div>
+    <h3 id="picker-title">{adding?'На какой день?':'День '+(target.slot+1)+' · Выберите прогулку'}</h3>
+    <p id="picker-help">{adding?
+     'Выберите, какую прогулку заменит «'+cards[target.walk].title+(english?'”.':'».'):
+     'Если прогулка уже в плане, дни поменяются местами.'}</p>
+   </div>
+   <button type="button" className="planner-icon" aria-label="Закрыть" onClick={close}><Icon id="cross"/></button>
+  </div>
+  <div className="picker-options">
+   {options.map(walk=>{
+    const slot=order.indexOf(walk)
+    const current=!adding&&slot===target.slot
+    return <button type="button" key={walk} data-walk={walk+1} disabled={current}
+     aria-current={current?'true':undefined}
+     onClick={()=>adding?choose(slot,target.walk):choose(target.slot,walk)}>
+     <img src={image(cards[walk].photo)} alt="" width="68" height="68"/>
+     <span className="picker-title">
+      <strong>{days[walk].title}</strong>
+      <WalkInfo trip={trip} walk={walk}/>
+     </span>
+     <span className="picker-tag">{current?<><Icon id="check"/>Выбрано</>:
+       slot<count?(adding?'День ':'Обмен с днём ')+(slot+1):'Выбрать'}</span>
+    </button>
+   })}
+  </div>
+ </dialog>
+}
+
+export function TripPlan({trip,picker,setPicker}:PlanProps){
+ const {days,slug,airports,cards,image}=useGuide()
  const {plan,change,selected}=trip
- const schedule=days.slice(0,plan.days).map((day,i)=>({...day,stops:selectedStops(day.stops,selected[i])}))
- const stops=schedule.flatMap(day=>day.stops)
+ const {order}=plan
+ const schedule=order.slice(0,plan.days)
+ const stops=schedule.flatMap(walk=>selectedStops(days[walk].stops,selected[walk]))
+ const custom=order.some((walk,i)=>walk!==i)
+ const [tip,copy]=custom?cards[order[0]].tip:['Перед поездкой',advice[slug](plan.days)]
+ const details=useRef<HTMLDetailsElement>(null)
+ const [announcement,announce]=useState('')
  const {total}=estimate(plan)
  const people=['одного','двоих','троих','четверых','пятерых','шестерых','семерых','восьмерых'][plan.people-1]
+ function apply(next:number[],slot:number,action:'up'|'down'|'replace'){
+  change({order:next})
+  announce('День '+(slot+1)+' · '+days[next[slot]].title)
+  const fromWalk=picker&&'walk' in picker
+  setPicker(null)
+  details.current!.open=true
+  requestAnimationFrame(()=>{
+   const row=document.querySelectorAll<HTMLElement>('#timeline > li')[slot]
+   const button=row.querySelector<HTMLButtonElement>('[data-action="'+action+'"]:enabled')??
+    row.querySelector<HTMLButtonElement>('[data-action="replace"]')!
+   button.focus({preventScroll:true})
+   row.scrollIntoView({block:fromWalk?'center':'nearest'})
+  })
+ }
  return <section id="plan" className="trip-plan" aria-labelledby="planTitle">
   <div className="trip-bar">
    <h2 id="planTitle"><Icon id="cal"/>План поездки</h2>
    <div className="choices" id="trip-length" role="group" aria-label="Длительность поездки">
-    {lengths.map(d=><button key={d} aria-pressed={d===plan.days} onClick={()=>change({days:d})}>{d} {d===5?'дней':'дня'}</button>)}
+    {lengths.map(d=><button key={d} aria-pressed={d===plan.days} onClick={()=>{
+     change({days:d});details.current!.open=true
+    }}>{d} {d===5?'дней':'дня'}</button>)}
    </div>
    <a className="trip-price" href="#budget"><span>Бюджет на {people}</span><strong>{euros(total)}</strong></a>
    <SaveControls trip={trip} compact/>
   </div>
-  <details>
+  <details ref={details} open>
    <summary>
     <strong>Маршрут по дням</strong>
     <span aria-live="polite">{countPlaces(stops.length)}{stops.length>0&&' · '+duration(stops)+' на осмотр'}</span>
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
    </summary>
    <div className="trip-body">
-    <ol id="timeline">
-     {schedule.map(({title,stops},i)=><li key={title}>
-      <a href={'?day='+(i+1)+'#route'}>
-       <span className="trip-number">День {i+1}</span>
-       <span className="trip-day">{title}</span>
-       <span className="caption">{stops.length?countPlaces(stops.length)+' · '+duration(stops):'Места не выбраны'}</span>
-       <Icon id="map-icon"/>
-      </a>
-     </li>)}
-    </ol>
+    <div className="trip-days">
+     <ol id="timeline">
+      {schedule.map((walk,slot)=>{
+       const title=days[walk].title
+       return <li key={slot} data-walk={walk+1}>
+        <a href={'?day='+(walk+1)+'#route'} title="Открыть прогулку на карте">
+         <img src={image(cards[walk].photo)} alt="" width="84" height="76" loading="lazy"/>
+         <span className="trip-description">
+          <span className="trip-number">День {slot+1}</span>
+          <span className="trip-day">{title}</span>
+          <WalkInfo walk={walk} trip={trip}/>
+         </span>
+        </a>
+        <div className="day-actions">
+         <button type="button" className="replace-walk" data-action="replace" aria-haspopup="dialog"
+          aria-label={'Заменить прогулку на день '+(slot+1)+' · '+title} onClick={()=>setPicker({slot})}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h17m-4-4 4 4-4 4M21 17H4m4-4-4 4 4 4"/></svg>
+          Заменить
+         </button>
+         <button type="button" className="planner-icon" data-action="up" disabled={slot===0}
+          title="На день раньше" aria-label={'На день раньше · '+title}
+          onClick={()=>apply(moveDay(order,slot,slot-1),slot-1,'up')}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 14 6-6 6 6"/></svg>
+         </button>
+         <button type="button" className="planner-icon" data-action="down" disabled={slot===schedule.length-1}
+          title="На день позже" aria-label={'На день позже · '+title}
+          onClick={()=>apply(moveDay(order,slot,slot+1),slot+1,'down')}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 10 6 6 6-6"/></svg>
+         </button>
+        </div>
+       </li>
+      })}
+     </ol>
+     <div className="trip-note">
+      <span>Время на осмотр без переходов и очередей.</span>
+      {custom&&<button type="button" className="source" id="reset-order"
+       onClick={()=>{
+        change({order:defaultOrder()})
+        announce('Исходный порядок восстановлен')
+        details.current?.querySelector('summary')?.focus()
+       }}>Вернуть исходный порядок</button>}
+     </div>
+    </div>
     <aside>
-     <h3>Перед поездкой</h3>
-     <p>{advice[slug](plan.days)}</p>
-     <p className="caption">Время указано для выбранных мест без дороги и очередей. План и бюджет сохраняются в этом браузере. Выбор мест сохраняется отдельно для каждой прогулки.</p>
+     <h3>{tip}</h3>
+     <p>{copy}</p>
+     <p className="caption">Сохраните план, чтобы вернуться к нему в этом браузере. Отмеченные места сохраняются автоматически.</p>
      <a className="source" href="#budget">Рассчитать бюджет</a>
      <a className="source" href="#airports">{airports.length===1?'Из аэропорта в город':'Выбрать аэропорт'}</a>
     </aside>
    </div>
   </details>
+  <span className="plan-announcement" role="status">{announcement}</span>
+  {picker&&<WalkPicker target={picker} trip={trip} close={()=>setPicker(null)}
+   choose={(slot,walk)=>apply(replaceWalk(order,slot,walk),slot,'replace')}/>}
  </section>
 }
 

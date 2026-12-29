@@ -1,11 +1,13 @@
 import {cities} from './cities.ts'
+import {defaultOrder,normalizeOrder} from './schedule.ts'
 import type {GuideCity} from './walks.ts'
 
 export const lengths = [2,3,5] as const
 export type Stay = typeof lengths[number]
 export const categories = ['room','food','transit','sights','flight'] as const
 export type Prices = Record<typeof categories[number],number>
-export type TripPlan = {days:Stay; people:number; prices:Prices}
+type Budget = {days:Stay; people:number; prices:Prices}
+export type TripPlan = Budget & {order:number[]}
 
 // Rounded mid-range daily spending from Budget Your Trip (December 2026).
 // The source gives half the price of a double room. Flights are optional.
@@ -23,11 +25,12 @@ const initial: Record<GuideCity,Prices> = {
  barcelona:{room:184,food:58,transit:19,sights:33,flight:0},
  madrid:{room:156,food:59,transit:18,sights:33,flight:0}
 }
-export const newPlan=(city:GuideCity):TripPlan=>({days:3,people:2,prices:{...initial[city]}})
+export const newPlan=(city:GuideCity):TripPlan=>({days:3,people:2,prices:{...initial[city]},order:defaultOrder()})
 
-export function validPlan(value:unknown):value is TripPlan{
+// Older plans only contain the budget. A damaged order can be recovered separately.
+export function validPlan(value:unknown):value is Budget{
  if(!value||typeof value!=='object')return false
- const p=value as TripPlan
+ const p=value as Budget
  return lengths.includes(p.days)&&Number.isInteger(p.people)&&p.people>=1&&p.people<=8&&
   categories.every(key=>{
    const price=p.prices?.[key]
@@ -35,7 +38,17 @@ export function validPlan(value:unknown):value is TripPlan{
   })
 }
 
-export function estimate({prices,people,days}:TripPlan){
+export function restorePlan(value:unknown):TripPlan|undefined{
+ if(!validPlan(value))return
+ const {days,people,prices}=value
+ return {days,people,prices,order:normalizeOrder('order' in value?value.order:undefined)}
+}
+
+export function updatePlan(plan:TripPlan,patch:Partial<TripPlan>):TripPlan{
+ return {...plan,...patch,order:'order' in patch?normalizeOrder(patch.order):plan.order}
+}
+
+export function estimate({prices,people,days}:Budget){
  const nights=days-1
  const rooms=Math.ceil(people/2)
  const costs={

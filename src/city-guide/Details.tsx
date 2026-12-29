@@ -4,6 +4,7 @@ import {duration} from '../itinerary.ts'
 import {directions} from './routes.ts'
 import {Icon} from './Icon.tsx'
 import {useGuide} from './guide.ts'
+import {walkLabel} from './walkLabel.ts'
 
 function Dialog({close,children,authors=false}:{close:()=>void;children:ReactNode;authors?:boolean}){
  const ref=useRef<HTMLDialogElement>(null)
@@ -23,17 +24,17 @@ function Dialog({close,children,authors=false}:{close:()=>void;children:ReactNod
  </dialog>
 }
 
-type DetailProps={stop:Stop;day:number;included:boolean;toggle:()=>void;go:()=>void;close:()=>void}
+type DetailProps={stop:Stop;day:number|null;included:boolean;toggle:()=>void;go:()=>void;close:()=>void}
 export function Details({stop,day,included,toggle,go,close}:DetailProps){
  const {image}=useGuide()
  return <Dialog close={close}>
   <img className="large" src={image(stop.id)} alt={stop.name}/>
   <div className="modal-text">
-   <div className="smalltitle">День {day+1} · {duration([stop])}</div>
+   <div className="smalltitle">{walkLabel(day)} · {duration([stop])}</div>
    <h3 id="detail-title">{stop.name}</h3>
    <p>{stop.note}</p>
    <div className="modal-actions">
-    <button className="pill primary" onClick={go}>К маршруту дня</button>
+    <button className="pill primary" onClick={go}>{day===null?'К прогулке':'К маршруту дня'}</button>
     <button className="link" onClick={toggle}>{included?'Убрать из прогулки':'Добавить в прогулку'}</button>
    </div>
    <a className="source" href={directions([stop])} rel="noreferrer" target="_blank">Открыть в Google Картах</a>

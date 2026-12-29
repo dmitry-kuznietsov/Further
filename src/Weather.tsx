@@ -5,7 +5,7 @@ import './city-guide/seasons.css'
 const months=['Янв–мар','Апр–июн','Июл–сен','Окт–дек']
 const monthNames=['Январь — март','Апрель — июнь','Июль — сентябрь','Октябрь — декабрь']
 
-export function Weather({data}:{data:WeatherInfo}){
+export function Weather({data,walkLabel}:{data:WeatherInfo;walkLabel:(day:number)=>string}){
  const {name,periods,source,more}=data
  const [index,select]=useState(1)
  const {title,text,day,temperatures:[min,max]}=periods[index]
@@ -32,7 +32,7 @@ export function Weather({data}:{data:WeatherInfo}){
     <h3>{title}</h3>
     <p>{text}</p>
     <div className="useful">
-     <a className="source" href={day?'?day='+day+'#route':'#route'}>{day?'Прогулка на день '+day:'Маршрут на день'}</a>
+     <a className="source" href={day?'?day='+day+'#route':'#route'}>{day?walkLabel(day):'Маршрут на день'}</a>
      <a className="source" href={source[1]} target="_blank" rel="noreferrer">{source[0]}</a>
      {more&&<a className="source" href={more[1]} target="_blank" rel="noreferrer">{more[0]}</a>}
     </div>

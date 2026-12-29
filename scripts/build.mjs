@@ -71,6 +71,11 @@ for(const language of ['ru','en']){
    if(path!==home){
      const slug=path.split('/').at(-2)
      assert.equal((html.match(/class="day"/g)||[]).length,5,path+' walk cards')
+     const timeline=html.match(/<ol id="timeline">(.*?)<\/ol>/s)?.[1]??''
+     const links=[...timeline.matchAll(/<li data-walk="(\d+)"><a href="\?day=(\d+)#route"/g)]
+     assert.deepEqual(links.map(([,walk,id])=>[walk,id]),[['1','1'],['2','2'],['3','3']],path+' default trip')
+     for(const action of ['replace','up','down'])
+       assert.equal(timeline.split('data-action="'+action+'"').length-1,3,path+' planner '+action)
      const cover=base+'assets/'+coverPath(slug)+'.webp'
      assert.ok(html.includes('src="'+cover+'"')&&html.includes('property="og:image" content="'+host+cover+'"'),'Missing guide illustration on '+path)
      for(const id of ['plan','route','districts','food','weather','airports','budget'])

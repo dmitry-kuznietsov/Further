@@ -34,9 +34,9 @@ button svg,a svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:r
 #days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,1.4vw,21px)}
 .day{position:relative;isolation:isolate;border-radius:23px;aspect-ratio:1.1;overflow:hidden;text-align:left;background:#2c4e60;color:white;display:flex;flex-direction:column;justify-content:space-between;align-items:start;padding:clamp(13px,1.38vw,21px);line-height:1.24;min-height:185px}
 .day img,.day:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
-.day:first-child img{object-position:50% 34%}
-.day:nth-child(2) img{object-position:50% 32%}
-.day:nth-child(3) img{object-position:50% 66%}
+.day[data-walk="1"] img{object-position:50% 34%}
+.day[data-walk="2"] img{object-position:50% 32%}
+.day[data-walk="3"] img{object-position:50% 66%}
 .day:after{content:'';background:linear-gradient(180deg,#06132113 10%,#06162b02 30%,#06162b3d 50%,#06172ce8 100%);z-index:-1}
 .day .badge{border-radius:20px;padding:7px 13px;background:#fff;color:#233f55;font-weight:690;font-size:.875rem;box-shadow:0 2px 6px #0001}
 .day[aria-pressed=true]{box-shadow:0 0 0 3px var(--canvas),0 0 0 5.5px var(--ocean)}
@@ -47,6 +47,12 @@ button svg,a svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:r
 #itinerary{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:start;gap:clamp(30px,4vw,65px);margin-top:clamp(40px,4vw,60px)}
 h3,h4{font-size:clamp(1.4rem,2vw,1.8rem);letter-spacing:-.036em;font-weight:720;line-height:1.18}
 .smalltitle{font-size:.84rem;text-transform:uppercase;letter-spacing:.115em;color:var(--ocean);font-weight:740;margin-bottom:10px}
+.day-status{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;margin-bottom:10px}
+.day-status .smalltitle{margin-bottom:0}
+.add-walk{display:inline-flex;align-items:center;gap:5px;min-height:40px;padding:8px 14px;border-radius:22px;background:var(--blue);color:var(--ink);font-size:.9rem;font-weight:650}
+.add-walk svg{width:17px;height:17px;stroke-width:2.4;color:var(--ocean)}
+.add-walk:hover{background:var(--primary);color:var(--contrast)}
+.add-walk:hover svg{color:inherit}
 .day-head h3{font-size:clamp(1.85rem,2.7vw,2.5rem);letter-spacing:-.044em;text-wrap:balance}
 .day-head p,.airport p,.walktip p,.local p,.modal-text p{font-size:1.05rem;line-height:1.55;letter-spacing:-.008em;text-wrap:pretty;color:var(--text);margin-top:10px}
 .list-tools,.stop-buttons,.stop-buttons>*,.filterrow,#filters,footer,.maptools,.modal-actions,.airport,.airlinks{display:flex;align-items:center;gap:12px}
@@ -223,6 +229,7 @@ footer .brand{margin-right:auto;font-size:1.48rem}
  .day-head p,.airport p,.walktip p,.local p,.modal-text p{font-size:1rem}
  .day-head h3{font-size:1.8rem}
  .smalltitle{font-size:.8rem;margin-bottom:8px}
+ .day-status{margin-bottom:8px}
  .local .pict{aspect-ratio:1.85}
  #map,#empty{height:360px}.board{padding:6px}
  .maptools .pill{width:100%}
@@ -276,11 +283,11 @@ footer .brand{margin-right:auto;font-size:1.48rem}
 @media(min-width:666px) and (max-width:800px){.hero .cover{object-position:49% 50%}}
 @media(max-width:665px){.hero p{max-width:17em}.hero .cover{height:61%}}
 @media(max-width:390px){.hero .cover{height:60%}}
-#madrid-guide .day:nth-child(3) img{object-position:50% 24%}
+#madrid-guide .day[data-walk="3"] img{object-position:50% 24%}
 @media(max-width:365px){#madrid-guide .region{font-size:.68rem;letter-spacing:.065em;gap:6px}}
-#rome-guide .day:first-child img{object-position:center 38%}
-#rome-guide .day:nth-child(3) img{object-position:center 33%}
-#rome-guide .day:nth-child(5) img{object-position:center 64%}
+#rome-guide .day[data-walk="1"] img{object-position:center 38%}
+#rome-guide .day[data-walk="3"] img{object-position:center 33%}
+#rome-guide .day[data-walk="5"] img{object-position:center 64%}
 @media(max-width:600px){
  #lisbon-guide .hero .cover{object-position:85% 50%}
 }
@@ -288,8 +295,8 @@ footer .brand{margin-right:auto;font-size:1.48rem}
 @media(max-width:990px){
  #paris-guide #districts .choices{grid-template-columns:.75fr 1.18fr 1.07fr}
 }
-#paris-guide .day:nth-child(3) img{object-position:center 20%}
-#paris-guide .day:nth-child(5) img{object-position:center 12%}
+#paris-guide .day[data-walk="3"] img{object-position:center 20%}
+#paris-guide .day[data-walk="5"] img{object-position:center 12%}
 @media(min-width:666px){
  #paris-guide .hero .cover{object-position:55% top}
 }

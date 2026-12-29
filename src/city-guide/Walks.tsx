@@ -5,6 +5,7 @@ import type {Stop} from '../model.ts'
 import type {SavedTrip} from '../useSavedTrip.ts'
 import {directions} from './routes.ts'
 import {useGuide,type Guide} from './guide.ts'
+import {plannedDay,walkLabel} from './walkLabel.ts'
 import {Icon} from './Icon.tsx'
 import {Details} from './Details.tsx'
 
@@ -53,10 +54,11 @@ function MapBoard({list,focus,select}:MapProps){
  </div>
 }
 
-function Catalog({open}:{open:(p:Place)=>void}){
+function Catalog({open,plan}:{open:(p:Place)=>void;plan:SavedTrip['plan']}){
  const {all,image,categories,category}=useGuide()
  const [filter,set]=useState(categories[0])
  const results=all.filter(({stop})=>filter===categories[0]||category[stop.id]===filter)
+  .sort((a,b)=>plan.order.indexOf(a.day)-plan.order.indexOf(b.day))
  return <div id="all">
   <div className="filterrow">
    <div id="filters" role="group" aria-label="Категории мест">
@@ -66,29 +68,37 @@ function Catalog({open}:{open:(p:Place)=>void}){
   </div>
   <div id="results">{results.map(({stop,day})=>
    <button className="spot" key={stop.id} onClick={()=>open({stop,day})} aria-haspopup="dialog">
-    <img src={image(stop.id)} alt="" loading="lazy"/><span>День {day+1} · {duration([stop])}</span><strong>{stop.name}</strong>
+    <img src={image(stop.id)} alt="" loading="lazy"/><span>{walkLabel(plannedDay(plan,day))} · {duration([stop])}</span><strong>{stop.name}</strong>
    </button>)}</div>
  </div>
 }
 
-export function Walks({trip}:{trip:SavedTrip}){
+export function Walks({trip,onAdd}:{trip:SavedTrip;onAdd:(walk:number)=>void}){
  const {days,cards,allIds,dayIndex,image}=useGuide()
- const {selected,changeStops,stopError}=trip
- const [day,setDay]=useState(0)
+ const {plan,selected,changeStops,stopError}=trip
+ const [requested,setRequested]=useState<number|null>(null)
+ // Follow the first planned walk until a specific walk is requested by name or URL.
+ const index=requested??plan.order[0]
+ const slot=plan.order.indexOf(index)
+ const day=plannedDay(plan,index)
  const [catalog,show]=useState(false)
  const [focus,select]=useState('')
  const [detail,open]=useState<Place|null>(null)
  const row=useRef<HTMLDivElement>(null)
- const walk=days[day], tip=cards[day].tip
- const list=useMemo(()=>selectedStops(walk.stops,selected[day]),[walk,selected,day])
+ const walk=days[index], tip=cards[index].tip
+ const itineraries=useMemo(()=>days.map((walk,i)=>selectedStops(walk.stops,selected[i])),[days,selected])
+ const list=itineraries[index]
  const choose=useCallback((i:number)=>{
-  setDay(i);select('');show(false)
+  setRequested(i);select('');show(false)
   const url=new URL(location.href)
   url.searchParams.set('day',String(i+1));url.hash='route'
   if(url.href!==location.href)history.pushState(history.state,'',url)
  },[])
  useEffect(()=>{
-  const read=()=>{setDay(dayIndex(location.search));select('');show(false);open(null)}
+  const read=()=>{
+   setRequested(new URLSearchParams(location.search).has('day')?dayIndex(location.search):null)
+   select('');show(false);open(null)
+  }
   read()
   // Keep the draft budget and place selections when opening a day from the plan or season tips.
   function followDay(event:MouseEvent){
@@ -113,12 +123,15 @@ export function Walks({trip}:{trip:SavedTrip}){
   }
  },[choose,dayIndex])
  useEffect(()=>{
+  if(requested===null)select('')
+ },[requested,index])
+ useEffect(()=>{
   const el=row.current
   if(!el||catalog||el.scrollWidth<=el.clientWidth)return
-  const card=el.children[day] as HTMLElement
+  const card=el.children[slot] as HTMLElement
   const left=card.getBoundingClientRect().left-el.getBoundingClientRect().left+el.scrollLeft
   el.scrollTo({left:left-(el.clientWidth-card.clientWidth)/2,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
- },[day,catalog])
+ },[slot,index,catalog])
  function update(i:number,ids:string[]){
   changeStops(i,ids)
   select('')
@@ -128,7 +141,7 @@ export function Walks({trip}:{trip:SavedTrip}){
   update(i,ids.includes(id)?ids.filter(p=>p!==id):[...ids,id])
  }
  function locate(stop:Stop){
-  if(!selected[day].includes(stop.id))toggle(day,stop.id)
+  if(!selected[index].includes(stop.id))toggle(index,stop.id)
   select(stop.id)
   requestAnimationFrame(()=>{
    const el=document.getElementById('map')!
@@ -156,33 +169,39 @@ export function Walks({trip}:{trip:SavedTrip}){
     <button aria-pressed={catalog} onClick={()=>show(true)}><Icon id="tiles"/>Все места</button>
    </div>
   </div>
-  {catalog&&<Catalog open={open}/>}
+  {catalog&&<Catalog open={open} plan={plan}/>}
   <div id="days" hidden={catalog} ref={row} role="group" aria-label="Выберите прогулку">
-   {days.map((d,i)=><button key={d.title} className="day" aria-controls="itinerary" aria-pressed={day===i}
+   {plan.order.map(i=><button key={i} data-walk={i+1} className="day" aria-controls="itinerary" aria-pressed={index===i}
     onClick={()=>{
      choose(i)
      if(document.getElementById('itinerary')!.getBoundingClientRect().top>window.innerHeight*.64)
       document.getElementById('route')?.scrollIntoView()
     }}>
     <img src={image(cards[i].photo)} alt=""/>
-    <span className="badge">День {i+1}</span>
+    <span className="badge">{walkLabel(plannedDay(plan,i))}</span>
     <span className="day-bottom"><strong>{cards[i].title}</strong>
-     <span className="meta">{countPlaces(d.stops.length)}<span>·</span>{duration(d.stops)}</span>
+     <span className="meta">{countPlaces(itineraries[i].length)}<span>·</span>{itineraries[i].length?duration(itineraries[i]):'0 мин'}</span>
     </span>
    </button>)}
   </div>
   {!catalog&&<div id="itinerary">
    <div id="list">
     <div className="day-head" aria-live="polite">
-     <div className="smalltitle">День {day+1}</div><h3>{walk.title}</h3><p>{walk.overview}</p>
+     <div className="day-status">
+      <div className="smalltitle">{walkLabel(day)}</div>
+      {day===null&&<button type="button" className="add-walk" aria-haspopup="dialog" onClick={()=>onAdd(index)}>
+       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>Добавить в план
+      </button>}
+     </div>
+     <h3>{walk.title}</h3><p>{walk.overview}</p>
     </div>
     <div className="list-tools">
      <strong role="status">{countPlaces(list.length)} · {list.length?duration(list):'0 мин'} на осмотр</strong>
-     <button className="link" onClick={()=>update(day,full?[]:allIds[day])}>{full?'Снять всё':'Выбрать всё'}</button>
+     <button className="link" onClick={()=>update(index,full?[]:allIds[index])}>{full?'Снять всё':'Выбрать всё'}</button>
     </div>
     <ol id="stops">{walk.stops.map(p=>{
      const n=list.indexOf(p),checked=n>=0
-     const details=()=>open({stop:p,day})
+     const details=()=>open({stop:p,day:index})
      return <li id={'place-'+p.id} key={p.id} className={!checked?'off':p.id===focus?'highlight':''}>
       <button className="thumbnail" aria-haspopup="dialog" aria-label={'Подробнее о месте — '+p.name} data-number={checked?n+1:''} onClick={details}>
        <img src={image(p.id)} alt="" loading="lazy"/>
@@ -195,15 +214,15 @@ export function Walks({trip}:{trip:SavedTrip}){
         </button>
        </div>
       </div>
-      <button className="toggle" aria-pressed={checked} aria-label={'Включить в прогулку — '+p.name} onClick={()=>toggle(day,p.id)}><Icon id="check"/></button>
+      <button className="toggle" aria-pressed={checked} aria-label={'Включить в прогулку — '+p.name} onClick={()=>toggle(index,p.id)}><Icon id="check"/></button>
      </li>
     })}</ol>
-    <p id="time-note" className="caption">Указано время на осмотр без дороги и очередей. Выбор мест сохраняется в этом браузере для каждого дня отдельно.</p>
+    <p id="time-note" className="caption">Указано время на осмотр без дороги и очередей. Выбор мест сохраняется в этом браузере для каждой прогулки отдельно.</p>
    </div>
    <div id="mapcol">
     {list.length?<MapBoard list={list} focus={focus} select={select}/>:<div className="board"><div className="mapstage">
      <div id="empty" style={{position:'relative'}}><h4>Карта пока пуста</h4>
-      <p>Выберите места для прогулки из списка.</p><button className="pill primary" onClick={()=>update(day,allIds[day])}>Вернуть все места</button>
+      <p>Выберите места для прогулки из списка.</p><button className="pill primary" onClick={()=>update(index,allIds[index])}>Вернуть все места</button>
      </div></div></div>}
     <div className="walktip">
      <h4>{tip[0]}</h4><p>{tip[1]}</p>
@@ -211,7 +230,7 @@ export function Walks({trip}:{trip:SavedTrip}){
     </div>
    </div>
   </div>}
-  {detail&&<Details {...detail} included={selected[detail.day].includes(detail.stop.id)}
+  {detail&&<Details stop={detail.stop} day={plannedDay(plan,detail.day)} included={selected[detail.day].includes(detail.stop.id)}
    close={()=>open(null)} go={()=>go(detail)} toggle={()=>toggle(detail.day,detail.stop.id)}/>}
   {stopError&&<div id="notice" role="status">Браузер блокирует сохранение. Выбор действует до перезагрузки.</div>}
  </section>

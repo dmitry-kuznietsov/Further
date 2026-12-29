@@ -1,5 +1,5 @@
 import {useEffect,useMemo,useState} from 'react'
-import {newPlan,storageKey,validPlan,type TripPlan} from './budget.ts'
+import {newPlan,restorePlan,storageKey,updatePlan,type TripPlan} from './budget.ts'
 import {routeData,selection} from './city-guide/routes.ts'
 import type {GuideCity} from './walks.ts'
 
@@ -15,7 +15,7 @@ export function useSavedTrip(slug:GuideCity){
   let previous:TripPlan|undefined
   try{
    const value:unknown=JSON.parse(localStorage.getItem(key)||'null')
-   if(validPlan(value))previous=value
+   previous=restorePlan(value)
   }catch{}
   set(previous??newPlan(slug))
   remember(previous)
@@ -34,7 +34,7 @@ export function useSavedTrip(slug:GuideCity){
   catch{failStops(true)}
  }
  function change(patch:Partial<TripPlan>){
-  set(p=>({...p,...patch}))
+  set(p=>updatePlan(p,patch))
   fail(false)
  }
  function save(){

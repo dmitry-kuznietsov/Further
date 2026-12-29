@@ -1,11 +1,18 @@
 import {useGuide} from './guide.ts'
 import {seasons} from './seasons.ts'
 import {Weather} from '../Weather.tsx'
+import type {TripPlan} from '../budget.ts'
+import {plannedDay} from './walkLabel.ts'
 
-export function Seasons(){
- const {slug,days,info}=useGuide()
+export function Seasons({plan}:{plan:TripPlan}){
+ const {slug,days,info,cards}=useGuide()
  const {periods,source,more}=seasons[slug]
- return <Weather data={{name:info.name,source,more,periods:periods.map(({stop,...tip})=>({
+ function walkLabel(originalDay:number){
+  const walk=originalDay-1
+  const day=plannedDay(plan,walk)
+  return day===null?cards[walk].title:'Прогулка на день '+day
+ }
+ return <Weather walkLabel={walkLabel} data={{name:info.name,source,more,periods:periods.map(({stop,...tip})=>({
   ...tip,day:days.findIndex(d=>d.stops.some(p=>p.id===stop))+1
  }))}}/>
 }

@@ -2,7 +2,7 @@ import {useEffect,useRef,useState} from 'react'
 import {base,catalogUrl} from '../model.ts'
 import {LanguageSwitch} from '../LanguageSwitch.tsx'
 import {Brand,ThemeControl} from '../GuideUI.tsx'
-import {TripPlan,CityBudget} from './TripPlan.tsx'
+import {TripPlan,CityBudget,type PickerTarget} from './TripPlan.tsx'
 import {Seasons} from './Seasons.tsx'
 import {Location} from './Location.tsx'
 import {useSavedTrip} from '../useSavedTrip.ts'
@@ -48,7 +48,7 @@ function Cover(){
    <div className="region"><span className={'flag '+country.code}/>{country.name} · {info.region}</div>
    <h1 id="name">{info.name}<span>.</span></h1>
    <p>{info.intro}</p>
-   <a className="pill hero-link" href="#plan"><Icon id="map-icon"/>Собрать маршрут</a>
+   <a className="pill hero-link" href="#plan" onClick={()=>{document.querySelector<HTMLDetailsElement>('#plan details')!.open=true}}><Icon id="map-icon"/>Собрать маршрут</a>
   </div>
  </section>
 }
@@ -93,12 +93,15 @@ function Airport(){
 
 export function CityGuide({guide}:{guide:Guide}){
  const trip=useSavedTrip(guide.slug)
+ const [picker,setPicker]=useState<PickerTarget|null>(null)
  return <GuideContext.Provider value={guide}>
   <Symbols/><a href="#route" className="skip">Перейти к прогулкам</a><Header/>
   <main className="wrap" id="main">
-   <Cover/><TripPlan trip={trip}/><Walks trip={trip}/>
+   <Cover/>
+   <TripPlan trip={trip} picker={picker} setPicker={setPicker}/>
+   <Walks trip={trip} onAdd={walk=>setPicker({walk})}/>
    <div className="section guide-pair"><Story id="districts"/><Story id="food"/></div>
-   <CityBudget trip={trip}/><Seasons/><div id="transport"><Airport/></div><Location/>
+   <CityBudget trip={trip}/><Seasons plan={trip.plan}/><div id="transport"><Airport/></div><Location/>
   </main>
   <footer className="wrap">
    <a className="brand" href="#main"><img src={base+'assets/further-mark.svg'} width="34" height="34" alt=""/><span>Further<b>.</b></span></a>
