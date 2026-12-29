@@ -4,17 +4,18 @@ import {access,readFile} from 'node:fs/promises'
 import {selection,directions,routeData} from '../src/city-guide/routes.ts'
 import * as barcelona from '../src/barcelona/content.ts'
 import * as rome from '../src/rome/content.ts'
+import * as lisbon from '../src/lisbon/content.ts'
 import * as madrid from '../src/madrid/content.ts'
 import {base} from '../src/model.ts'
 import {storageKey} from '../src/budget.ts'
 
-for(const [slug,content] of Object.entries({barcelona,madrid,rome})){
+for(const [slug,content] of Object.entries({barcelona,madrid,rome,lisbon})){
 const {days,walkKey,dayIndex,image}=routeData(slug)
 const {categories,category,days:cards,stories,mapData,info}=content
 test(slug+' day links and saved walks remain compatible',()=>{
  assert.equal(days.length,5)
  assert.equal(walkKey(0),'further-walk-'+slug)
- assert.equal(storageKey(slug),slug==='rome'?'further-italy-trip-rome':'further-spain-trip-'+slug)
+ assert.equal(storageKey(slug),'further-'+({rome:'italy',lisbon:'portugal',barcelona:'spain',madrid:'spain'})[slug]+'-trip-'+slug)
  for(const [i,d] of days.entries()){
   assert.equal(dayIndex('?day='+(i+1)),i)
   if(i)assert.equal(walkKey(i),'further-walk-'+slug+'-day-'+(i+1))
@@ -41,7 +42,7 @@ test(slug+' walking link uses selected stops in route order',()=>{
 test(slug+' includes the photos, credits, categories and local map for every walk',async()=>{
  const credits=JSON.parse(await readFile('src/'+slug+'/credits.json','utf8'))
  const stops=days.flatMap(day=>day.stops)
- const {left,top}=mapData
+ const {left,top,columns=5,rows=5}=mapData
  assert.equal(cards.length,days.length)
  assert.equal(stops.length,21)
  assert.equal(new Set(stops.map(p=>p.id)).size,21)
@@ -54,9 +55,9 @@ test(slug+' includes the photos, credits, categories and local map for every wal
   assert.ok(categories.slice(1).includes(category[p.id]))
   const x=Math.floor((p.lng+180)/360*16384)
   const y=Math.floor((1-Math.asinh(Math.tan(p.lat*Math.PI/180))/Math.PI)*8192)
-  assert.ok(x>=left&&x<left+5&&y>=top&&y<top+5)
+  assert.ok(x>=left&&x<left+columns&&y>=top&&y<top+rows)
  }
- for(let x=left;x<left+5;x++)for(let y=top;y<top+5;y++)await access('assets/'+slug+'/map/'+x+'-'+y+'.webp')
+ for(let x=left;x<left+columns;x++)for(let y=top;y<top+rows;y++)await access('assets/'+slug+'/map/'+x+'-'+y+'.webp')
  const scenes=new Set(['cover',...cards.map(o=>o.photo),...stops.map(p=>p.id),...Object.values(stories).flat().map(i=>i[3])])
  for(const name of scenes){
   await access(image(name).slice(base.length))

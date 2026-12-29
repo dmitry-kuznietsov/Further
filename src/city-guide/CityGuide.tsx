@@ -88,7 +88,7 @@ function Airport(){
     <p>{airport.ticket}</p>
    </div>
    <div className="airlinks">
-    <a className="pill primary" href={transfers[airport.code].url} target="_blank" rel="noreferrer">Метро и билеты</a>
+    <a className="pill primary" href={transfers[airport.code].url} target="_blank" rel="noreferrer">{transfers[airport.code].linkLabel||'Как добраться'}</a>
     <a href={airport.trainUrl} className="link" target="_blank" rel="noreferrer">{airport.train}</a>
    </div>
   </div>
@@ -105,7 +105,7 @@ export function CityGuide({guide}:{guide:Guide}){
   </main>
   <footer className="wrap">
    <a className="brand" href="#top"><img src={base+'assets/further-mark.svg'} width="34" height="34" alt=""/><span>Further<b>.</b></span></a>
-   <a href={guide.countryUrl}>Гид по {guide.country.slug==='italy'?'Италии':'Испании'}</a><Credits/><a href="#top">Наверх</a>
+   <a href={guide.countryUrl}>Гид по {guide.country.guideName}</a><Credits/><a href="#top">Наверх</a>
   </footer>
  </GuideContext.Provider>
 }

@@ -113,3 +113,14 @@ test('both Rome destinations pass real airport codes and preserve the trip for e
   }
  }
 })
+
+test('Lisbon budget uses the same room and passenger rules on all three stays',()=>{
+ const trip=newPlan('lisbon')
+ assert.equal(estimate(trip).total,984)
+ for(const days of [2,3,5]){
+  const {costs,rooms,total}=estimate({...trip,days,people:3})
+  assert.equal(rooms,2)
+  assert.equal(costs.room,2*(days-1)*126)
+  assert.equal(total,costs.room+days*3*(73+25+24))
+ }
+})

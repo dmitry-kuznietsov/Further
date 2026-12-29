@@ -78,7 +78,6 @@ h3,h4{font-size:clamp(1.4rem,2vw,1.8rem);letter-spacing:-.036em;font-weight:720;
 .mapstage{position:relative;isolation:isolate}
 #map,#empty{width:100%;height:clamp(350px,50vh,520px);border-radius:21px;overflow:hidden;background:var(--soft);z-index:0}
 #map{font-family:Onest,system-ui,sans-serif;background:#eaeae6}
-#map .leaflet-tile{outline:1px solid transparent;box-shadow:0 0 1px #fff}
 #map .leaflet-control-attribution{font-size:.75rem;line-height:1.55;padding:1px 14px;color:#23455a}
 #map .leaflet-control-attribution a{color:#145271}
 #map .leaflet-control-zoom,#fit{background:white;border:0;border-radius:14px;overflow:hidden;box-shadow:0 2px 10px #173a532c;color:#293f55}
@@ -268,7 +267,6 @@ footer .brand{margin-right:auto;font-size:1.48rem}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 .stop-buttons svg{fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
-#map .leaflet-tile{outline:1px solid #e7e5df21}
 @media(min-width:991px) and (max-width:1075px){
  .top nav{gap:13px;font-size:.88rem}
  .top-tools{gap:8px}.top .brand{gap:7px}.top .brand img{width:36px;height:36px}
@@ -281,3 +279,6 @@ footer .brand{margin-right:auto;font-size:1.48rem}
 #rome-guide .day:first-child img{object-position:center 38%}
 #rome-guide .day:nth-child(3) img{object-position:center 33%}
 #rome-guide .day:nth-child(5) img{object-position:center 64%}
+@media(max-width:600px){
+ #lisbon-guide .hero .cover{object-position:85% 50%}
+}

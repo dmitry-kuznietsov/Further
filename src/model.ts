@@ -1,5 +1,5 @@
 export type Country = {
-  slug:string; name:string; code:string; intro:string; season:string; travel:string; weekend:string
+  slug:string; name:string; guideName:string; code:string; intro:string; season:string; travel:string; weekend:string
 }
 export type City = {
   slug:string; country:string; name:string; to:string; code:string; tone:string; alt:string

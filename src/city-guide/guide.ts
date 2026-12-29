@@ -8,6 +8,8 @@ import {routeData} from './routes.ts'
 export type MapData={
  left:number
  top:number
+ columns?:number
+ rows?:number
  areas:[number,number,string][]
  loadStreets:()=>Promise<{default:(string|number)[][]}>
 }

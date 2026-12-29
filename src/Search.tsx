@@ -16,17 +16,24 @@ function AirportField({name,title,code,onSelect}:{name:string;title:string;code:
   if(!airport(value))return
   setQ('');setCountry('');setOpen(false);onSelect(value);ref.current?.blur()
  }
- useEffect(()=>{if(code)setQ('')},[code])
+ function finishTyping(){if(code)setQ('')}
  function show(){popup.current?.scrollTo(0,0);setCountry('');setOpen(true);setCursor(0);setAll(false)}
  return <div className={'search-control city-control'+(open?' is-open':'')} onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget)){setOpen(false);setAll(false)}}}>
   <div className="control-copy"><label htmlFor={name}>{title}</label>
   <input id={name} ref={ref} autoComplete="off" placeholder={name==='origin'?'Город вылета':'Город прилёта'}
    role="combobox" aria-expanded={open} aria-controls={name+'-list'} aria-autocomplete="list"
-   aria-activedescendant={open&&list.length?name+cursor:undefined} value={code?label(code):q}
-   onFocus={e=>{show();e.target.select()}} onClick={()=>{if(!open)show()}}
-   onChange={e=>{const value=e.target.value;show();setQ(value);const exact=airport(value.trim().toUpperCase());onSelect(exact?.code||'');if(exact)setOpen(false)}}
+   aria-activedescendant={open&&list.length?name+cursor:undefined} value={q||label(code)}
+   onFocus={e=>{show();e.target.select()}} onBlur={finishTyping} onClick={()=>{if(!open)show()}}
+   onChange={e=>{
+    const value=e.target.value, exact=airport(value.trim().toUpperCase())
+    show();setQ(value)
+    // Keep the text editable when a code is also the start of a name, e.g. LIS in Lisbon.
+    onSelect(exact?.code||'')
+    if(exact)setOpen(false)
+   }}
    onKeyDown={e=>{
-    if(e.key==='Escape'){setOpen(false);return}
+    if(e.key==='Escape'){finishTyping();setOpen(false);return}
+    if(e.key==='Enter'&&!open&&code){e.preventDefault();e.currentTarget.blur();return}
     if(e.key==='Enter'&&open){e.preventDefault();if(list[cursor])pick(list[cursor]);return}
     if(!['ArrowDown','ArrowUp'].includes(e.key))return
     e.preventDefault();setOpen(true)

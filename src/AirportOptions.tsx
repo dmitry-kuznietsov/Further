@@ -35,7 +35,7 @@ export function AirportOptions({codes}:Props){
      <h3><span>{code}</span>{transfer.name}</h3>
      <p>{transfer.note}</p>
      <div><a className="pill primary" href={flightLink(code)}>Рейсы в {code}</a>
-      <a className="source" href={transfer.url} rel="noreferrer" target="_blank">Расписание Trenitalia</a></div>
+      <a className="source" href={transfer.url} rel="noreferrer" target="_blank">{transfer.linkLabel||'Как добраться'}</a></div>
     </article>
    })}
   </div>

@@ -15,12 +15,13 @@ const labels:Record<string,string>={
  SKG:'Салоники',VCE:'Венеция',NAP:'Неаполь',AGP:'Малага',VLC:'Валенсия',SVQ:'Севилья',KRK:'Краков',
  OSL:'Осло',ARN:'Стокгольм',HEL:'Хельсинки',BEG:'Белград',RIX:'Рига',TLL:'Таллин',VNO:'Вильнюс',ZAG:'Загреб'
 }
+const aliases:Record<string,string>={BVA:'Paris'}
 const groups:Record<string,string[]>={ROM:['FCO','CIA'],PAR:['CDG','ORY','BVA'],LON:['LHR','LGW','STN','LTN','LCY','SEN'],MIL:['MXP','BGY','LIN'],BUH:['OTP','BBU']}
 export const airports=(raw as [string,string,string,string,number][])
  .filter(([,iata,cc])=>allowed.has(cc)&&!excluded.has(iata))
  .map(([city,code,cc,title,rank])=>{
   const name=labels[code]||city, country=ru.of(cc)||cc
-  return {code,name,country,cc,title,rank,match:normal([name,city,title,country,en.of(cc)].join(' '))}
+  return {code,name,country,cc,title,rank,match:normal([name,city,title,country,en.of(cc),aliases[code]].join(' '))}
  })
 export function airport(code:string){return airports.find(a=>a.code===code)}
 export const label=(code:string)=>airport(code)?airport(code)!.name+' ('+code+')':''

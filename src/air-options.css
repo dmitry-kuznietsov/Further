@@ -1,3 +1,4 @@
+.flag.PT{background:radial-gradient(circle at 40% 50%,#fff 9%,#b51d2a 10% 16%,#ffda45 17% 24%,transparent 25%),linear-gradient(to right,#087340 40%,#dc2730 40%)}
 .flag.IT{background:linear-gradient(to right,#008957 33.3%,#fff 33.3% 66.6%,#cf333d 66.6%)}
 .transfer-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
 .transfer-grid article{display:flex;flex-direction:column;align-items:start;padding:var(--space);border-radius:var(--corners);background:var(--melon)}

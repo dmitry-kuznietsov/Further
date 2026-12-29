@@ -7,13 +7,20 @@ const xy=(p:Stop):L.LatLngTuple=>[p.lat,p.lng]
 
 // Each local 1024 px raster corresponds to an OpenFreeMap z14 cell at zoom 16.
 export function createMap(element:HTMLElement,select:(id:string)=>void,tileError:()=>void,
- {areas,left,top}:MapData,mapTiles:string,streetData:(string|number)[][]){
+ {areas,left,top,columns=5,rows=5}:MapData,mapTiles:string,streetData:(string|number)[][]){
  const streets=streetData as [string,number,number,number][]
  let list:Stop[]=[]
  let focused=''
  let markers:Record<string,L.Marker>={}
- const map=L.map(element,{scrollWheelZoom:false,zoomSnap:.25,zoomDelta:1,maxBoundsViscosity:1,zoomControl:false,minZoom:14,maxZoom:17.5,attributionControl:false})
- const limits=L.latLngBounds(map.unproject([left*1024,top*1024],16),map.unproject([(left+5)*1024,(top+5)*1024],16));
+ // Long walks need zoom 13 on phones. Keep the raster large enough to fill
+ // the entire viewport on wider displays, rounding up to a Leaflet zoom step.
+ const zoomSnap=.25
+ function minZoom(){
+  const scale=Math.max(element.clientWidth/columns,element.clientHeight/rows)/1024
+  return Math.max(13,16+Math.ceil(Math.log2(scale)/zoomSnap)*zoomSnap)
+ }
+ const map=L.map(element,{scrollWheelZoom:false,zoomSnap,zoomDelta:1,maxBoundsViscosity:1,zoomControl:false,minZoom:minZoom(),maxZoom:17.5,attributionControl:false})
+ const limits=L.latLngBounds(map.unproject([left*1024,top*1024],16),map.unproject([(left+columns)*1024,(top+rows)*1024],16));
  map.setMaxBounds(limits);
  L.tileLayer(mapTiles,{tileSize:1024,minNativeZoom:16,maxNativeZoom:16,maxZoom:18,noWrap:true,bounds:limits,keepBuffer:1}).on("tileerror",tileError).addTo(map);
  L.control.zoom({position:'topleft',zoomInTitle:'Приблизить',zoomOutTitle:'Отдалить'}).addTo(map);
@@ -29,9 +36,9 @@ export function createMap(element:HTMLElement,select:(id:string)=>void,tileError
   const taken=[[34,52,22,44],[size.x-34,34,22,22],...list.map(p=>{const b=map.latLngToContainerPoint(xy(p));return [b.x,b.y,17,17]})];
   function label(pt:L.LatLngTuple|L.LatLng,title:string,r:number,type:string){
    if(!area.contains(pt))return;
-   const p=map.latLngToContainerPoint(pt),a=r*Math.PI/180,width=title.length*(type==='area-name'?7:5.7);
+   const p=map.latLngToContainerPoint(pt),a=r*Math.PI/180,width=title.length*(type==='area-name'?9:6.4);
    const x=Math.abs(Math.cos(a))*width/2+12,y=Math.abs(Math.sin(a))*width/2+11;
-   if(p.x<x-8||p.y<y||p.x>size.x-x+8||p.y>size.y-y-16)return;
+   if(p.x<x||p.y<y||p.x>size.x-x||p.y>size.y-y-16)return;
    if(taken.some(b=>Math.abs(p.x-b[0])<x+b[2]&&Math.abs(p.y-b[1])<y+b[3]))return;
    taken.push([p.x,p.y,x,y]);
    const span=document.createElement('span');span.textContent=title;span.style.transform=`translate(-50%,-50%) rotate(${r}deg)`;
@@ -44,8 +51,17 @@ export function createMap(element:HTMLElement,select:(id:string)=>void,tileError
   if(!element.offsetWidth||!list.length)return
 
   if(list.length===1){map.setView(xy(list[0]),16,{animate:false});return}
-  const padding=map.getSize().x<425?34:53;
-  map.fitBounds(list.map(xy),{paddingTopLeft:[padding,61],paddingBottomRight:[padding,58],maxZoom:16.5,animate:false});
+  const size=map.getSize(),padding=size.x<425?34:53,topPad=61,bottomPad=58
+  const bounds=L.latLngBounds(list.map(xy))
+  // Only reserve extra space when a pin would sit under a corner control.
+  // Allow for its radius and the offset applied to nearby pins below.
+  const zoom=Math.min(16.5,map.getBoundsZoom(bounds,false,L.point(padding*2,topPad+bottomPad)))
+  const origin=map.project(bounds.getCenter(),zoom).subtract(size.divideBy(2))
+  const crowded=list.some(stop=>{
+   const {x,y}=map.project(xy(stop),zoom).subtract(origin)
+   return (x<86&&y<128)||(x>size.x-88&&y<88)
+  })
+  map.fitBounds(bounds,{paddingTopLeft:[padding,crowded?112:topPad],paddingBottomRight:[padding,crowded?65:bottomPad],maxZoom:16.5,animate:false})
  }
  // The old town has two stops less than 120 m apart. Offset just the
  // round labels on the overview, keeping the route and popups georeferenced.
@@ -98,7 +114,7 @@ export function createMap(element:HTMLElement,select:(id:string)=>void,tileError
    const label=document.createElement('div'),name=document.createElement('strong')
    name.textContent=p.name
    label.append(name,document.createElement('br'),duration([p])+' на осмотр')
-   marker.bindPopup(label,{offset:[0,-10],closeButton:false})
+   marker.bindPopup(label,{offset:[0,-10],closeButton:false,maxWidth:235})
    marker.on('click',()=>select(p.id))
   })
   separatePins()
@@ -108,8 +124,15 @@ export function createMap(element:HTMLElement,select:(id:string)=>void,tileError
  const observer=new ResizeObserver(()=>{
   if(!element.offsetWidth)return
   map.invalidateSize({pan:false})
-  if(!focused)fit()
+  map.setMinZoom(minZoom())
+  if(focused)focus(focused)
+  else fit()
  })
  observer.observe(element)
- return {update,focus,remove(){observer.disconnect();map.remove()}}
+ return {update,focus,remove(){
+  observer.disconnect()
+  map.off('moveend',streetLabels)
+  map.off('zoomend',separatePins)
+  map.remove()
+ }}
 }

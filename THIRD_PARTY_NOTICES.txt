@@ -126,10 +126,11 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 
-Barcelona, Madrid and Rome guides
+Barcelona, Madrid, Rome and Lisbon guides
 
 The photo credits, license URLs and original Wikimedia Commons file links
-are in src/barcelona/credits.json, src/madrid/credits.json and src/rome/credits.json. They are also
+are in src/barcelona/credits.json, src/madrid/credits.json, src/rome/credits.json
+and src/lisbon/credits.json. They are also
 available in the footer of each guide.
 Photos were resized and converted to WebP. The original licenses apply to
 the respective versions displayed here, including ShareAlike where specified.
