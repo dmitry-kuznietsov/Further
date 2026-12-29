@@ -163,24 +163,6 @@ html[data-theme="dark"] .ryanair-button{--airline-accent:#9bcff7;--airline-wash:
 .spotlight-image,.spotlight-shade{position:absolute;inset:0}
 .spotlight-image{z-index:-2}
 .spotlight-image img{width:100%;height:100%;object-fit:cover;object-position:var(--slide,center)}
-.spotlight-edge{display:none}
-@media(min-width:955px){
-  /* Keep the original aspect ratio. Only the decorative edge is softened. */
-  .spotlight-edge{
-    display:block;position:absolute;z-index:-1;inset:-3% auto -3% -1.5%;width:60%;
-    background-size:270% auto;background-repeat:no-repeat;filter:blur(8px)
-  }
-  .spotlight-image.has-edge img{
-    width:max(760px,68%);margin-left:auto;
-    --blend:linear-gradient(to right,transparent,#0003 6%,#000e 16%,black 21%);
-    -webkit-mask-image:var(--blend);mask-image:var(--blend)
-  }
-  .spotlight-image:is([data-city=rome],[data-city=barcelona]) .spotlight-edge{background-size:235% auto;filter:blur(5px)}
-  .spotlight-image:is([data-city=rome],[data-city=barcelona]) img{
-    width:max(795px,82%);
-    --blend:linear-gradient(to right,transparent,#0004 4%,#000e 13%,black 17%)
-  }
-}
 .spotlight-shade{z-index:-1;background:linear-gradient(to top,#08182b88,transparent 28%)}
 @media(min-width:761px){
   .spotlight-kicker{background:#08182ba6;padding:9px 14px;border:1px solid #ffffff50;border-radius:999px;color:#fff}
@@ -191,7 +173,7 @@ html[data-theme="dark"] .ryanair-button{--airline-accent:#9bcff7;--airline-wash:
   }
   .spotlight h2,.spotlight-place strong{text-shadow:0 1px 3px #08182bbb,0 3px 12px #08182b80}
 }
-.spotlight-inner{display:flex;flex-direction:column;min-height:clamp(590px,47.5vw,715px);padding:30px 42px 26px}
+.spotlight-inner{display:flex;flex-direction:column;min-height:clamp(550px,43vw,645px);padding:30px 42px 26px}
 .spotlight-top{display:flex;justify-content:space-between;align-items:center;gap:20px;color:#e8f5ff;font-size:10px;font-weight:800;letter-spacing:.15em}
 .spotlight-kicker{display:flex;align-items:center;gap:11px}.spotlight-kicker i{width:8px;height:8px;border-radius:50%;background:#f5a88b;box-shadow:0 0 0 5px rgba(245,168,139,.2)}
 #idea-counter{padding:9px 13px;border:1px solid rgba(255,255,255,.35);border-radius:999px;background:#08182b88;font-variant-numeric:tabular-nums;backdrop-filter:blur(10px)}
@@ -317,7 +299,8 @@ html[data-theme="dark"] .step p{color:#cbd3e3}
   .airline-button{width:100%}
   .spotlight{margin-top:67px;border-radius:25px}
   .spotlight-inner{padding:26px 24px 23px}
-  .spotlight-image img{height:79%;--fade:linear-gradient(black 63%,transparent);-webkit-mask-image:var(--fade);mask-image:var(--fade)}
+  .spotlight-kicker{color:#fff;text-shadow:0 1px 3px #08182bdd}
+  .spotlight-image img{height:80%;--fade:linear-gradient(black 63%,transparent);-webkit-mask-image:var(--fade);mask-image:var(--fade)}
   .spotlight-shade{background:linear-gradient(to top,#08182b 2%,#08182b88 37%,transparent 73%,#08182b20 82%,#08182ba6)}
   .spotlight-main{margin:auto 0 23px}
   .spotlight h2{font-size:clamp(43px,7.7vw,59px)}

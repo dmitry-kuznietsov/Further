@@ -2,13 +2,10 @@ import {useEffect,useRef,useState} from 'react'
 import {route,photo} from './model.ts'
 import {cities} from './cities.ts'
 
-// On wide screens, extend the left edge of these portraits using the same photo.
-const edgeFocus:Record<string,string>={rome:'16%',lisbon:'65%',paris:'36%',barcelona:'24%'}
-
 export function Spotlight(){
  const [pos,select]=useState(0),[paused,pause]=useState(false),[visible,show]=useState(false)
  const container=useRef<HTMLElement>(null),rail=useRef<HTMLDivElement>(null)
- const item=cities[pos],src=photo(item.slug),edge=edgeFocus[item.slug]
+ const item=cities[pos]
  useEffect(()=>{
    pause(matchMedia('(prefers-reduced-motion: reduce)').matches)
    const observer=new IntersectionObserver(([e])=>show(e.isIntersecting),{threshold:.35})
@@ -25,9 +22,8 @@ export function Spotlight(){
    row.scrollTo({left:active.getBoundingClientRect().left-row.getBoundingClientRect().left+row.scrollLeft-(row.clientWidth-active.offsetWidth)/2,behavior:paused?'instant':'smooth'})
  },[pos,paused])
  return <section className="spotlight shell" aria-label="Идеи для поездки" ref={container}>
-  <div className={edge?'spotlight-image has-edge':'spotlight-image'} data-city={item.slug}>
-   <img src={src} alt={item.alt} loading="lazy"/>
-   {edge&&<span className="spotlight-edge" aria-hidden="true" style={{backgroundImage:'url('+src+')',backgroundPosition:'left '+edge}}/>}
+  <div className="spotlight-image" data-city={item.slug}>
+   <img src={photo(item.slug)} alt={item.alt} loading="lazy"/>
   </div>
   <div className="spotlight-shade"></div><div className="spotlight-inner">
    <div className="spotlight-top"><span className="spotlight-kicker"><i/>ИДЕЯ ДЛЯ ПОЕЗДКИ</span><span className="spotlight-meta">

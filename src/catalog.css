@@ -32,6 +32,13 @@
 [data-city=budapest]{--slide:71% 6%;--focal:87% 50%;--ink-rgb:64 22 41;--paper:#ffedf1;--type:#592439;--icon:#a42e48;--arrow:#c53254;--dot:#ffa27c;--stamp:#ff9991;--night:#412334;--glow:#ffa69e}
 [data-city=berlin]{--slide:29% 10%;--focal:12% 50%;--ink-rgb:14 44 38;--paper:#f2fae4;--type:#28452c;--icon:#40752b;--arrow:#56982c;--dot:#c7ef69;--stamp:#c5ed76;--night:#243829;--glow:#c4e888}
 
+/* Keep the tram windows and skyline above the thumbnail rail on wide slides. */
+@media(min-width:761px){
+ .spotlight-image[data-city=lisbon]{--slide:50% 71%}
+ .spotlight-image[data-city=paris]{--slide:50% 11%}
+ .spotlight-image[data-city=barcelona]{--slide:50% 14%}
+}
+
 .postcard{position:relative;display:block;background:var(--paper);color:var(--type);border-radius:7cqw;overflow:hidden;isolation:isolate;box-shadow:0 12px 32px -11px #1f466933,0 1px 3px #1d334811}
 .postcard:focus-visible{outline:3px solid #007ca6;outline-offset:6px}
 .postcard .picture{position:relative;isolation:isolate;height:92cqw;overflow:hidden;background:rgb(var(--ink-rgb));color:#fff;display:flex;align-items:flex-end}
