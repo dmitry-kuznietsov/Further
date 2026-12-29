@@ -73,3 +73,21 @@ html[data-theme=dark] .travel-card small{border-color:var(--line)}
  .control-copy input{font-size:16px}.field input,.field select{font-size:16px}
  .spotlight-main h2{font-size:clamp(33px,9vw,49px)}
 }
+@media(max-width:480px){
+ .hero-content{padding:130px 19px 132px}
+ .hero .hero-first-line{white-space:normal}
+ .hero h1{font-size:clamp(31px,9vw,44px);letter-spacing:-.07em}
+ .hero{min-height:525px}
+ .hero-topline{left:19px;right:12px;font-size:9px}
+ .trip-type span{padding:11px 12px}
+ .detail-row,.detail-row.is-oneway{grid-template-columns:1fr}
+ .detail-row #passenger-control,.detail-row.is-oneway #passenger-control{grid-column:1}
+ .spotlight-place strong{font-size:20px}
+ .field{min-height:68px}
+}
+@media(max-width:365px){
+ .site-header{gap:4px}.brand{gap:6px;font-size:21px}.brand-mark{width:30px;height:30px;flex-basis:30px}
+ .site-header .header-cta{padding:0 10px}.header-actions{gap:5px}
+ .search-section{padding:20px 12px}.trip-type span{font-size:11px;padding-inline:9px}
+ .travel-card h3{font-size:25px}.filter{padding:11px 14px}
+}

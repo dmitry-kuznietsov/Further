@@ -23,3 +23,13 @@ test('airlines only receive validated airports, dates, passenger counts',()=>{
   }
  }
 })
+import {countries} from '../src/countries.ts'
+test('every country has guides, airport country matches, identifiers are unique',()=>{
+ for(const data of [cities,countries])assert.equal(new Set(data.map(x=>x.slug)).size,data.length)
+ for(const country of countries)assert.ok(cities.some(c=>c.country===country.slug))
+ for(const city of cities){
+   const country=countries.find(c=>c.slug===city.country)
+   assert.ok(country)
+   for(const code of city.airports)assert.equal(airport(code).cc,country.code)
+ }
+})

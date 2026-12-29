@@ -5,17 +5,19 @@ const popular=['SOF','BCN','LIS','FCO','BER','VIE','MAD','PRG','WAW','ATH']
 const countries=[...new Set(airports.map(a=>a.country))].sort((a,b)=>a.localeCompare(b,'ru'))
 function AirportField({name,title,code,onSelect}:{name:string;title:string;code:string;onSelect:(v:string)=>void}){
  const ref=useRef<HTMLInputElement>(null)
+ const popup=useRef<HTMLDivElement>(null)
  const [q,setQ]=useState(''), [open,setOpen]=useState(false),[cursor,setCursor]=useState(0)
  const [all,setAll]=useState(false),[country,setCountry]=useState('')
  const list=all?countries : country? airports.filter(a=>a.country===country).map(a=>a.code)
    : q.trim()?lookup(q.trim()).map(a=>a.code):popular
  function pick(value:string){
+  popup.current?.scrollTo(0,0)
   if(all){setCountry(value);setAll(false);setQ('');setCursor(0);ref.current?.focus();return}
   if(!airport(value))return
   setQ('');setCountry('');setOpen(false);onSelect(value);ref.current?.blur()
  }
  useEffect(()=>{if(code)setQ('')},[code])
- function show(){setQ('');setCountry('');setOpen(true);setCursor(0);setAll(false)}
+ function show(){popup.current?.scrollTo(0,0);setCountry('');setOpen(true);setCursor(0);setAll(false)}
  return <div className={'search-control city-control'+(open?' is-open':'')} onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget)){setOpen(false);setAll(false)}}}>
   <span className="control-icon" aria-hidden="true">{name==='origin'?'↗':'↘'}</span>
   <div className="control-copy"><label htmlFor={name}>{title}</label>
@@ -23,7 +25,7 @@ function AirportField({name,title,code,onSelect}:{name:string;title:string;code:
    role="combobox" aria-expanded={open} aria-controls={name+'-list'} aria-autocomplete="list"
    aria-activedescendant={open&&list.length?name+cursor:undefined} value={code?label(code):q}
    onFocus={e=>{show();e.target.select()}} onClick={()=>{if(!open)show()}}
-   onChange={e=>{const value=e.target.value;show();setQ(value);onSelect(airport(value.trim().toUpperCase())?.code||'')}}
+   onChange={e=>{const value=e.target.value;show();setQ(value);const exact=airport(value.trim().toUpperCase());onSelect(exact?.code||'');if(exact)setOpen(false)}}
    onKeyDown={e=>{
     if(e.key==='Escape'){setOpen(false);return}
     if(e.key==='Enter'&&open){e.preventDefault();if(list[cursor])pick(list[cursor]);return}
@@ -33,7 +35,7 @@ function AirportField({name,title,code,onSelect}:{name:string;title:string;code:
     setCursor(n);document.getElementById(name+n)?.scrollIntoView({block:'nearest'})
    }}/>
   </div>
-  <div hidden={!open} className="city-menu popover" onMouseDown={e=>e.preventDefault()}>
+  <div ref={popup} hidden={!open} className="city-menu popover" onMouseDown={e=>e.preventDefault()}>
     <div className="popover-title">{all?'Страны Европы':country|| (q?'Результаты поиска':'Популярные аэропорты')}</div>
     <div role="listbox" id={name+'-list'} aria-label={title}>
     {open&&list.map((value,i)=>{
@@ -46,7 +48,7 @@ function AirportField({name,title,code,onSelect}:{name:string;title:string;code:
     })}
     </div>
     {!list.length&&<p className="no-results">Укажите европейский город, страну или код аэропорта.</p>}
-    {!all&&<button type="button" className="all-countries" onClick={()=>{ref.current?.focus();setAll(true);setCursor(0);setQ('');setCountry('')}}>Все страны Европы · {countries.length}</button>}
+    {!all&&<button type="button" className="all-countries" onClick={()=>{ref.current?.focus();popup.current?.scrollTo(0,0);setAll(true);setCursor(0);setQ('');setCountry('')}}>Все страны Европы · {countries.length}</button>}
   </div>
  </div>
 }
@@ -83,7 +85,7 @@ export function Search(){
   <div className={'detail-row'+(trip.round?'':' is-oneway')}>
    <label className="search-control field"><span>Вылет</span><input type="date" min={ready?day():''} value={trip.out} onChange={e=>patch({out:e.target.value,back:trip.back<e.target.value?e.target.value:trip.back})}/></label>
    {trip.round&&<label className="search-control field"><span>Обратно</span><input type="date" min={trip.out} value={trip.back} onChange={e=>patch({back:e.target.value})}/></label>}
-   <label className="search-control field"><span>Пассажиры</span><select value={trip.adults} onChange={e=>patch({adults:Number(e.target.value)})}>{Array.from({length:8},(_,i)=><option value={i+1} key={i}>{i+1} {i?'взрослых':'взрослый'}</option>)}</select></label>
+   <label className="search-control field" id="passenger-control"><span>Пассажиры</span><select value={trip.adults} onChange={e=>patch({adults:Number(e.target.value)})}>{Array.from({length:8},(_,i)=><option value={i+1} key={i}>{i+1} {i?'взрослых':'взрослый'}</option>)}</select></label>
   </div>
   <div className="airline-actions">{(['wizz','ryanair'] as const).map(type=>
    <button type="button" key={type} className={'airline-button '+type+'-button'} onClick={()=>run(type)}>
