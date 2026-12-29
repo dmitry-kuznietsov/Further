@@ -2,6 +2,7 @@ import {route,photo,english,type City} from '../shared/model.ts'
 import {cities} from '../data/cities.ts'
 import {countries} from '../data/countries.ts'
 import {postcardStats} from './postcard.ts'
+import {walks,type GuideCity} from '../data/walks.ts'
 import {Stamp} from './Stamp.tsx'
 
 // Keep the first appearance of each country and place its other cities next to it.
@@ -57,7 +58,10 @@ export function Catalog(){
    <h2 id="catalog-title">Города <em>Европы.</em></h2>
   </div>
   <ul className="travel-grid" id="catalog-cards">
-   {destinations.map((city,i)=><li key={city.slug} data-extra-city={i>=initialCount?'':undefined}><CityCard city={city}/></li>)}
+   {destinations.map((city,i)=><li key={city.slug} data-extra-city={i>=initialCount?'':undefined}>
+    <CityCard city={city}/>
+    <div data-favourite={city.slug} data-walks={JSON.stringify(walks[city.slug as GuideCity].map(day=>day.title))}/>
+   </li>)}
   </ul>
   {destinations.length>initialCount&&<button type="button" className="catalog-more" hidden
    aria-controls="catalog-cards" aria-expanded="false">

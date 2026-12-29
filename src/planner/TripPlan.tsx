@@ -1,7 +1,8 @@
 import {useLayoutEffect,useRef,useState} from 'react'
-import {english} from '../shared/model.ts'
+import {english,home} from '../shared/model.ts'
 import {defaultOrder,moveDay,replaceWalk} from './schedule.ts'
-import {Budget,euros} from './Budget.tsx'
+import {Budget} from './Budget.tsx'
+import {euros} from './money.ts'
 import {countPlaces} from '../shared/GuideUI.tsx'
 import {estimate,lengths,type Stay} from './budget.ts'
 import {duration,selectedStops} from './itinerary.ts'
@@ -11,6 +12,11 @@ import {Icon} from '../city-guide/Icon.tsx'
 import '../styles/guide/trip-plan.css'
 
 const advice:Record<Guide['slug'],(days:Stay)=>string>={
+ porto:()=>'У моста Луиша I два уровня. С верхнего вы выйдете к саду Морру, с нижнего попадёте прямо на набережную Гаи. Выберите берег для ужина до спуска.',
+ florence:()=>'Сначала выберите время входа в Уффици и галерею Академии. Оставьте их на разные дни, чтобы между музеями успеть погулять вдоль Арно.',
+ munich:()=>'Начните с Мариенплац и по дороге к рынку выберите место для обеда. Если пойдёт дождь, в конструкторе можно поменять Английский сад на Музейный квартал.',
+ stockholm:()=>'Для острова Юргорден выберите один большой музей и оставьте время на берег. Музей «Васа» и Скансен можно разнести по разным дням.',
+ krakow:()=>'Если хотите пройти вдоль Вислы, поставьте прогулки по Казимежу и Подгуже рядом. Берега соединяет пешеходный мост отца Бернатека.',
  london:()=>'Для Вестминстерского аббатства оставьте утро или первую половину дня. Если внутри идёт служба, начните с прогулки по парку Сент-Джеймс. Время посещения уточните на сайте аббатства.',
  venice:()=>'Прогулки удобно делить по районам. Время входа в базилику и Дворец дожей проверьте заранее. Если приезжаете без ночёвки, уточните на сайте города, действует ли в этот день сбор за посещение.',
  milan:()=>'Если хотите увидеть «Тайную вечерю», сначала выберите время посещения. В конструкторе поставьте прогулку по Корсо Маджента на тот же день.',
@@ -38,6 +44,7 @@ function SaveControls({trip,compact=false}:Props&{compact?:boolean}){
    {active?(compact?'Сохранено':'План и бюджет сохранены'):saved?'Сохранить изменения':compact?'Сохранить план':'Сохранить план и бюджет'}
   </button>
   {saved&&<div className="trip-edits">
+   <a className="source" href={home+'#trips'}>Мои поездки</a>
    {!active&&<button className="source" onClick={()=>change(saved)}>Вернуть сохранённый план</button>}
    <button className="source" onClick={remove} aria-label="Удалить сохранённый план и бюджет">Удалить</button>
   </div>}
@@ -191,6 +198,7 @@ export function TripPlan({trip,picker,setPicker}:PlanProps){
      <h3>{tip}</h3>
      <p>{copy}</p>
      <p className="caption">Сохраните план, чтобы вернуться к нему в этом браузере. Отмеченные места сохраняются автоматически.</p>
+     <a className="source" href={home+'#trips'}>Мои поездки</a>
      <a className="source" href="#budget">Рассчитать бюджет</a>
      <a className="source" href="#airports">{airports.length===1?'Из аэропорта в город':'Выбрать аэропорт'}</a>
     </aside>

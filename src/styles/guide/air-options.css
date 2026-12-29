@@ -2,6 +2,8 @@
 .flag.FR{background:linear-gradient(to right,#173a84 33.3%,#fff 33.3% 66.6%,#e63440 66.6%)}
 .flag.IT{background:linear-gradient(to right,#008957 33.3%,#fff 33.3% 66.6%,#cf333d 66.6%)}
 .transfer-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.transfer-grid[data-count="1"]{grid-template-columns:1fr}
+.transfer-grid[data-count="1"] article>p{max-width:76ch}
 .transfer-grid article{display:flex;flex-direction:column;align-items:start;padding:var(--space);border-radius:var(--corners);background:var(--melon)}
 .transfer-grid article+article{background:var(--blue)}
 .transfer-grid h3{display:flex;align-items:center;gap:14px;font-size:clamp(1.38rem,2vw,1.9rem)}
@@ -50,6 +52,8 @@ dialog.flight-choice{padding:0;border:0;border-radius:26px;width:min(516px,94vw)
 .flag.AT{background:linear-gradient(#ed2939 33.3%,#fff 33.3% 66.6%,#ed2939 66.6%)}
 .flag.GB{background:center/cover url('../../../assets/flags/GB.svg')}
 .flag.DK{background:center/cover url('../../../assets/flags/DK.svg')}
+.flag.SE{background:center/cover url('../../../assets/flags/SE.svg')}
+.flag.PL{background:center/cover url('../../../assets/flags/PL.svg')}
 .flag.DE{background:linear-gradient(#161616 33.3%,#de1616 33.3% 66.6%,#ffce17 66.6%)}
 .flag.NL{background:linear-gradient(#ae1c28 33.3%,#fff 33.3% 66.6%,#21468b 66.6%)}
 .flag.HU{background:linear-gradient(#ce2939 33.3%,#fff 33.3% 66.6%,#477050 66.6%)}

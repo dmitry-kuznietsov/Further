@@ -349,21 +349,21 @@ footer .brand{margin-right:auto;font-size:1.48rem}
 :is(.spot,.day,.local) img[src$="/milan/bosco.webp"]{object-position:0 50%}
 :is(.spot,.day,.local) img[src$="/copenhagen/round.webp"]{object-position:center 23%}
 @media(min-width:666px){
- :is(#london-guide,#milan-guide,#venice-guide,#copenhagen-guide) .hero{
+ :is(#london-guide,#milan-guide,#venice-guide,#copenhagen-guide,#porto-guide,#stockholm-guide,#krakow-guide,#florence-guide,#munich-guide) .hero{
   --fade-start:32%;
   background:linear-gradient(145deg,#86d7e8,#d8eff3 43%,#ffe5ab)
  }
- :is(#london-guide,#milan-guide,#venice-guide,#copenhagen-guide) .hero .cover{
+ :is(#london-guide,#milan-guide,#venice-guide,#copenhagen-guide,#porto-guide,#stockholm-guide,#krakow-guide,#florence-guide,#munich-guide) .hero .cover{
   mask-image:linear-gradient(100deg,transparent 7%,#0002 var(--fade-start),#000c 53%,#000 62%)
  }
- #copenhagen-guide .hero h1{font-size:clamp(2.7rem,6.1vw,5.55rem)}
+ :is(#copenhagen-guide,#stockholm-guide,#florence-guide) .hero h1{font-size:clamp(2.7rem,6.1vw,5.55rem)}
 }
 @media(max-width:665px){
- #copenhagen-guide .hero h1{font-size:min(11.9vw,4.2rem)}
+ :is(#copenhagen-guide,#stockholm-guide,#florence-guide) .hero h1{font-size:min(11.9vw,4.2rem)}
  #london-guide .hero .cover{object-position:81% center}
  #milan-guide .hero .cover{object-position:74% center}
  #venice-guide .hero .cover{object-position:77% center}
 }
 @media(min-width:666px) and (max-width:960px){
- :is(#london-guide,#milan-guide,#venice-guide,#copenhagen-guide) .hero{--fade-start:37%}
+ :is(#london-guide,#milan-guide,#venice-guide,#copenhagen-guide,#porto-guide,#stockholm-guide,#krakow-guide,#florence-guide,#munich-guide) .hero{--fade-start:37%}
 }

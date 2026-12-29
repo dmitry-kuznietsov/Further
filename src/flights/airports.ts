@@ -15,7 +15,9 @@ const labels:Record<string,string>={
  BGY:'Милан — Бергамо',VAR:'Варна',BOJ:'Бургас',PDV:'Пловдив',OPO:'Порту',BRU:'Брюссель',CRL:'Брюссель — Шарлеруа',
  CPH:'Копенгаген',NCE:'Ницца',DUB:'Дублин',GVA:'Женева',ZRH:'Цюрих',FRA:'Франкфурт',HAM:'Гамбург',CGN:'Кёльн',
  SKG:'Салоники',VCE:'Венеция — Марко Поло',TSF:'Венеция — Тревизо',NAP:'Неаполь',AGP:'Малага',VLC:'Валенсия',SVQ:'Севилья',KRK:'Краков',
- OSL:'Осло',ARN:'Стокгольм',HEL:'Хельсинки',BEG:'Белград',RIX:'Рига',TLL:'Таллин',VNO:'Вильнюс',ZAG:'Загреб'
+ ARN:'Стокгольм — Арланда',NYO:'Стокгольм — Скавста',VST:'Стокгольм — Вестерос',BMA:'Стокгольм — Бромма',
+ FLR:'Флоренция',PSA:'Пиза',KTW:'Катовице',FMM:'Мемминген',
+ OSL:'Осло',HEL:'Хельсинки',BEG:'Белград',RIX:'Рига',TLL:'Таллин',VNO:'Вильнюс',ZAG:'Загреб'
 }
 const names:Record<string,string>={
  FCO:'Rome — Fiumicino',CIA:'Rome — Ciampino',CDG:'Paris — Charles de Gaulle',ORY:'Paris — Orly',BVA:'Paris — Beauvais',
@@ -25,10 +27,24 @@ const names:Record<string,string>={
  SOF:'Sofia',LIS:'Lisbon',BCN:'Barcelona',MAD:'Madrid',AMS:'Amsterdam',VAR:'Varna',BOJ:'Burgas',PDV:'Plovdiv',OPO:'Porto',
  BRU:'Brussels',CRL:'Brussels — Charleroi',CPH:'Copenhagen',NCE:'Nice',DUB:'Dublin',GVA:'Geneva',ZRH:'Zurich',FRA:'Frankfurt',
  HAM:'Hamburg',CGN:'Cologne',SKG:'Thessaloniki',VCE:'Venice — Marco Polo',TSF:'Venice — Treviso',NAP:'Naples',AGP:'Málaga',VLC:'Valencia',SVQ:'Seville',KRK:'Kraków',
- OSL:'Oslo',ARN:'Stockholm',HEL:'Helsinki',BEG:'Belgrade',RIX:'Riga',TLL:'Tallinn',VNO:'Vilnius',ZAG:'Zagreb'
+ ARN:'Stockholm — Arlanda',NYO:'Stockholm — Skavsta',VST:'Stockholm — Västerås',BMA:'Stockholm — Bromma',
+ FLR:'Florence',PSA:'Pisa',KTW:'Katowice',FMM:'Memmingen',
+ OSL:'Oslo',HEL:'Helsinki',BEG:'Belgrade',RIX:'Riga',TLL:'Tallinn',VNO:'Vilnius',ZAG:'Zagreb'
 }
-const aliases:Record<string,string>={BVA:'Paris'}
-const groups:Record<string,string[]>={ROM:['FCO','CIA'],PAR:['CDG','ORY','BVA'],LON:['LHR','LGW','STN','LTN','LCY','SEN'],VCE:['VCE','TSF'],MIL:['MXP','BGY','LIN'],BUH:['OTP','BBU']}
+const aliases:Record<string,string>={BVA:'Paris',MUC:'München',FLR:'Firenze'}
+const groups:Record<string,string[]>={
+ ROM:['FCO','CIA'],PAR:['CDG','ORY','BVA'],LON:['LHR','LGW','STN','LTN','LCY','SEN'],
+ VCE:['VCE','TSF'],MIL:['MXP','BGY','LIN'],BUH:['OTP','BBU'],
+ OPO:['OPO'],STO:['ARN','NYO','VST','BMA'],KRK:['KRK','KTW'],FLR:['FLR','PSA'],MUC:['MUC','FMM']
+}
+// A full city name should list its main airport first, even in the other language.
+const cityAirports=new Map<string,string[]>()
+for(const codes of Object.values(groups)){
+ const primary=codes[0]
+ for(const name of [names[primary],labels[primary],aliases[primary]]){
+  if(name)cityAirports.set(normal(name.split(' — ')[0]),codes)
+ }
+}
 export const airports=(raw as [string,string,string,string,number][])
  .filter(([,iata,cc])=>allowed.has(cc)&&!excluded.has(iata))
  .map(([city,code,cc,title,rank])=>{
@@ -38,7 +54,7 @@ export const airports=(raw as [string,string,string,string,number][])
 export function airport(code:string){return airports.find(a=>a.code===code)}
 export const label=(code:string)=>airport(code)?airport(code)!.name+' ('+code+')':''
 export function lookup(value:string){
- const key=normal(value), group=groups[key.toUpperCase()]
+ const key=normal(value), group=groups[key.toUpperCase()]??cityAirports.get(key)
  if(group)return group.map(airport).filter(a=>!!a)
  return airports.filter(a=>a.code.toLowerCase().startsWith(key)||a.match.includes(key))
    .sort((a,b)=>Number(b.code.toLowerCase()===key)-Number(a.code.toLowerCase()===key)||Number(normal(b.name).startsWith(key))-Number(normal(a.name).startsWith(key))||b.rank-a.rank||a.name.localeCompare(b.name,language))

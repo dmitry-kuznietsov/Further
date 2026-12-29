@@ -13,8 +13,14 @@ import {londonWalks} from '../cities/london/walks.ts'
 import {veniceWalks} from '../cities/venice/walks.ts'
 import {milanWalks} from '../cities/milan/walks.ts'
 import {copenhagenWalks} from '../cities/copenhagen/walks.ts'
+import {portoWalks} from '../cities/porto/walks.ts'
+import {stockholmWalks} from '../cities/stockholm/walks.ts'
+import {krakowWalks} from '../cities/krakow/walks.ts'
+import {florenceWalks} from '../cities/florence/walks.ts'
+import {munichWalks} from '../cities/munich/walks.ts'
 
 export const walks={barcelona:barcelonaWalks,madrid:madridWalks,rome:romeWalks,lisbon:lisbonWalks,paris:parisWalks,
  athens:athensWalks,amsterdam:amsterdamWalks,vienna:viennaWalks,prague:pragueWalks,budapest:budapestWalks,berlin:berlinWalks,
- london:londonWalks,venice:veniceWalks,milan:milanWalks,copenhagen:copenhagenWalks}
+ london:londonWalks,venice:veniceWalks,milan:milanWalks,copenhagen:copenhagenWalks,
+ porto:portoWalks,stockholm:stockholmWalks,krakow:krakowWalks,florence:florenceWalks,munich:munichWalks}
 export type GuideCity=keyof typeof walks

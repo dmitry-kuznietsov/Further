@@ -1,5 +1,6 @@
 import {useEffect,useMemo,useState} from 'react'
-import {newPlan,restorePlan,storageKey,updatePlan,type TripPlan} from './budget.ts'
+import {newPlan,storageKey,updatePlan,type TripPlan} from './budget.ts'
+import {savedPlan} from './trips.ts'
 import {routeData,selection} from '../city-guide/routes.ts'
 import type {GuideCity} from '../data/walks.ts'
 
@@ -12,11 +13,7 @@ export function useSavedTrip(slug:GuideCity){
  const [selected,setSelected]=useState(allIds)
  const [stopError,failStops]=useState(false)
  useEffect(()=>{
-  let previous:TripPlan|undefined
-  try{
-   const value:unknown=JSON.parse(localStorage.getItem(key)||'null')
-   previous=restorePlan(value)
-  }catch{}
+  const previous=savedPlan(slug)
   set(previous??newPlan(slug))
   remember(previous)
   fail(false)
@@ -26,6 +23,24 @@ export function useSavedTrip(slug:GuideCity){
    catch{return allIds[i]}
   }))
  },[key,slug,allIds,days,walkKey])
+
+ // Other tabs may edit or remove a saved trip. Keep any unsaved edits here.
+ useEffect(()=>{
+  function sync(){
+   const latest=savedPlan(slug)
+   if(JSON.stringify(saved)===JSON.stringify(latest))return
+   set(p=>JSON.stringify(p)===JSON.stringify(saved??newPlan(slug))?latest??newPlan(slug):p)
+   remember(latest)
+  }
+  const changed=(e:StorageEvent)=>{if(!e.key||e.key===key)sync()}
+  const restored=(e:PageTransitionEvent)=>{if(e.persisted)sync()}
+  window.addEventListener('storage',changed)
+  window.addEventListener('pageshow',restored)
+  return ()=>{
+   window.removeEventListener('storage',changed)
+   window.removeEventListener('pageshow',restored)
+  }
+ },[slug,key,saved])
 
  // Walk selections persist independently of trip length and the saved budget.
  function changeStops(i:number,ids:string[]){

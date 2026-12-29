@@ -3,6 +3,7 @@ import {categories,estimate,lengths,newPlan,tripCountry,type Prices,type TripPla
 import type {GuideCity} from '../data/walks.ts'
 
 import {english} from '../shared/model.ts'
+import {euros} from './money.ts'
 
 type Kind = keyof Prices
 const label:Record<Kind,string>={
@@ -13,8 +14,6 @@ const unit:Record<Kind,string>={
  sights:'в день на человека',flight:'туда и обратно на человека'
 }
 const plural=(n:number,single:string,pair:string,many:string)=>n+' '+(n===1?single:n<5?pair:many)
-const format=new Intl.NumberFormat(english?'en-IE':'ru-RU',{maximumFractionDigits:2})
-export const euros=(v:number)=>english?'€'+format.format(v):format.format(v)+' €'
 type Props={
  slug:GuideCity
  name:string
@@ -27,7 +26,7 @@ export function Budget({slug,name,plan,change,children}:Props){
  const {nights,rooms,total,each,costs}=estimate(plan)
  const roomText=plural(rooms,'номер','номера','номеров')
  const nightText=plural(nights,'ночь','ночи','ночей')
- const currency=({prague:'czk',budapest:'huf',london:'gbp',copenhagen:'dkk'} as Record<string,string>)[slug]
+ const currency=({prague:'czk',budapest:'huf',london:'gbp',copenhagen:'dkk',stockholm:'sek',krakow:'pln'} as Record<string,string>)[slug]
  const source='https://www.budgetyourtrip.com/'+(slug==='prague'?'czech-republic':tripCountry(slug))+'/'+slug+(slug==='madrid'?'/':'')
  return <section className="section" id="budget" aria-labelledby="budgetTitle">
   <div className="section-head">

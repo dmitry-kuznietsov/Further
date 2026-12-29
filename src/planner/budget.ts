@@ -13,6 +13,12 @@ export type TripPlan = Budget & {order:number[]}
 // The source gives half the price of a double room. Flights are optional.
 const initial: Record<GuideCity,Prices> = {
  // Rounded to EUR at ECB reference rates (29 December 2026), 0.83415 GBP and 7.4758 DKK.
+ porto:{room:144,food:63,transit:21,sights:25,flight:0},
+ florence:{room:174,food:62,transit:22,sights:30,flight:0},
+ munich:{room:178,food:47,transit:19,sights:29,flight:0},
+ // 11.2380 SEK and 4.4350 PLN per euro.
+ stockholm:{room:185,food:60,transit:20,sights:24,flight:0},
+ krakow:{room:76,food:21,transit:6,sights:18,flight:0},
  london:{room:300,food:71,transit:31,sights:40,flight:0},
  copenhagen:{room:168,food:99,transit:67,sights:29,flight:0},
  milan:{room:193,food:67,transit:35,sights:31,flight:0},

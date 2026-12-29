@@ -20,6 +20,11 @@
 }
 
 /* Cards and thumbnails share --focal. The wider carousel has a separate crop. */
+[data-city=porto]{--slide:50% 34%;--focal:48% 49%;--ink-rgb:13 46 72;--paper:#edf7ff;--type:#193b5d;--icon:#245f98;--arrow:#196cab;--dot:#ffd45e;--stamp:#ffdc79;--night:#172f46;--glow:#92cefa}
+[data-city=stockholm]{--slide:50% 48%;--focal:60% 48%;--ink-rgb:8 55 74;--paper:#e7f8fa;--type:#183e53;--icon:#106681;--arrow:#177d96;--dot:#fbaf6b;--stamp:#fda46c;--night:#14323e;--glow:#70d7e3}
+[data-city=krakow]{--slide:50% 12%;--focal:42% 2%;--ink-rgb:60 19 43;--paper:#fff1f2;--type:#5f2941;--icon:#923557;--arrow:#b94862;--dot:#fe9279;--stamp:#ffb397;--night:#3b2334;--glow:#ffb3af}
+[data-city=florence]{--slide:50% 12%;--focal:65% 8%;--ink-rgb:74 30 18;--paper:#fff1db;--type:#64341f;--icon:#93421c;--arrow:#c55326;--dot:#ffc064;--stamp:#ffbd75;--night:#422b24;--glow:#ffc891}
+[data-city=munich]{--slide:50% 18%;--focal:36% 12%;--ink-rgb:9 47 48;--paper:#e9f9ee;--type:#214942;--icon:#1a705c;--arrow:#21846e;--dot:#ffda7e;--stamp:#9ce3ce;--night:#193631;--glow:#83dcba}
 [data-city=rome]{--slide:50% 9%;--focal:50% 3%;--ink-rgb:61 34 31;--paper:#fff1e6;--type:#593229;--icon:#a64d30;--arrow:#d75a37;--dot:#ff9667;--stamp:#ffb37d;--night:#3c2927;--glow:#ffb28b}
 [data-city=lisbon]{--slide:50% 77%;--focal:50% 94%;--ink-rgb:0 47 57;--paper:#eafaf6;--type:#113e45;--icon:#007a77;--arrow:#009990;--dot:#ffca44;--stamp:#ffe68a;--night:#153739;--glow:#78e3cf}
 [data-city=paris]{--slide:50% 13%;--focal:50% 9%;--ink-rgb:47 28 57;--paper:#fff1f4;--type:#4f2c42;--icon:#ab4164;--arrow:#df5277;--dot:#ff97af;--stamp:#ffb7cc;--night:#3a2735;--glow:#ffafbf}
@@ -75,6 +80,8 @@
 .flag-HU{background:linear-gradient(#d03343 33%,#fff 33% 67%,#40875c 67%)}
 .flag-GB{background:center/cover url('../../assets/flags/GB.svg')}
 .flag-DK{background:center/cover url('../../assets/flags/DK.svg')}
+.flag-SE{background:center/cover url('../../assets/flags/SE.svg')}
+.flag-PL{background:center/cover url('../../assets/flags/PL.svg')}
 .flag-DE{background:linear-gradient(#222 33%,#e22a33 33% 67%,#ffcd2d 67%)}
 .postcard .stamp{position:absolute;top:4.7cqw;right:4.5cqw;width:19.2cqw;transform:rotate(12deg);filter:drop-shadow(0 3px 4px #40231630)}
 .postcard .title{padding:0 6.1cqw 6.7cqw;width:100%;text-shadow:0 1px 8px #082a473d}

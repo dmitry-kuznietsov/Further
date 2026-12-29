@@ -5,6 +5,7 @@ import {Brand,ThemeControl} from '../shared/GuideUI.tsx'
 import {TripPlan,CityBudget,type PickerTarget} from '../planner/TripPlan.tsx'
 import {Seasons} from './Seasons.tsx'
 import {Location} from './Location.tsx'
+import {GuideFavourite} from '../planner/Favourite.tsx'
 import {useSavedTrip} from '../planner/useSavedTrip.ts'
 import {AirportOptions,FlightButton} from '../flights/AirportOptions.tsx'
 import {transfers} from '../data/transfers.ts'
@@ -41,9 +42,10 @@ function Header(){
 }
 
 function Cover(){
- const {info,image,country}=useGuide()
+ const {info,image,country,slug}=useGuide()
  return <section className="hero" aria-labelledby="name">
   <img className="cover" src={image('cover')} alt={info.alt} fetchPriority="high" width="2172" height="724"/>
+  <GuideFavourite slug={slug} name={info.name}/>
   <div className="hero-copy">
    <div className="region"><span className={'flag '+country.code}/>{country.name} · {info.region}</div>
    <h1 id="name">{info.name}<span>.</span></h1>

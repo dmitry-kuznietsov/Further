@@ -1,4 +1,5 @@
-import {hydrateRoot} from 'react-dom/client'
+import {MyTrips} from './catalog/MyTrips.tsx'
+import {createRoot,hydrateRoot} from 'react-dom/client'
 import {LanguageSwitch} from './shared/LanguageSwitch.tsx'
 import {Theme} from './shared/Layout.tsx'
 import {Spotlight} from './catalog/Spotlight.tsx'
@@ -6,12 +7,14 @@ import {initCatalog} from './catalog/catalogNavigation.ts'
 import './styles/catalog.css'
 import './styles/base.css'
 import './styles/design.css'
+import './styles/trips.css'
 
 hydrateRoot(document.getElementById('language')!,<LanguageSwitch/>)
 hydrateRoot(document.getElementById('theme')!,<Theme/>)
 const catalog=document.getElementById('destinations')
 if(catalog){
  initCatalog(catalog)
+ createRoot(document.getElementById('trips')!).render(<MyTrips catalog={catalog}/>)
  hydrateRoot(document.getElementById('spotlight')!,<Spotlight/>)
  import('./flights/Search.tsx').then(({Search})=>hydrateRoot(document.getElementById('search')!,<Search/>))
 }

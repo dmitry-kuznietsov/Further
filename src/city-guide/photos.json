@@ -41,5 +41,60 @@
       "licenses/by-sa/4.0",
       "https://commons.wikimedia.org/wiki/File:Nyhavn%2C_Copenhagen%2C_20220616_1930_6610.jpg"
     ]
+  ],
+  "porto": [
+    [
+      "Kent Wang",
+      "licenses/by/4.0",
+      "https://commons.wikimedia.org/wiki/File:Rabelos_in_Cais_de_Gaia_with_Luiz_I_bridge_752.jpg"
+    ],
+    [
+      "Diego Delso",
+      "licenses/by-sa/3.0",
+      "https://commons.wikimedia.org/wiki/File:Puente_Don_Luis_I%2C_Oporto%2C_Portugal%2C_2012-05-09%2C_DD_02.JPG"
+    ]
+  ],
+  "stockholm": [
+    [
+      "OleNeitzel",
+      "licenses/by/4.0",
+      "https://commons.wikimedia.org/wiki/File:Munkbroleden_with_Kornhamstorg_at_Gamla_Stan%2C_Stockholm%2C_Sweden_01.jpg"
+    ],
+    [
+      "Holger.Ellgaard",
+      "licenses/by-sa/3.0",
+      "https://commons.wikimedia.org/wiki/File:Skeppsbron_20-48%2C_2006.jpg"
+    ]
+  ],
+  "krakow": [
+    [
+      "Zygmunt Put",
+      "licenses/by-sa/4.0",
+      "https://commons.wikimedia.org/wiki/File:Church_of_Our_Lady_Assumed_into_Heaven%2C_5_Mariacki_square%2C_Old_Town%2C_Krak%C3%B3w%2C_Poland.jpg"
+    ],
+    [
+      "Andrzej Otrębski",
+      "licenses/by-sa/4.0",
+      "https://commons.wikimedia.org/wiki/File:Krakow_Rynek_Glowny_panorama_2.jpg"
+    ]
+  ],
+  "florence": [
+    [
+      "Gary Campbell-Hall",
+      "licenses/by/2.0",
+      "https://commons.wikimedia.org/wiki/File:Cattedrale_di_Santa_Maria_del_Fiore_%E2%80%93_Il_Duomo_di_Firenze.jpg"
+    ]
+  ],
+  "munich": [
+    [
+      "Diliff",
+      "licenses/by-sa/3.0",
+      "https://commons.wikimedia.org/wiki/File:Rathaus_and_Marienplatz_from_Peterskirche_-_August_2006.jpg"
+    ],
+    [
+      "Martin Falbisoner",
+      "licenses/by-sa/3.0",
+      "https://commons.wikimedia.org/wiki/File:Frauenkirche_and_Neues_Rathaus_Munich_March_2013.JPG"
+    ]
   ]
 }

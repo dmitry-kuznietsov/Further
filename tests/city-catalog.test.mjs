@@ -19,7 +19,7 @@ function redirected(file,search='',hash=''){
 }
 
 test('legacy country files lead to the relevant city or the full catalog',()=>{
- const legacy=countries.filter(c=>!['united-kingdom','denmark'].includes(c.slug))
+ const legacy=countries.filter(c=>!['united-kingdom','denmark','poland','sweden'].includes(c.slug))
  assert.deepEqual(Object.keys(countryRedirects).sort(),legacy.map(c=>'countries/'+c.slug+'/index.html').sort())
  for(const country of legacy){
   const key='countries/'+country.slug+'/index.html'
@@ -47,7 +47,8 @@ test('old country sections and guide bookmarks go to matching city sections',()=
  assert.equal(redirected(france,'','#transport'),paris+'#airports')
  assert.equal(redirected(france,'?day=4','#route'),paris+'?day=4#route')
  assert.equal(redirected(france,'?day=8','#cities'),paris)
- assert.equal(redirected('countries/germany/index.html','?day=3','#weather'),base+'cities/berlin/?day=3#weather')
+ assert.equal(redirected('countries/germany/index.html','?day=3','#weather'),catalogUrl())
+ assert.equal(redirected('countries/portugal/index.html','?day=1','#plan'),catalogUrl())
  assert.equal(redirected('guide.html','?city=PAR&day=5','#route'),paris+'?day=5#route')
  assert.equal(redirected('city.html','?city=ROM','#airports'),base+'cities/rome/#airports')
 })
