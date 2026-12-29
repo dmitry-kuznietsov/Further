@@ -1,0 +1,41 @@
+import {build} from 'vite'
+import {mkdir, writeFile, cp, readFile, access, rm} from 'node:fs/promises'
+import {dirname,join} from 'node:path'
+import {strict as assert} from 'node:assert'
+const base = '/Further/'
+const host = 'https://dmitry-kuznietsov.github.io'
+await build({build:{manifest:true, rollupOptions:{input:'src/main.tsx'}}})
+await build({build:{outDir:'.render',ssr:'src/server.tsx',rollupOptions:{output:{entryFileNames:'render.mjs'}}}})
+const {paths,render,redirects,images} = await import('../.render/render.mjs')
+const manifest=JSON.parse(await readFile('dist/.vite/manifest.json','utf8'))
+const main=manifest['src/main.tsx']
+const put=async(name,body)=>{
+  const path=join('dist',name)
+  await mkdir(dirname(path),{recursive:true})
+  await writeFile(path,body)
+}
+assert.equal(new Set(paths).size,paths.length)
+for(const name of [...images, 'further-mark.svg','hero-mountains-green.webp']) {
+  await mkdir('dist/assets',{recursive:true})
+  await cp('assets/'+name,'dist/assets/'+name)
+}
+for (const name of ['favicon-further.svg','airport-catalog.json']) await cp(name,'dist/'+name)
+const results=[]
+for(const path of paths){
+  const html=render(path,base+main.file,base+main.css[0])
+  assert.equal((html.match(/<h1[ >]/g)||[]).length,1,path)
+  assert.ok(html.includes('<meta name="description"')&&!html.includes('undefined/'),path)
+  await put(path.slice(base.length)+'index.html',html)
+  results.push(html)
+}
+for(const html of results){
+  for(const [,url] of html.matchAll(/(?:href|src)="(\/Further\/[^"]*)"/g)){
+    const path=new URL(url,host).pathname
+    await access('dist/'+path.slice(base.length)+(path.endsWith('/')?'index.html':''))
+  }
+}
+for(const [name,html] of Object.entries(redirects)) await put(name,html)
+await put('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+paths.map(p=>'  <url><loc>'+host+p+'</loc></url>').join('\n')+'\n</urlset>\n')
+await put('404.html','<!doctype html><html lang="ru"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Страница не найдена · Further</title><body style="font:18px system-ui;color:#33465b;text-align:center;padding:12vh 1em"><h1>Такой страницы нет</h1><a href="/Further/#destinations">Выбрать другой город</a></body></html>')
+await rm('dist/.vite',{recursive:true,force:true})
+console.log('Verified',paths.length,'static HTML routes, internal links and assets')

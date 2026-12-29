@@ -1,0 +1,47 @@
+import {renderToString} from 'react-dom/server'
+import {StaticRouter,Route,Routes} from 'react-router'
+import {base,photo,site,route} from './model.ts'
+import {cities} from './cities.ts'
+import {countries} from './countries.ts'
+import {Header,Footer} from './Layout.tsx'
+import {Home} from './Home.tsx'
+import {CityPage,CountryPage} from './Pages.tsx'
+
+export const paths=[base,...countries.map(c=>route('countries',c.slug)),...cities.map(c=>route('cities',c.slug))]
+export const images=cities.map(c=>c.slug+'.webp')
+
+export function render(path:string,js:string,css:string) {
+ const city=cities.find(c=>route('cities',c.slug)===path)
+ const country=countries.find(c=>city?city.country===c.slug:route('countries',c.slug)===path)
+ if(!paths.includes(path))throw new Error('Unknown route '+path)
+ const title=city?city.name+' за один день · '+country!.name+' — Further':country?country.name+' на выходные — Further':'Further — путешествия по Европе'
+ const description=city?city.idea+'. Маршрут на день, карта, советы и рейсы в '+city.to+'.':country?.intro||'Выберите страну в Европе, составьте план прогулки и найдите рейс на сайте авиакомпании.'
+ const href=city?'#airports':country?base+'#flight-search':'#flight-search'
+ const body=renderToString(<StaticRouter location={path} basename={base}>
+   <Header href={href}/><main id="main"><Routes>
+    <Route path="/" element={<Home/>}/>
+    <Route path="/countries/:slug/" element={country&&<CountryPage country={country}/>}/>
+    <Route path="/cities/:slug/" element={city&&country&&<CityPage city={city} country={country}/>}/>
+   </Routes></main><Footer/>
+ </StaticRouter>)
+ const canonical=site+path.slice(base.length)
+ const picture=city||cities.find(c=>c.country===country?.slug)
+ return `<!doctype html>
+<html lang="ru" data-theme="light"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${title}</title><meta name="description" content="${description}">
+<link rel="canonical" href="${canonical}"><meta property="og:url" content="${canonical}">
+<meta property="og:title" content="${title}"><meta property="og:description" content="${description}">
+<meta property="og:image" content="${new URL(photo(picture?.slug||'hero-mountains-green'),site)}">
+<link rel="icon" href="${base}favicon-further.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap">
+${css?'<link rel="stylesheet" href="'+css+'">':''}
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('dalshe-theme')==='dark'?'dark':'light'}catch{}</script>
+<script type="module" src="${js}"></script></head><body>${body}</body></html>`
+}
+const aliases=Object.fromEntries(cities.map(c=>[c.code,route('cities',c.slug)]))
+const legacy=`<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="robots" content="noindex"><title>Further</title>
+<a href="${base}#destinations">К каталогу направлений</a>
+<script>const routes=${JSON.stringify(aliases)};const key=new URLSearchParams(location.search).get('city')||'ROM';location.replace(Object.hasOwn(routes,key)?routes[key]+location.hash:'${base}#destinations')</script></html>`
+export const redirects={'guide.html':legacy,'city.html':legacy}
