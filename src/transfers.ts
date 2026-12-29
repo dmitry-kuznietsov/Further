@@ -1,0 +1,18 @@
+type Transfer={name:string;note:string;url:string}
+const paris='https://www.iledefrance-mobilites.fr/en/acceder-aux-aeroports'
+export const transfers:Record<string,Transfer>={
+ FCO:{name:'Фьюмичино',note:'Прямой поезд Leonardo Express идёт до вокзала Термини.',url:'https://www.trenitalia.com/en/connections/leonardo-express.html'},
+ CIA:{name:'Чампино',note:'Ciampino Airlink объединяет автобус до станции Чампино и поезд до Термини.',url:'https://www.trenitalia.com/en/connections/ciampino-airlink.html'},
+ BCN:{name:'Барселона — Эль-Прат',note:'Линия метро L9 Sud подходит к обоим терминалам. Для поездки в центр нужна пересадка.',url:'https://www.aena.es/en/josep-tarradellas-barcelona-el-prat/getting-there/underground.html'},
+ MAD:{name:'Мадрид — Барахас',note:'Линия метро 8 ведёт к узлу Nuevos Ministerios. Выбирайте остановку по номеру терминала.',url:'https://www.aena.es/en/adolfo-suarez-madrid-barajas/getting-there/underground.html'},
+ LIS:{name:'Лиссабон — Умберту Делгаду',note:'От аэропорта идёт красная линия метро. Проверьте пересадку до своей станции в центре.',url:'https://www.lisbonairport.pt/en/lis/access-parking/getting-to-and-from-the-airport/public-transportation'},
+ CDG:{name:'Шарль-де-Голль',note:'Поезда RER B идут через центр Парижа. Проверьте станцию посадки для вашего терминала.',url:paris},
+ ORY:{name:'Орли',note:'Линия метро 14 связывает аэропорт с центром Парижа.',url:paris},
+ BVA:{name:'Бове',note:'Аэропорт расположен за пределами Парижа. Заложите время на автобус Aérobus и проверьте остановку в городе.',url:'https://www.aerobus.fr/'},
+ ATH:{name:'Афины — Элефтериос Венизелос',note:'Линия метро 3 связывает аэропорт с центром Афин и Пиреем.',url:'https://www.aia.gr/en/traveller/transportation-airport/public-transportation-airport'},
+ AMS:{name:'Схипхол',note:'Железнодорожная станция находится под Schiphol Plaza. Для центра ищите поезд до Amsterdam Centraal.',url:'https://www.schiphol.nl/en/from-to-schiphol/by-public-transport/train/'},
+ VIE:{name:'Вена — Швехат',note:'S-Bahn идёт в сторону Wien Mitte. До главного вокзала можно доехать на Railjet.',url:'https://viennaairport.com/en/passengers/arrival__parking/s-bahn__suburban_railway'},
+ PRG:{name:'Прага — Вацлав Гавел',note:'На троллейбусе 59 доезжайте до Nádraží Veleslavín, затем пересаживайтесь на линию метро A.',url:'https://www.prg.aero/en/public-transport-buses'},
+ BUD:{name:'Будапешт — Ференц Лист',note:'Автобус 100E Airport Express идёт до Deák Ferenc tér. Уточните условия покупки билета перед посадкой.',url:'https://bkk.hu/en/travel-information/airport-express/'},
+ BER:{name:'Берлин — Бранденбург',note:'Ищите указатели к поездам под терминалом 1. В город ходят Airport Express и региональные поезда.',url:'https://ber.berlin-airport.de/de/anreiseundabreise/oeffentlicheverkehrsmittel.html'}
+}

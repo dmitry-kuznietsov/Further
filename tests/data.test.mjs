@@ -33,3 +33,23 @@ test('every country has guides, airport country matches, identifiers are unique'
    for(const code of city.airports)assert.equal(airport(code).cc,country.code)
  }
 })
+import {guides} from '../src/guides.ts'
+import {transfers} from '../src/transfers.ts'
+import {duration,selectedStops} from '../src/itinerary.ts'
+test('each guide has distinct locations, timing and transport sources',()=>{
+ for(const c of cities){
+   const stops=guides[c.slug].stops
+   assert.ok(stops.length>=4)
+   assert.equal(new Set(stops.map(s=>s.id)).size,stops.length)
+   for(const s of stops)assert.ok(s.minutes>0&&s.lat>35&&s.lat<60&&s.lng>-12&&s.lng<25)
+   for(const code of c.airports)assert.ok(transfers[code].url.startsWith('https://'))
+ }
+})
+test('selected stops keep editorial order and sum visit times only',()=>{
+ const stops=guides.rome.stops
+ assert.equal(duration(selectedStops(stops,[])),'—')
+ assert.equal(duration(selectedStops(stops,['trevi'])),'25 мин')
+ const chosen=selectedStops(stops,['pantheon','trevi'])
+ assert.equal(chosen[0].id,'trevi')
+ assert.equal(duration(chosen),'1 ч 10 мин')
+})

@@ -1,3 +1,4 @@
+import 'leaflet/dist/leaflet.css'
 import {hydrateRoot} from 'react-dom/client'
 import {Theme} from './Layout.tsx'
 import {Catalog,Spotlight} from './Catalog.tsx'
@@ -18,3 +19,8 @@ function progress(){
 window.addEventListener('scroll',progress,{passive:true})
 new ResizeObserver(progress).observe(document.body)
 progress()
+const walk=document.getElementById('walk-config')
+if(walk){
+ const config=JSON.parse(walk.textContent!)
+ import('./Planner.tsx').then(({Planner})=>hydrateRoot(document.getElementById('planner')!,<Planner {...config}/>))
+}

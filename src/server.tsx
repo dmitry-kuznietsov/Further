@@ -16,7 +16,7 @@ export function render(path:string,js:string,css:string) {
  if(!paths.includes(path))throw new Error('Unknown route '+path)
  const title=city?city.name+' за один день · '+country!.name+' — Further':country?country.name+' на выходные — Further':'Further — путешествия по Европе'
  const description=city?city.idea+'. Маршрут на день, карта, советы и рейсы в '+city.to+'.':country?.intro||'Выберите страну в Европе, составьте план прогулки и найдите рейс на сайте авиакомпании.'
- const href=city?'#airports':country?base+'#flight-search':'#flight-search'
+ const href=city?(city.airports.length===1?base+'?to='+city.airports[0]+'#flight-search':'#airports'):country?base+'#flight-search':'#flight-search'
  const body=renderToString(<StaticRouter location={path} basename={base}>
    <Header href={href}/><main id="main"><Routes>
     <Route path="/" element={<Home/>}/>
