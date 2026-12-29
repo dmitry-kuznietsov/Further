@@ -19,14 +19,13 @@
  .travel-grid li{width:min(100%,460px)}
 }
 
-/* Cards and thumbnails share --focal. The wider carousel has a separate crop.
-   Portrait photos use a narrower frame on desktop to show more of the landmark. */
-[data-city=rome]{--slide:50% 9%;--frame:66%;--focal:50% 3%;--ink-rgb:61 34 31;--paper:#fff1e6;--type:#593229;--icon:#a64d30;--arrow:#d75a37;--dot:#ff9667;--stamp:#ffb37d;--night:#3c2927;--glow:#ffb28b}
-[data-city=lisbon]{--slide:50% 77%;--frame:66%;--focal:50% 94%;--ink-rgb:0 47 57;--paper:#eafaf6;--type:#113e45;--icon:#007a77;--arrow:#009990;--dot:#ffca44;--stamp:#ffe68a;--night:#153739;--glow:#78e3cf}
-[data-city=paris]{--slide:50% 13%;--frame:66%;--focal:50% 9%;--ink-rgb:47 28 57;--paper:#fff1f4;--type:#4f2c42;--icon:#ab4164;--arrow:#df5277;--dot:#ff97af;--stamp:#ffb7cc;--night:#3a2735;--glow:#ffafbf}
-[data-city=barcelona]{--slide:50% 24%;--frame:66%;--focal:50% 23%;--ink-rgb:4 31 56;--paper:#fffaf0;--type:#163952;--icon:#047c9c;--arrow:#ff634d;--dot:#ff7356;--stamp:#ffda59;--night:#1d3043;--glow:#7ed9f3}
+/* Cards and thumbnails share --focal. The wider carousel has a separate crop. */
+[data-city=rome]{--slide:50% 9%;--focal:50% 3%;--ink-rgb:61 34 31;--paper:#fff1e6;--type:#593229;--icon:#a64d30;--arrow:#d75a37;--dot:#ff9667;--stamp:#ffb37d;--night:#3c2927;--glow:#ffb28b}
+[data-city=lisbon]{--slide:50% 77%;--focal:50% 94%;--ink-rgb:0 47 57;--paper:#eafaf6;--type:#113e45;--icon:#007a77;--arrow:#009990;--dot:#ffca44;--stamp:#ffe68a;--night:#153739;--glow:#78e3cf}
+[data-city=paris]{--slide:50% 13%;--focal:50% 9%;--ink-rgb:47 28 57;--paper:#fff1f4;--type:#4f2c42;--icon:#ab4164;--arrow:#df5277;--dot:#ff97af;--stamp:#ffb7cc;--night:#3a2735;--glow:#ffafbf}
+[data-city=barcelona]{--slide:50% 24%;--focal:50% 23%;--ink-rgb:4 31 56;--paper:#fffaf0;--type:#163952;--icon:#047c9c;--arrow:#ff634d;--dot:#ff7356;--stamp:#ffda59;--night:#1d3043;--glow:#7ed9f3}
 [data-city=madrid]{--slide:17% 0%;--focal:6% 50%;--ink-rgb:24 31 74;--paper:#f0f1ff;--type:#2b3562;--icon:#4b54aa;--arrow:#6164d1;--dot:#ffb55d;--stamp:#b9c9ff;--night:#272c4b;--glow:#b0bbff}
-[data-city=athens]{--slide:50% 25%;--frame:66%;--focal:50% 12%;--ink-rgb:4 47 85;--paper:#eaf6ff;--type:#123c64;--icon:#146db5;--arrow:#2183dc;--dot:#70ceff;--stamp:#a4e1ff;--night:#162f4d;--glow:#83cbff}
+[data-city=athens]{--slide:50% 25%;--focal:50% 12%;--ink-rgb:4 47 85;--paper:#eaf6ff;--type:#123c64;--icon:#146db5;--arrow:#2183dc;--dot:#70ceff;--stamp:#a4e1ff;--night:#162f4d;--glow:#83cbff}
 [data-city=amsterdam]{--slide:46% 11%;--focal:31% 50%;--ink-rgb:52 35 51;--paper:#fff3e1;--type:#573724;--icon:#ae5214;--arrow:#ed781d;--dot:#ff983d;--stamp:#ffc177;--night:#3d2c25;--glow:#ffc180}
 [data-city=vienna]{--slide:50% 24%;--ink-rgb:13 49 47;--paper:#ebf9f1;--type:#16463e;--icon:#147865;--arrow:#208d73;--dot:#ffada2;--stamp:#92ebcb;--night:#18362e;--glow:#91e6c6}
 [data-city=prague]{--slide:6% 0%;--focal:95% 50%;--ink-rgb:42 30 72;--paper:#f5efff;--type:#412f63;--icon:#7650ad;--arrow:#8954c2;--dot:#c6a5ff;--stamp:#d3baff;--night:#322647;--glow:#d2baff}

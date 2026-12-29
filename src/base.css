@@ -162,13 +162,35 @@ html[data-theme="dark"] .ryanair-button{--airline-accent:#9bcff7;--airline-wash:
 .spotlight{position:relative;isolation:isolate;overflow:hidden;margin-top:88px;border-radius:34px;background:#112d47;color:#fff;box-shadow:0 26px 65px rgba(24,57,98,.16)}
 .spotlight-image,.spotlight-shade{position:absolute;inset:0}
 .spotlight-image{z-index:-2}
-.spotlight-image img{
-  width:min(100%,max(680px,var(--frame,85%)));height:100%;margin-left:auto;
-  object-fit:cover;object-position:var(--slide,center);
-  --fade:linear-gradient(to right,transparent,#0002 6%,#000b 19%,#000 29%);
-  -webkit-mask-image:var(--fade);mask-image:var(--fade)
+.spotlight-image img{width:100%;height:100%;object-fit:cover;object-position:var(--slide,center)}
+.spotlight-edge{display:none}
+@media(min-width:955px){
+  /* Keep the original aspect ratio. Only the decorative edge is softened. */
+  .spotlight-edge{
+    display:block;position:absolute;z-index:-1;inset:-3% auto -3% -1.5%;width:60%;
+    background-size:270% auto;background-repeat:no-repeat;filter:blur(8px)
+  }
+  .spotlight-image.has-edge img{
+    width:max(760px,68%);margin-left:auto;
+    --blend:linear-gradient(to right,transparent,#0003 6%,#000e 16%,black 21%);
+    -webkit-mask-image:var(--blend);mask-image:var(--blend)
+  }
+  .spotlight-image:is([data-city=rome],[data-city=barcelona]) .spotlight-edge{background-size:235% auto;filter:blur(5px)}
+  .spotlight-image:is([data-city=rome],[data-city=barcelona]) img{
+    width:max(795px,82%);
+    --blend:linear-gradient(to right,transparent,#0004 4%,#000e 13%,black 17%)
+  }
 }
-.spotlight-shade{z-index:-1;background:linear-gradient(90deg,#08192dbf,#091d3270 36%,#091d3214 76%),linear-gradient(0deg,#08182bd9,transparent 43%),linear-gradient(180deg,#0a203d44,transparent 20%)}
+.spotlight-shade{z-index:-1;background:linear-gradient(to top,#08182b88,transparent 28%)}
+@media(min-width:761px){
+  .spotlight-kicker{background:#08182ba6;padding:9px 14px;border:1px solid #ffffff50;border-radius:999px;color:#fff}
+  .spotlight-main{position:relative;isolation:isolate;width:fit-content}
+  .spotlight-main:before{
+    content:"";position:absolute;z-index:-1;inset:-85px -150px 0;
+    background:radial-gradient(ellipse closest-side,#05142888 25%,#05142855 55%,transparent)
+  }
+  .spotlight h2,.spotlight-place strong{text-shadow:0 1px 3px #08182bbb,0 3px 12px #08182b80}
+}
 .spotlight-inner{display:flex;flex-direction:column;min-height:clamp(590px,47.5vw,715px);padding:30px 42px 26px}
 .spotlight-top{display:flex;justify-content:space-between;align-items:center;gap:20px;color:#e8f5ff;font-size:10px;font-weight:800;letter-spacing:.15em}
 .spotlight-kicker{display:flex;align-items:center;gap:11px}.spotlight-kicker i{width:8px;height:8px;border-radius:50%;background:#f5a88b;box-shadow:0 0 0 5px rgba(245,168,139,.2)}
@@ -199,8 +221,8 @@ html[data-theme="dark"] .ryanair-button{--airline-accent:#9bcff7;--airline-wash:
 @container rail (min-width:990px){.spotlight-option{--count:6}}
 @container rail (min-width:1160px){.spotlight-option{--count:7}}
 @container rail (min-width:1330px){.spotlight-option{--count:8}}
-.spotlight-option:hover{transform:translateY(-4px);background:rgba(255,255,255,.19)}
-.spotlight-option.is-active{border-color:#d6f1ff;background:rgba(255,255,255,.22);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25),0 7px 20px rgba(0,0,0,.13)}
+.spotlight-option:hover{transform:translateY(-4px);background:#193149c2}
+.spotlight-option.is-active{border-color:#fff;background:#29445ecc;box-shadow:inset 0 0 0 1px #ffffff90,0 7px 20px rgba(0,0,0,.13)}
 /* Каталог городов и карточки */
 .destinations{padding-top:94px;padding-bottom:120px}
 .section-heading{display:flex;align-items:end;justify-content:space-between;gap:32px;margin-bottom:35px}
@@ -295,7 +317,7 @@ html[data-theme="dark"] .step p{color:#cbd3e3}
   .airline-button{width:100%}
   .spotlight{margin-top:67px;border-radius:25px}
   .spotlight-inner{padding:26px 24px 23px}
-  .spotlight-image img{width:100%;height:79%;--fade:linear-gradient(black 63%,transparent)}
+  .spotlight-image img{height:79%;--fade:linear-gradient(black 63%,transparent);-webkit-mask-image:var(--fade);mask-image:var(--fade)}
   .spotlight-shade{background:linear-gradient(to top,#08182b 2%,#08182b88 37%,transparent 73%,#08182b20 82%,#08182ba6)}
   .spotlight-main{margin:auto 0 23px}
   .spotlight h2{font-size:clamp(43px,7.7vw,59px)}
