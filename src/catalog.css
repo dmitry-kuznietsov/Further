@@ -1,23 +1,8 @@
 .catalog{padding-block:80px 60px;scroll-margin-top:-24px}
-.catalog-heading,.catalog-filters,.compare-topics{display:flex;align-items:center}
-.catalog-heading{justify-content:space-between;align-items:flex-end;gap:22px;margin-bottom:28px}
+.catalog-heading{margin-bottom:28px}
 .catalog-heading .eyebrow{margin-bottom:10px;text-transform:uppercase}
 .catalog-heading h2{margin:0;font-size:clamp(42px,5vw,76px);line-height:1.04;letter-spacing:-.065em}
 .catalog-heading em{color:var(--accent);font-style:normal}
-.catalog-filters{gap:16px}
-.country-picker{position:relative;display:flex;align-items:center;min-width:0}
-.country-picker select{appearance:none;min-height:50px;width:100%;padding:0 45px 0 48px;cursor:pointer;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:28px;font:inherit;font-weight:700;box-shadow:0 4px 12px #2b45660a}
-.country-picker select:hover{border-color:var(--accent)}
-.country-picker svg,.country-picker:after{position:absolute;color:var(--accent);pointer-events:none}
-.country-picker svg{left:18px}
-.country-picker:after{content:'';right:21px;width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
-.catalog-reset{min-height:44px;white-space:nowrap;padding:0;border:0;background:transparent;color:var(--accent);font-size:14px;font-weight:700}
-.catalog-reset:hover{text-decoration:underline;text-underline-offset:4px}
-.compare-topics{width:fit-content;gap:4px;margin-bottom:22px;padding:4px;border:1px solid var(--line);border-radius:26px;background:var(--surface-soft)}
-.compare-topics button{min-height:40px;padding-inline:20px;border:0;border-radius:22px;font-size:14px;font-weight:700;background:transparent;color:var(--ink)}
-.compare-topics button:hover{color:var(--accent)}
-.compare-topics button[aria-pressed=true]{color:#fff;background:#196f9f;box-shadow:0 2px 10px #1835481a}
-html[data-theme=dark] .compare-topics button[aria-pressed=true]{color:#102534;background:var(--accent)}
 .travel-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .travel-card{display:flex;flex-direction:column;padding:10px;border-radius:26px;background:var(--card);color:#293f55;box-shadow:0 6px 16px #2b45660c;transition:box-shadow .22s ease,transform .22s ease}
 .travel-card:is(:hover,:focus-visible){transform:translateY(-5px);box-shadow:0 14px 28px #1f40661e}
@@ -29,39 +14,14 @@ html[data-theme=dark] .compare-topics button[aria-pressed=true]{color:#102534;ba
 html[data-theme=dark] .travel-card{color:var(--ink)}
 html[data-theme=dark] .travel-card p{color:#d7e3ef}
 html[data-theme=dark] .travel-card small{border-color:#ffffff30}
-.compare-cities{grid-template-columns:repeat(2,minmax(0,1fr))}
-.compare-cities img{aspect-ratio:2.25}
-.one-city{grid-template-columns:minmax(0,1fr)}
-@media(min-width:721px){
- .one-city .travel-card{flex-direction:row}
- .one-city img{width:53%;aspect-ratio:2.05}
- .one-city .travel-card>div{padding:clamp(24px,4vw,70px);justify-content:center}
- .one-city h3{font-size:clamp(35px,4.4vw,68px)}
- .one-city small{margin-top:0}
-}
 @media(max-width:1000px){
- .travel-grid:not(.one-city){grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+ .travel-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
  .travel-card>div{padding:16px 10px 12px}
 }
 @media(max-width:720px){
  .catalog{padding-block:50px 38px}
- .catalog-heading{align-items:stretch;flex-direction:column;gap:20px;margin-bottom:18px}
+ .catalog-heading{margin-bottom:18px}
  .catalog-heading h2{font-size:clamp(34px,9vw,54px)}
- .catalog-filters{gap:12px}
- .country-picker{flex:1}
- .compare-topics{margin-bottom:16px;width:100%}
- .compare-topics button{padding-inline:6px;flex:1}
- .catalog .travel-grid:not(.compare-cities){grid-template-columns:minmax(0,1fr)}
+ .travel-grid{grid-template-columns:minmax(0,1fr)}
  .travel-card img{aspect-ratio:1.55}
- .catalog .travel-grid.compare-cities{gap:10px}
- .compare-cities .travel-card{padding:6px;border-radius:18px}
- .compare-cities .travel-card>div{padding:12px 6px 9px}
- .compare-cities img{aspect-ratio:1.1;border-radius:13px}
- .compare-cities h3{font-size:clamp(19px,5vw,28px)}
- .compare-cities p{font-size:clamp(13px,3.55vw,16px);margin-bottom:14px}
- .compare-cities small{font-size:clamp(11px,3vw,14px);padding-top:10px}
-}
-@media(max-width:365px){
- .compare-cities img{aspect-ratio:1.45}
- .compare-topics button{min-height:36px;font-size:13px}
 }

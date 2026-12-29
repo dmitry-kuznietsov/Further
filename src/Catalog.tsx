@@ -4,60 +4,34 @@ import {cities} from './cities.ts'
 import {countries} from './countries.ts'
 import './catalog.css'
 
-const filters=[...countries].sort((a,b)=>a.name.localeCompare(b.name,'ru'))
-const topics=['Прогулки','Районы','Еда']
-const comparison:Record<string,string[]>={
- barcelona:[
-  'Осмотрите Саграда Фамилия и Готический квартал. Закат встретьте на пляже Барселонета.',
-  'Из Эль-Борна легко дойти до порта и старого города. К домам Гауди ближе Эшампле.',
-  'Хлеб с помидорами и оливковым маслом, а к кофе — крема каталана с карамельной корочкой.'
- ],
- madrid:[
-  'Посмотрите картины Гойи в Прадо, обойдите пруд в Ретиро и поужинайте в Ла-Латине.',
-  'В Лас-Летрас удобно жить рядом с музеями. Для поздних ужинов в тапас-барах выбирайте Ла-Латину.',
-  'Чуррос с горячим шоколадом на завтрак, а у Пласа-Майор — багет с жареными кольцами кальмара.'
- ]
-}
+// Keep the first appearance of each country and place its other cities next to it.
+const order=[...new Set(cities.map(city=>city.country))]
+const destinations=order.flatMap(country=>cities.filter(city=>city.country===country))
 
-function CityCard({city,detail}:{city:City;detail:string}){
+function CityCard({city}:{city:City}){
  const country=countries.find(c=>c.slug===city.country)!
  return <a className={'travel-card tone-'+city.tone} href={route('cities',city.slug)} id={'city-'+city.slug}
   aria-label={'Открыть гид — '+city.name} aria-describedby={'detail-'+city.slug+' meta-'+city.slug}>
    <img loading="lazy" src={photo(city.slug)} alt={city.alt}/>
    <div><h3>{city.name}</h3>
-    <p id={'detail-'+city.slug}>{detail}</p>
+    <p id={'detail-'+city.slug}>{city.description}</p>
     <small id={'meta-'+city.slug}>{country.name} · {city.dayCount?'1–'+city.dayCount+' дней':'1 день'}</small>
    </div>
  </a>
 }
 
-function countryFromUrl(){
- const url=new URL(location.href)
- const country=url.searchParams.get('country')
- const current=filters.find(c=>c.slug===country)
- if(url.searchParams.has('view')||country!==null&&!current){
-  url.searchParams.delete('view')
-  if(!current)url.searchParams.delete('country')
-  history.replaceState(history.state,'',url)
- }
- return current?.slug??''
-}
-
 export function Catalog(){
- const [country,select]=useState('')
- const [topic,choose]=useState(0)
- const picker=useRef<HTMLSelectElement>(null)
- const results=country?cities.filter(c=>c.country===country):cities
- const compare=country==='spain'
- const single=results.length===1
- const count=results.length
  useEffect(()=>{
   let frame=0
   function restore(){
    cancelAnimationFrame(frame)
-   select(countryFromUrl())
+   const url=new URL(location.href)
+   if(url.searchParams.has('country')||url.searchParams.has('view')){
+    url.searchParams.delete('country')
+    url.searchParams.delete('view')
+    history.replaceState(history.state,'',url)
+   }
    const saved=history.state?.catalog
-   choose(saved?.topic??0)
    if(saved?.card&&location.hash==='#destinations'){
     frame=requestAnimationFrame(()=>{
      const card=document.getElementById(saved.card)
@@ -71,44 +45,17 @@ export function Catalog(){
   window.addEventListener('popstate',restore)
   return ()=>{cancelAnimationFrame(frame);window.removeEventListener('popstate',restore)}
  },[])
- function filter(next:string){
-  if(next===country)return
-  history.pushState(null,'',catalogUrl(next||undefined))
-  select(next)
-  choose(0)
- }
  return <>
   <div className="catalog-heading">
-   <div>
-    <p className="eyebrow muted" role="status">{country
-      ?(single?'1 город':count+' города')+' из '+cities.length
-      :cities.length+' городов · '+filters.length+' стран'}</p>
-    <h2 id="catalog-title">Города <em>Европы.</em></h2>
-   </div>
-   <div className="catalog-filters">
-    <label className="country-picker">
-     <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-      <circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/>
-     </svg>
-     <select ref={picker} aria-label="Страна" value={country} onChange={e=>filter(e.target.value)}>
-      <option value="">Все страны</option>
-      {filters.map(c=><option key={c.slug} value={c.slug}>{c.name}</option>)}
-     </select>
-    </label>
-    {country&&<button type="button" className="catalog-reset" onClick={()=>{filter('');picker.current?.focus()}}>Все страны</button>}
-   </div>
+   <p className="eyebrow muted">{cities.length} городов · {order.length} стран</p>
+   <h2 id="catalog-title">Города <em>Европы.</em></h2>
   </div>
-  {compare&&<div className="compare-topics" role="group" aria-label="Сравнить Барселону и Мадрид">
-   {topics.map((name,i)=><button type="button" key={name} aria-pressed={i===topic}
-    onClick={()=>{choose(i);history.replaceState({...history.state,catalog:{topic:i}},'')}}>{name}</button>)}
-  </div>}
-  <div className={'travel-grid'+(compare?' compare-cities':single?' one-city':'')} aria-live={compare?'polite':undefined} onClick={e=>{
+  <div className="travel-grid" onClick={e=>{
    const card=(e.target as Element).closest('a')
    if(!card||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.defaultPrevented)return
-   history.replaceState({...history.state,catalog:{y:window.scrollY,card:card.id,topic}},'',catalogUrl(country||undefined))
+   history.replaceState({...history.state,catalog:{y:window.scrollY,card:card.id}},'',catalogUrl())
   }}>
-   {results.map(city=><CityCard key={city.slug} city={city}
-    detail={compare?comparison[city.slug]?.[topic]??city.description:single?city.idea:city.description}/>)}
+   {destinations.map(city=><CityCard key={city.slug} city={city}/>)}
   </div>
  </>
 }

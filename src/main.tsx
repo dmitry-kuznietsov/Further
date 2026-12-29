@@ -4,6 +4,7 @@ import {Theme} from './Layout.tsx'
 import {Catalog,Spotlight} from './Catalog.tsx'
 import './base.css'
 import './design.css'
+import {Weather} from './Weather.tsx'
 
 hydrateRoot(document.getElementById('theme')!,<Theme/>)
 if(document.getElementById('destinations')){
@@ -21,6 +22,7 @@ new ResizeObserver(progress).observe(document.body)
 progress()
 const walk=document.getElementById('walk-config')
 if(walk){
- const config=JSON.parse(walk.textContent!)
+ const {weather,...config}=JSON.parse(walk.textContent!)
+ hydrateRoot(document.getElementById('weather-guide')!,<Weather data={weather}/>)
  import('./Planner.tsx').then(({Planner})=>hydrateRoot(document.getElementById('planner')!,<Planner {...config}/>))
 }

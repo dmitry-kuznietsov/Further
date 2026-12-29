@@ -6,7 +6,7 @@ import {countries} from './countries.ts'
 function countryRedirect(slug:string){
  const choices=cities.filter(c=>c.country===slug)
  const city=choices.length===1?choices[0]:undefined
- const target=city?route('cities',city.slug):catalogUrl(slug)
+ const target=city?route('cities',city.slug):catalogUrl()
  const url=new URL(target,site)
  url.hash=''
  const sections=['plan','route','weather','districts','food','airports',...(city?.dayCount?['budget']:[])]

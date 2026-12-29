@@ -22,7 +22,6 @@ button svg,a svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:r
 .hero p{font-size:clamp(1.05rem,1.48vw,1.34rem);max-width:22em;text-wrap:balance}
 .hero .hero-link{position:static;display:inline-flex;margin-top:clamp(22px,2.4vw,36px);padding:0 25px;min-height:52px;gap:12px}
 .region{width:fit-content}
-.region:hover{text-decoration:underline;text-underline-offset:4px}
 .cover{object-position:55% 50%}
 .pill,.theme,.link,.spot img,.day img,.thumbnail img,.toggle{transition:background .22s,transform .28s,box-shadow .3s,color .2s,opacity .2s}
 .link{color:var(--ocean);font-weight:650;font-size:.94rem}

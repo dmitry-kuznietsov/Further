@@ -20,6 +20,6 @@ export function Home(){
  <section className="shell catalog" id="destinations" aria-labelledby="catalog-title"><Catalog/></section>
  <section className="how-it-works shell" id="how-it-works">
   <div className="how-heading"><p className="eyebrow">ТРИ ШАГА</p><h2>От идеи<br/><em>до маршрута.</em></h2></div>
-  <div className="steps">{[['Выберите город','Откройте гид из общего списка или найдите город с помощью фильтра по стране.'],['Соберите прогулку','Отметьте интересные места в гиде и посмотрите их на карте.'],['Найдите рейс','Укажите даты и проверьте предложения Wizz Air или Ryanair.']].map(([t,d],i)=><div className="step" key={t}><span className="step-number">0{i+1}</span><h3>{t}</h3><p>{d}</p></div>)}</div>
+  <div className="steps">{[['Выберите город','Посмотрите идеи для поездки и откройте гид по понравившемуся городу.'],['Соберите прогулку','Отметьте интересные места в гиде и посмотрите их на карте.'],['Найдите рейс','Укажите даты и проверьте предложения Wizz Air или Ryanair.']].map(([t,d],i)=><div className="step" key={t}><span className="step-number">0{i+1}</span><h3>{t}</h3><p>{d}</p></div>)}</div>
  </section></>
 }

@@ -1,4 +1,6 @@
 import type {GuideCity} from '../walks.ts'
+import {quarterRanges,type WeatherInfo} from '../weather.ts'
+import {westWeather} from '../weather-west.ts'
 
 type Period={
  title:string
@@ -13,7 +15,7 @@ type SeasonsData={
 
 const spainWeather:[string,string]=['Данные Spain.info','https://www.spain.info/en/weather/']
 
-export const seasons:Record<GuideCity,SeasonsData>={
+const guides:Record<GuideCity,SeasonsData>={
  barcelona:{
   source:spainWeather,
   periods:[
@@ -80,3 +82,20 @@ export const seasons:Record<GuideCity,SeasonsData>={
   ]
  }
 }
+
+type GuideWeather=Omit<WeatherInfo,'name'|'periods'>&{
+ periods:(Period&{temperatures:[number,number]})[]
+}
+
+function guideWeather(slug:GuideCity):GuideWeather{
+ const {source,periods}=guides[slug]
+ const climate=westWeather[slug]
+ const ranges=climate?quarterRanges(climate.months):[]
+ return {
+  source:climate?.source??source,
+  more:climate?source:undefined,
+  periods:periods.map((tip,i)=>({...tip,temperatures:tip.temperatures??ranges[i]}))
+ }
+}
+
+export const seasons=Object.fromEntries((Object.keys(guides) as GuideCity[]).map(slug=>[slug,guideWeather(slug)])) as Record<GuideCity,GuideWeather>

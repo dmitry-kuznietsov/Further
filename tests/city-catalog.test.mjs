@@ -15,7 +15,7 @@ function redirected(file,search='',hash=''){
  return dest
 }
 
-test('countries are filters and all legacy country files lead to the relevant city or selection',()=>{
+test('legacy country files lead to the relevant city or the full catalog',()=>{
  assert.equal(Object.keys(countryRedirects).length,countries.length)
  for(const country of countries){
   const key='countries/'+country.slug+'/index.html'
@@ -23,14 +23,16 @@ test('countries are filters and all legacy country files lead to the relevant ci
   assert.match(html,/content="noindex"/)
   assert.doesNotMatch(html,/<h1|<main|<nav/)
   const choices=cities.filter(c=>c.country===country.slug)
-  const target=choices.length===1?route('cities',choices[0].slug):catalogUrl(country.slug)
+  const target=choices.length===1?route('cities',choices[0].slug):catalogUrl()
   assert.equal(redirected(key),target)
   assert.ok(html.includes('content="0;url='+target+'"'))
  }
 })
-test('Spain opens both cities together, regardless of the previous country section',()=>{
+test('Spain opens the full catalog without a country filter',()=>{
  assert.equal(catalogUrl(),base+'#destinations')
- assert.equal(redirected('countries/spain/index.html','','#plan'),base+'?country=spain#destinations')
+ for(const hash of ['','#plan','#weather','#transport']){
+  assert.equal(redirected('countries/spain/index.html','',hash),catalogUrl())
+ }
  assert.deepEqual(cities.filter(c=>c.country==='spain').map(c=>c.slug).sort(),['barcelona','madrid'])
 })
 test('old country sections and guide bookmarks go to matching city sections',()=>{
@@ -45,9 +47,9 @@ test('old country sections and guide bookmarks go to matching city sections',()=
  assert.equal(redirected('guide.html','?city=PAR&day=5','#route'),paris+'?day=5#route')
  assert.equal(redirected('city.html','?city=ROM','#airports'),base+'cities/rome/#airports')
 })
-test('each one-day city includes a weekend plan, seasonal tips and local transport',()=>{
+test('each one-day city includes a weekend plan and local transport',()=>{
  for(const city of cities.filter(c=>!c.dayCount)){
   const {visit}=guides[city.slug]
-  for(const field of ['weekend','season','travel'])assert.ok(visit[field].trim(),city.slug+' '+field)
+  for(const field of ['weekend','travel'])assert.ok(visit[field].trim(),city.slug+' '+field)
  }
 })

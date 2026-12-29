@@ -33,6 +33,8 @@ for(const path of paths){
   assert.equal((html.match(/<h1[ >]/g)||[]).length,1,path)
   assert.ok(html.includes('<meta name="description"')&&!html.includes('undefined/'),path)
   assert.ok(!html.includes('/countries/'),'Obsolete country link on '+path)
+  if(path===base)assert.ok(!html.includes('country-picker')&&!html.includes('?country='),'Old country filter')
+  else assert.ok(html.includes('id="quarter"')&&html.includes('class="season-track"'),path+' quarterly temperatures')
   if(path!==base){
     for(const id of ['plan','route','districts','food','weather','airports',...(entryFor(path)==='src/main.tsx'?[]:['budget'])])
       assert.equal(html.split('id="'+id+'"').length,2,path+' #'+id)

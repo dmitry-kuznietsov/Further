@@ -7,7 +7,7 @@ export type City = {
 }
 export type Stop = {id:string; name:string; note:string; minutes:number; lat:number; lng:number}
 export type Guide = {
-  visit?:{season:string;travel:string;weekend:string}
+  visit?:{travel:string;weekend:string}
   days?:{title:string; stops:Stop[]}[]
   lead:string; district:string; food:string; tip:string; stops:Stop[]
 }
@@ -15,4 +15,4 @@ export const base='/Further/'
 export const site='https://dmitry-kuznietsov.github.io'+base
 export const photo=(slug:string)=>base+'assets/'+slug+'.webp'
 export const route=(kind:'cities',slug:string)=>base+kind+'/'+slug+'/'
-export const catalogUrl=(country?:string)=>base+(country?'?country='+encodeURIComponent(country):'')+'#destinations'
+export const catalogUrl=()=>base+'#destinations'

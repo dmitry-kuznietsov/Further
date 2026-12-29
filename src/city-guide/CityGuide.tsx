@@ -40,11 +40,11 @@ function Header(){
 }
 
 function Cover(){
- const {info,image,country,countryUrl}=useGuide()
+ const {info,image,country}=useGuide()
  return <section className="hero" aria-labelledby="name">
   <img className="cover" src={image('cover')} alt={info.alt} fetchPriority="high" width="2172" height="724"/>
   <div className="hero-copy">
-   <a className="region" title={"Показать города · "+country.name} href={countryUrl}><span className={'flag '+country.code}/>{country.name} · {info.region}</a>
+   <div className="region"><span className={'flag '+country.code}/>{country.name} · {info.region}</div>
    <h1 id="name">{info.name}<span>.</span></h1>
    <p>{info.intro}</p>
    <a className="pill hero-link" href="#plan"><Icon id="map-icon"/>Собрать маршрут</a>
