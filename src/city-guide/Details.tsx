@@ -50,7 +50,7 @@ export function Credits(){
     <h3 id="detail-title">Фотографии и карта</h3>
     <p>{info.creditIntro} Фотографии ниже взяты с Wikimedia Commons, переведены в WebP и кадрируются при показе. Для каждой действует указанная лицензия.</p>
     <ul>{Object.entries(credits).map(([id,[author,license,url]])=>
-     <li key={id}><a href={url} target="_blank" rel="noreferrer">{names[id]}</a> · {author} · <a href={'https://creativecommons.org/'+license+'/'} rel="noreferrer" target="_blank">{license.startsWith('publicdomain')?'CC0':'CC '+license.slice(9).replace('/',' ').toUpperCase()}</a></li>)}</ul>
+     <li key={id}><a href={url} target="_blank" rel="noreferrer">{names[id]}</a> · {author} · <a href={'https://creativecommons.org/'+license+'/'} rel="noreferrer" target="_blank">{license.startsWith('publicdomain/mark')?'Общественное достояние':license.startsWith('publicdomain')?'CC0':'CC '+license.slice(9).replace('/',' ').toUpperCase()}</a></li>)}</ul>
     <p>Карта © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">участники OpenStreetMap</a> (ODbL).
      Данные <a href="https://openfreemap.org/" target="_blank" rel="noreferrer">OpenFreeMap</a> в формате <a href="https://openmaptiles.org/" target="_blank" rel="noreferrer">OpenMapTiles</a>. Оформление Further.</p>
    </div>

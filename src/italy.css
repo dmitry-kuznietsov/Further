@@ -1,0 +1,39 @@
+@import "./spain.css";
+@import "./city-guide/dialog.css";
+.rom{display:grid;grid-template-columns:1fr 1.06fr;background:var(--melon);align-items:stretch}
+.rom .scene{aspect-ratio:auto;min-height:clamp(265px,22vw,318px)}
+.rom .scene img{object-position:center 42%}
+.rom .intro{display:flex;flex-direction:column;justify-content:center;min-width:0}
+.rom .story{flex:none;padding:26px 6%}
+.rom .story h4{font-size:clamp(1.42rem,2.1vw,1.94rem);text-wrap:balance}
+.rom .guide-meta{margin-inline:6%}
+#timeline.schedule{padding-top:2px}
+.season-picture{display:block;width:100%;height:clamp(195px,18vw,265px);object-fit:cover;border-radius:20px}
+.climate{grid-template-columns:.94fr 1.06fr}
+.transfer-options{margin-bottom:64px}
+footer button{font-weight:inherit}
+footer button:hover{color:var(--ocean)}
+.authors .close svg{height:20px;width:20px;fill:none;stroke:currentColor;stroke-width:2}
+.authors p{line-height:1.55;color:var(--text);margin-top:12px}
+@media(min-width:761px) and (max-width:970px){
+ .rom{grid-template-columns:.82fr 1.18fr}
+ #topics button{padding-inline:13px;font-size:.88rem}
+ #highlight-title{font-size:2.1rem}
+ #cities .section-head{flex-wrap:wrap}
+}
+@media(max-width:760px){
+ .rom,.climate{grid-template-columns:1fr}
+ .rom .scene{min-height:0;aspect-ratio:2}
+ .rom .story{padding:21px 5%}
+ .rom .guide-meta{margin:0 5%}
+ .cover{object-position:72% 50%}
+ .transfer-options{margin-bottom:40px}
+ #cities .section-head,#weather .section-head{flex-wrap:wrap}
+}
+@media(max-width:520px){
+ .section-head{flex-wrap:wrap}
+ #topics,#quarter{width:100%}
+ #days,.budget-header .choices,#budget .choices{width:100%}
+ #days button,#budget .choices button{flex:1}
+ .season-picture{height:176px;border-radius:14px}
+}

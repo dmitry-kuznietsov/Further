@@ -1,4 +1,4 @@
-import type {SpainCity} from './spain.ts'
+import type {GuideCity} from './walks.ts'
 
 export const lengths = [2,3,5] as const
 export type Stay = typeof lengths[number]
@@ -8,11 +8,12 @@ export type TripPlan = {days:Stay; people:number; prices:Prices}
 
 // Rounded mid-range daily spending from Budget Your Trip (December 2026).
 // The source gives half the price of a double room. Flights are optional.
-const initial: Record<SpainCity,Prices> = {
+const initial: Record<GuideCity,Prices> = {
+ rome:{room:180,food:84,transit:21,sights:36,flight:0},
  barcelona:{room:184,food:58,transit:19,sights:33,flight:0},
  madrid:{room:156,food:59,transit:18,sights:33,flight:0}
 }
-export const newPlan=(city:SpainCity):TripPlan=>({days:3,people:2,prices:{...initial[city]}})
+export const newPlan=(city:GuideCity):TripPlan=>({days:3,people:2,prices:{...initial[city]}})
 
 export function validPlan(value:unknown):value is TripPlan{
  if(!value||typeof value!=='object')return false
@@ -38,5 +39,5 @@ export function estimate({prices,people,days}:TripPlan){
  return {costs,nights,rooms,total,each:total/people}
 }
 
-export const storageKey=(slug:SpainCity)=>'further-spain-trip-'+slug
+export const storageKey=(slug:GuideCity)=>slug==='rome'?'further-italy-trip-rome':'further-spain-trip-'+slug
 export const lastCity='further-spain-last'

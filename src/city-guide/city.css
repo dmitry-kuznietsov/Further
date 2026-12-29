@@ -1,5 +1,6 @@
 @import "leaflet/dist/leaflet.css";
 @import "../guide.css";
+@import "./dialog.css";
 @media(max-width:1050px){nav{gap:16px;font-size:.91rem}}
 @media(max-width:990px){.top{height:auto;flex-wrap:wrap;gap:0;min-height:76px;padding:15px 0}nav{order:3;flex:0 0 100%;gap:20px;padding:17px 0 2px;white-space:nowrap;font-size:.875rem}}
 @media(max-width:760px){.budget{grid-template-columns:minmax(0,1fr);padding:20px}.estimate .total{font-size:2.6rem}}
@@ -11,7 +12,6 @@
 [hidden]{display:none!important}
 :root{--ocean:#1176a4;--primary:#1277a6}
 [data-theme=dark]{--ocean:#87d8ff;--primary:#89d4ff}
-body:has(dialog[open]){overflow:hidden}
 button svg,a svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;width:20px;height:20px;flex-shrink:0}
 #burger{display:none}
 .brand{color:var(--ink)}
@@ -126,17 +126,6 @@ h3,h4{font-size:clamp(1.4rem,2vw,1.8rem);letter-spacing:-.036em;font-weight:720;
 .airlinks{align-items:stretch;flex-direction:column;text-align:center;gap:14px;flex-shrink:0}
 footer{padding:28px 0 36px;margin-top:65px;border-top:1px solid var(--line);gap:30px;font-weight:570;font-size:.94rem}
 footer .brand{margin-right:auto;font-size:1.48rem}
-dialog{background:var(--paper);color:var(--ink);border:0;padding:0;width:min(520px,100% - 32px);max-width:none;max-height:90dvh;border-radius:24px;overscroll-behavior:contain}
-dialog::backdrop{background:#0b223d98;backdrop-filter:blur(4px)}
-dialog .close{position:sticky;z-index:2;top:14px;margin:14px 14px -54px auto;display:grid;place-items:center;border-radius:50%;width:40px;height:40px;background:var(--paper);box-shadow:0 2px 12px #20304033}
-dialog .large{width:100%;height:clamp(200px,38vh,375px);object-fit:cover}
-.modal-text{padding:clamp(22px,2.5vw,34px)}
-.modal-actions{margin:23px 0 17px;flex-wrap:wrap;gap:20px}
-.authors{width:min(720px,100% - 32px)}
-.authors h3{padding-right:44px}
-.authors ul{line-height:1.6;padding-left:18px}
-.authors li{margin-top:6px}
-.authors a{color:var(--ocean);text-decoration:underline;text-underline-offset:3px}
 #notice{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:20;background:var(--ink);color:var(--paper);border-radius:18px;padding:16px;width:min(90vw,430px)}
 @media(hover:hover){
  .theme:hover,.pill:hover{box-shadow:0 5px 15px #14375c26;transform:translateY(-2px)}
@@ -289,3 +278,6 @@ dialog .large{width:100%;height:clamp(200px,38vh,375px);object-fit:cover}
 @media(max-width:390px){.hero .cover{height:60%}}
 #madrid-guide .day:nth-child(3) img{object-position:50% 24%}
 @media(max-width:365px){#madrid-guide .region{font-size:.68rem;letter-spacing:.065em;gap:6px}}
+#rome-guide .day:first-child img{object-position:center 38%}
+#rome-guide .day:nth-child(3) img{object-position:center 33%}
+#rome-guide .day:nth-child(5) img{object-position:center 64%}

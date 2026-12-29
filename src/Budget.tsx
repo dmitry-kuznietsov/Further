@@ -1,5 +1,5 @@
 import {categories,estimate,lengths,newPlan,type Prices,type TripPlan} from './budget.ts'
-import type {SpainCity} from './spain.ts'
+import type {GuideCity} from './walks.ts'
 
 type Kind = keyof Prices
 const label:Record<Kind,string>={
@@ -13,7 +13,7 @@ const plural=(n:number,single:string,pair:string,many:string)=>n+' '+(n===1?sing
 const format=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2})
 const euros=(v:number)=>format.format(v)+' €'
 type Props={
- slug:SpainCity
+ slug:GuideCity
  name:string
  plan:TripPlan
  change:(data:Partial<TripPlan>)=>void
@@ -27,7 +27,7 @@ export function Budget({slug,name,plan,change,active,save,error,cityGuide=false}
  const {nights,rooms,total,each,costs}=estimate(plan)
  const roomText=plural(rooms,'номер','номера','номеров')
  const nightText=plural(nights,'ночь','ночи','ночей')
- const source='https://www.budgetyourtrip.com/spain/'+slug+(slug==='madrid'?'/':'')
+ const source='https://www.budgetyourtrip.com/'+(slug==='rome'?'italy/rome':'spain/'+slug+(slug==='madrid'?'/':''))
  return <section className="section" id="budget" aria-labelledby="budgetTitle">
   <div className="section-head">
    <h2 id="budgetTitle">Бюджет <span>поездки</span></h2>
@@ -69,10 +69,10 @@ export function Budget({slug,name,plan,change,active,save,error,cityGuide=false}
     </div>
     <div className="distribution" aria-hidden="true">{categories.map(key=><span key={key} style={{flexGrow:costs[key]}}/>)}</div>
     <dl>{categories.map(key=><div key={key}><dt>{label[key]}</dt><dd>{key==='flight'&&!prices.flight?'Не включён':euros(costs[key])}</dd></div>)}</dl>
-    <p className="budget-note">{cityGuide?'Стартовые суммы взяты из гида Further по Испании на основе ':'Ориентир по расходам путешественников из '}<a className="source" href={source} target="_blank" rel="noreferrer">Budget Your Trip</a>{cityGuide?'. Это ориентир. Перелёт укажите отдельно.':' по состоянию на декабрь 2026 года. Цены зависят от дат. Стоимость перелёта укажите отдельно.'}</p>
+    <p className="budget-note">{cityGuide?'Стартовые суммы рассчитаны по данным ':'Ориентир по расходам путешественников из '}<a className="source" href={source} target="_blank" rel="noreferrer">Budget Your Trip</a>{cityGuide?'. Это ориентир. Перелёт укажите отдельно.':' по состоянию на декабрь 2026 года. Цены зависят от дат. Стоимость перелёта укажите отдельно.'}</p>
     <button className="pill primary" disabled={active} onClick={save}>{cityGuide?(active?'Бюджет сохранён':'Сохранить бюджет'):(active?'Бюджет и маршрут сохранены':'Сохранить бюджет и маршрут')}</button>
     {error&&<p role="status">Браузер блокирует сохранение.</p>}
-    {cityGuide?<p className="caption" role="status">{active?'Расчёт доступен в этом браузере.':''}</p>:<a className="source" href="#plan">К выбору города и маршрута</a>}
+    {cityGuide?<p className="caption" role="status">{active?'Расчёт доступен в этом браузере.':''}</p>:<a className="source" href="#plan">{slug==='rome'?'К маршруту по дням':'К выбору города и маршрута'}</a>}
    </div>
   </div>
  </section>

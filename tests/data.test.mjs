@@ -99,3 +99,17 @@ test('invalid saved expenses or route lengths are ignored',()=>{
   if(bad&&Object.keys(bad).length)assert.equal(validPlan({...base,...bad}),false)
  }
 })
+
+test('both Rome destinations pass real airport codes and preserve the trip for each airline',()=>{
+ const rome=cities.find(city=>city.slug==='rome')
+ assert.deepEqual(rome.airports,['FCO','CIA'])
+ assert.equal(rome.dayCount,guides.rome.days.length)
+ for(const to of rome.airports){
+  const trip={from:'SOF',to,out:day(14),back:day(19),adults:3,round:true}
+  for(const airline of ['wizz','ryanair']){
+   const href=airlineUrl(airline,trip)
+   for(const expected of ['SOF',to,trip.out,trip.back])assert.ok(href.includes(expected))
+   assert.ok(href.includes(airline==='wizz'?'/3/0/0/null':'adults=3'))
+  }
+ }
+})

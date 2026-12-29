@@ -3,17 +3,18 @@ import assert from 'node:assert/strict'
 import {access,readFile} from 'node:fs/promises'
 import {selection,directions,routeData} from '../src/city-guide/routes.ts'
 import * as barcelona from '../src/barcelona/content.ts'
+import * as rome from '../src/rome/content.ts'
 import * as madrid from '../src/madrid/content.ts'
 import {base} from '../src/model.ts'
 import {storageKey} from '../src/budget.ts'
 
-for(const [slug,content] of Object.entries({barcelona,madrid})){
+for(const [slug,content] of Object.entries({barcelona,madrid,rome})){
 const {days,walkKey,dayIndex,image}=routeData(slug)
 const {categories,category,days:cards,stories,mapData,info}=content
 test(slug+' day links and saved walks remain compatible',()=>{
  assert.equal(days.length,5)
  assert.equal(walkKey(0),'further-walk-'+slug)
- assert.equal(storageKey(slug),'further-spain-trip-'+slug)
+ assert.equal(storageKey(slug),slug==='rome'?'further-italy-trip-rome':'further-spain-trip-'+slug)
  for(const [i,d] of days.entries()){
   assert.equal(dayIndex('?day='+(i+1)),i)
   if(i)assert.equal(walkKey(i),'further-walk-'+slug+'-day-'+(i+1))
@@ -73,4 +74,15 @@ test('Madrid Río places both pedestrian bridges on their actual crossings',()=>
  assert.equal(arganzuela.id,'arganzuela')
  assert.ok(Math.abs(toledo.lat-40.39912)<0.0004&&Math.abs(toledo.lng+3.71513)<0.0004)
  assert.ok(Math.abs(arganzuela.lat-40.39763)<0.0004&&Math.abs(arganzuela.lng+3.71169)<0.0004)
+})
+
+test('Rome preserves the first day and links each new walk to a local destination',()=>{
+ const {days}=routeData('rome')
+ assert.deepEqual(days[0].stops.map(s=>s.id),['colosseum','forum','capitol','trevi','pantheon','trastevere'])
+ assert.deepEqual(days.map(d=>d.stops.length),[6,4,4,4,3])
+ for(const day of days){
+  assert.ok(day.link?.[1].startsWith('https://'))
+  for(const s of day.stops)assert.ok(Math.abs(s.lat-41.895)<.03&&Math.abs(s.lng-12.48)<.04,s.name)
+ }
+ assert.equal(new Set(['barcelona','madrid','rome'].map(storageKey)).size,3)
 })

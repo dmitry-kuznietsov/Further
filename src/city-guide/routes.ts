@@ -1,7 +1,7 @@
 import {base,photo,type Stop} from '../model.ts'
-import {walks,type SpainCity} from '../spain.ts'
+import {walks,type GuideCity} from '../walks.ts'
 
-export function routeData(slug:SpainCity){
+export function routeData(slug:GuideCity){
  const days=walks[slug]
  const allIds=days.map(d=>d.stops.map(p=>p.id))
  const image=(id:string)=>photo(id===slug?id:slug+'/'+id)

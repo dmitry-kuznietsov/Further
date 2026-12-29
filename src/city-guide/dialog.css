@@ -1,0 +1,12 @@
+body:has(dialog[open]){overflow:hidden}
+dialog{background:var(--paper);color:var(--ink);border:0;padding:0;width:min(520px,100% - 32px);max-width:none;max-height:90dvh;border-radius:24px;overscroll-behavior:contain}
+dialog::backdrop{background:#0b223d98;backdrop-filter:blur(4px)}
+dialog .close{position:sticky;z-index:2;top:14px;margin:14px 14px -54px auto;display:grid;place-items:center;border-radius:50%;width:40px;height:40px;background:var(--paper);box-shadow:0 2px 12px #20304033}
+dialog .large{width:100%;height:clamp(200px,38vh,375px);object-fit:cover}
+.modal-text{padding:clamp(22px,2.5vw,34px)}
+.modal-actions{margin:23px 0 17px;flex-wrap:wrap;gap:20px}
+.authors{width:min(720px,100% - 32px)}
+.authors h3{padding-right:44px}
+.authors ul{line-height:1.6;padding-left:18px}
+.authors li{margin-top:6px}
+.authors a{color:var(--ocean);text-decoration:underline;text-underline-offset:3px}

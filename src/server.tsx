@@ -7,17 +7,20 @@ import {Header,Footer} from './Layout.tsx'
 import {CityGuide} from './city-guide/CityGuide.tsx'
 import {barcelona} from './barcelona/guide.ts'
 import {madrid} from './madrid/guide.ts'
+import {rome} from './rome/guide.ts'
+import {Italy} from './Italy.tsx'
 import {Spain} from './Spain.tsx'
 import {Home} from './Home.tsx'
 import {CityPage,CountryPage} from './Pages.tsx'
 
 export const paths=[base,...countries.map(c=>route('countries',c.slug)),...cities.map(c=>route('cities',c.slug))]
-export const images=[...cities.map(c=>c.slug+'.webp'),'spain.webp','iberia.svg','World-Atlas-LICENSE.txt','Onest-LICENSE.txt']
-const guides=new Map([barcelona,madrid].map(guide=>[route('cities',guide.slug),guide]))
+export const images=[...cities.map(c=>c.slug+'.webp'),'spain.webp','iberia.svg','italy.webp','italy-map.svg','World-Atlas-LICENSE.txt','Onest-LICENSE.txt']
+const guides=new Map([barcelona,madrid,rome].map(guide=>[route('cities',guide.slug),guide]))
+const italyPath=route('countries','italy')
 const spainPath=route('countries','spain')
 export function entryFor(path:string){
  const guide=guides.get(path)
- return guide?'src/'+guide.slug+'/main.tsx':path===spainPath?'src/spain-main.tsx':'src/main.tsx'
+ return guide?'src/'+guide.slug+'/main.tsx':path===italyPath?'src/italy-main.tsx':path===spainPath?'src/spain-main.tsx':'src/main.tsx'
 }
 
 export function render(path:string,js:string,styles:string[]=[]) {
@@ -25,13 +28,14 @@ export function render(path:string,js:string,styles:string[]=[]) {
  const country=countries.find(c=>city?city.country===c.slug:route('countries',c.slug)===path)
  if(!paths.includes(path))throw new Error('Unknown route '+path)
  const guide=guides.get(path)
+ const italy=path===italyPath
  const spain=path===spainPath
- const title=spain?'Испания · Маршруты и бюджет для Барселоны или Мадрида — Further':
-  city?.dayCount?city.name+' на 1–5 дней · Испания — Further':city?city.name+' за один день · '+country!.name+' — Further':country?country.name+' на выходные — Further':'Further — путешествия по Европе'
- const description=spain?'Сравните Барселону и Мадрид. Выберите город, составьте маршрут на 2, 3 или 5 дней и рассчитайте бюджет поездки.':
+ const title=italy?'Италия · Рим на 2, 3 или 5 дней и бюджет поездки — Further':spain?'Испания · Маршруты и бюджет для Барселоны или Мадрида — Further':
+  city?.dayCount?city.name+' на 1–5 дней · '+country!.name+' — Further':city?city.name+' за один день · '+country!.name+' — Further':country?country.name+' на выходные — Further':'Further — путешествия по Европе'
+ const description=italy?'Составьте маршрут по Риму на 2, 3 или 5 дней. Рассчитайте бюджет, выберите аэропорт и узнайте, как добраться до центра.':spain?'Сравните Барселону и Мадрид. Выберите город, составьте маршрут на 2, 3 или 5 дней и рассчитайте бюджет поездки.':
   city?.dayCount?city.name+' за 1–5 дней. Пять прогулок с картами, 21 место, местная кухня и путь из аэропорта.':city?city.idea+'. Маршрут на день, карта, советы и рейсы в '+city.to+'.':country?.intro||'Выберите страну в Европе, составьте план прогулки и найдите рейс на сайте авиакомпании.'
  const href=city?(city.airports.length===1?base+'?to='+city.airports[0]+'#flight-search':'#airports'):country?base+'#flight-search':'#flight-search'
- const body=guide?renderToString(<div id={guide.slug+'-guide'}><CityGuide guide={guide}/></div>):spain?renderToString(<div id="spain-guide"><Spain/></div>):renderToString(<StaticRouter location={path} basename={base}>
+ const body=guide?renderToString(<div id={guide.slug+'-guide'}><CityGuide guide={guide}/></div>):italy?renderToString(<div id="italy-guide"><Italy/></div>):spain?renderToString(<div id="spain-guide"><Spain/></div>):renderToString(<StaticRouter location={path} basename={base}>
    <Header href={href}/><main id="main"><Routes>
     <Route path="/" element={<Home/>}/>
     <Route path="/countries/:slug/" element={country&&<CountryPage country={country}/>}/>
@@ -46,9 +50,9 @@ export function render(path:string,js:string,styles:string[]=[]) {
 <title>${title}</title><meta name="description" content="${description}">
 <link rel="canonical" href="${canonical}"><meta property="og:url" content="${canonical}">
 <meta property="og:title" content="${title}"><meta property="og:description" content="${description}">
-<meta property="og:image" content="${new URL(photo(guide?guide.slug+'/cover':spain?'spain':picture?.slug||'hero-mountains-green'),site)}">
+<meta property="og:image" content="${new URL(photo(guide?guide.slug+'/cover':italy?'italy':spain?'spain':picture?.slug||'hero-mountains-green'),site)}">
 <link rel="icon" href="${base}favicon-further.svg">
-${spain||guide?'':`<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+${spain||italy||guide?'':`<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap">`}
 ${styles.map(css=>'<link rel="stylesheet" href="'+css+'">').join('')}
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('dalshe-theme')==='dark'?'dark':'light'}catch{}</script>

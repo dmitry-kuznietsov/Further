@@ -1,15 +1,6 @@
-import type {Stop} from './model.ts'
+import {stop,type DayPlan} from './dayPlan.ts'
 
 export type SpainCity = 'barcelona' | 'madrid'
-export type DayPlan = {
-  title: string
-  overview: string
-  stops: Stop[]
-  link?: [label: string, url: string]
-}
-function stop(id:string,name:string,lat:number,lng:number,minutes:number,note:string):Stop{
-  return {id,name,lat,lng,minutes,note}
-}
 
 export const walks:Record<SpainCity,DayPlan[]>={
  barcelona:[
