@@ -282,3 +282,15 @@ footer .brand{margin-right:auto;font-size:1.48rem}
 @media(max-width:600px){
  #lisbon-guide .hero .cover{object-position:85% 50%}
 }
+#paris-guide .local .choices button{white-space:normal;line-height:1.15}
+@media(max-width:990px){
+ #paris-guide #districts .choices{grid-template-columns:.75fr 1.18fr 1.07fr}
+}
+#paris-guide .day:nth-child(3) img{object-position:center 20%}
+#paris-guide .day:nth-child(5) img{object-position:center 12%}
+@media(min-width:666px){
+ #paris-guide .hero .cover{object-position:55% top}
+}
+@media(max-width:665px){
+ #paris-guide .hero .cover{object-position:69% center;mask-image:linear-gradient(transparent,#000 9%)}
+}

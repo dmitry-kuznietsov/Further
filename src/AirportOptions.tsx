@@ -28,7 +28,7 @@ export function FlightButton({codes}:Props){
 export function AirportOptions({codes}:Props){
  return <section className="section transfer-options" id="airports" aria-labelledby="airport-title">
   <div className="section-head"><h2 id="airport-title">Из аэропорта <span>в город</span></h2></div>
-  <div className="transfer-grid">
+  <div className="transfer-grid" data-count={codes.length}>
    {codes.map(code=>{
     const transfer=transfers[code]
     return <article key={code}>

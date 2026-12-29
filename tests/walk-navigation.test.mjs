@@ -77,3 +77,17 @@ test('Lisbon retains saved first-day stops and a local visitor link for every wa
   }
  }
 })
+
+test('Paris preserves the original walk and its saved stops alongside the four new routes',()=>{
+ const {days,walkKey}=routeData('paris')
+ assert.equal(walkKey(0),'further-walk-paris')
+ assert.deepEqual(days[0].stops.map(s=>s.id),['notre-dame','saint-louis','rosiers','vosges','bastille'])
+ assert.deepEqual(days.map(d=>d.stops.length),[5,4,4,4,4])
+ for(const {link,stops} of days){
+  assert.ok(link?.[0])
+  assert.equal(new URL(link[1]).protocol,'https:')
+  for(const {name,lat,lng} of stops){
+   assert.ok(lat>48.83&&lat<48.90&&lng>2.27&&lng<2.39,name)
+  }
+ }
+})

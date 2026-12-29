@@ -16,6 +16,7 @@ const seasons=[
 
 export function Italy(){
  return <CountryGuide guide={rome} details={{
+  region:'Южная Европа',
   heroAlt:'Виноградники, ферма и дорога между кипарисами в холмах Италии',
   intro:'Начните с Рима. Выберите прогулки на два, три или пять дней и рассчитайте бюджет поездки.',
   inCity:'Риме',aroundCity:'Риму',mapLabel:'Рим на карте Италии',pin:[237,147.6],

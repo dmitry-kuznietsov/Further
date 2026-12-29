@@ -11,6 +11,7 @@ import {Credits} from './city-guide/Details.tsx'
 import {Symbols} from './city-guide/Icon.tsx'
 
 type Details={
+ region:string
  heroAlt:string
  intro:string
  inCity:string
@@ -47,7 +48,7 @@ function Hero({details}:Props){
  return <section className="hero" aria-labelledby="name">
   <img src={photo(country.slug)} className="cover" width="2172" height="724" alt={details.heroAlt} fetchPriority="high"/>
   <div className="hero-copy">
-   <div className="region"><span className={'flag '+country.code} aria-hidden="true"/>Южная Европа</div>
+   <div className="region"><span className={'flag '+country.code} aria-hidden="true"/>{details.region}</div>
    <h1 id="name">{country.name}<span>.</span></h1>
    <p>{details.intro}</p>
   </div>

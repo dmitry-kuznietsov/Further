@@ -16,6 +16,7 @@ const seasons=[
 
 export function Portugal(){
  return <CountryGuide guide={lisbon} details={{
+  region:'Южная Европа',
   heroAlt:'Скалы и песчаная бухта на атлантическом побережье Алгарве',
   intro:'Начните с Лиссабона. Выберите прогулки на два, три или пять дней и рассчитайте бюджет поездки.',
   inCity:'Лиссабоне',aroundCity:'Лиссабону',mapLabel:'Лиссабон на карте Португалии',pin:[183.9,207.9],

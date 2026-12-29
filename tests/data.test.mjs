@@ -124,3 +124,21 @@ test('Lisbon budget uses the same room and passenger rules on all three stays',(
   assert.equal(total,costs.room+days*3*(73+25+24))
  }
 })
+
+test('Paris supports three distinct airport transfers and plans for all three stays',()=>{
+ const paris=cities.find(city=>city.slug==='paris')
+ assert.equal(paris.country,'france')
+ assert.deepEqual(paris.airports,['CDG','ORY','BVA'])
+ for(const code of paris.airports){
+  assert.ok(transfers[code].linkLabel)
+  assert.ok(transfers[code].note.length>30)
+ }
+ const plan=newPlan('paris')
+ assert.equal(estimate(plan).total,1626)
+ for(const days of [2,3,5]){
+  const {costs,rooms,total}=estimate({...plan,days,people:3,prices:{...plan.prices,flight:99}})
+  assert.equal(rooms,2)
+  assert.equal(costs.room,2*(days-1)*306)
+  assert.equal(total,costs.room+days*3*(72+21+76)+3*99)
+ }
+})

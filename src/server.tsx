@@ -9,6 +9,8 @@ import {barcelona} from './barcelona/guide.ts'
 import {madrid} from './madrid/guide.ts'
 import {rome} from './rome/guide.ts'
 import {lisbon} from './lisbon/guide.ts'
+import {paris} from './paris/guide.ts'
+import {France} from './France.tsx'
 import {Portugal} from './Portugal.tsx'
 import {Italy} from './Italy.tsx'
 import {Spain} from './Spain.tsx'
@@ -16,13 +18,15 @@ import {Home} from './Home.tsx'
 import {CityPage,CountryPage} from './Pages.tsx'
 
 export const paths=[base,...countries.map(c=>route('countries',c.slug)),...cities.map(c=>route('cities',c.slug))]
-export const images=[...cities.map(c=>c.slug+'.webp'),'spain.webp','iberia.svg','italy.webp','italy-map.svg','portugal.webp','portugal-map.svg','World-Atlas-LICENSE.txt','Onest-LICENSE.txt']
-const guides=new Map([barcelona,madrid,rome,lisbon].map(guide=>[route('cities',guide.slug),guide]))
+export const images=[...cities.map(c=>c.slug+'.webp'),'spain.webp','iberia.svg','italy.webp','italy-map.svg','portugal.webp','portugal-map.svg','france.webp','france-map.svg','World-Atlas-LICENSE.txt','Onest-LICENSE.txt']
+const guides=new Map([barcelona,madrid,rome,lisbon,paris].map(guide=>[route('cities',guide.slug),guide]))
 const countryGuides=new Map([
  {slug:'spain',View:Spain,title:'Испания · Маршруты и бюджет для Барселоны или Мадрида — Further',
   description:'Сравните Барселону и Мадрид. Выберите город, составьте маршрут на 2, 3 или 5 дней и рассчитайте бюджет поездки.'},
  {slug:'italy',View:Italy,title:'Италия · Рим на 2, 3 или 5 дней и бюджет поездки — Further',
   description:'Составьте маршрут по Риму на 2, 3 или 5 дней. Рассчитайте бюджет, выберите аэропорт и узнайте, как добраться до центра.'},
+ {slug:'france',View:France,title:'Франция · Париж на 2, 3 или 5 дней и бюджет поездки — Further',
+  description:'Спланируйте поездку в Париж на 2, 3 или 5 дней. Выберите прогулки, рассчитайте бюджет и сравните дорогу из Шарль-де-Голля, Орли и Бове.'},
  {slug:'portugal',View:Portugal,title:'Португалия · Лиссабон на 2, 3 или 5 дней и бюджет поездки — Further',
   description:'Выберите прогулки по Лиссабону на 2, 3 или 5 дней. Посмотрите карты, рассчитайте расходы и узнайте, как доехать из аэропорта в центр.'}
 ].map(page=>[route('countries',page.slug),page]))

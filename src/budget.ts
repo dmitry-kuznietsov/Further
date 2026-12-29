@@ -10,6 +10,7 @@ export type TripPlan = {days:Stay; people:number; prices:Prices}
 // Rounded mid-range daily spending from Budget Your Trip (December 2026).
 // The source gives half the price of a double room. Flights are optional.
 const initial: Record<GuideCity,Prices> = {
+ paris:{room:306,food:72,transit:21,sights:76,flight:0},
  lisbon:{room:126,food:73,transit:25,sights:24,flight:0},
  rome:{room:180,food:84,transit:21,sights:36,flight:0},
  barcelona:{room:184,food:58,transit:19,sights:33,flight:0},

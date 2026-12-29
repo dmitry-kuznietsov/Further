@@ -5,17 +5,18 @@ import {selection,directions,routeData} from '../src/city-guide/routes.ts'
 import * as barcelona from '../src/barcelona/content.ts'
 import * as rome from '../src/rome/content.ts'
 import * as lisbon from '../src/lisbon/content.ts'
+import * as paris from '../src/paris/content.ts'
 import * as madrid from '../src/madrid/content.ts'
 import {base} from '../src/model.ts'
 import {storageKey} from '../src/budget.ts'
 
-for(const [slug,content] of Object.entries({barcelona,madrid,rome,lisbon})){
+for(const [slug,content] of Object.entries({barcelona,madrid,rome,lisbon,paris})){
 const {days,walkKey,dayIndex,image}=routeData(slug)
 const {categories,category,days:cards,stories,mapData,info}=content
 test(slug+' day links and saved walks remain compatible',()=>{
  assert.equal(days.length,5)
  assert.equal(walkKey(0),'further-walk-'+slug)
- assert.equal(storageKey(slug),'further-'+({rome:'italy',lisbon:'portugal',barcelona:'spain',madrid:'spain'})[slug]+'-trip-'+slug)
+ assert.equal(storageKey(slug),'further-'+({rome:'italy',lisbon:'portugal',paris:'france',barcelona:'spain',madrid:'spain'})[slug]+'-trip-'+slug)
  for(const [i,d] of days.entries()){
   assert.equal(dayIndex('?day='+(i+1)),i)
   if(i)assert.equal(walkKey(i),'further-walk-'+slug+'-day-'+(i+1))

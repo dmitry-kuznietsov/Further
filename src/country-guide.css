@@ -48,3 +48,6 @@ footer button:hover{color:var(--ocean)}
 @media(max-width:760px){
  #portugal-guide h1{font-size:min(12.5vw,5.55rem)}
 }
+@media(max-width:370px){
+ #france-guide h1{font-size:15.4vw}
+}
