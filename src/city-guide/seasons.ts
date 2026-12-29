@@ -1,7 +1,7 @@
-import type {GuideCity} from '../walks.ts'
-import {quarterRanges,type WeatherInfo} from '../weather.ts'
-import {centralWeather} from '../weather-central.ts'
-import {westWeather} from '../weather-west.ts'
+import type {GuideCity} from '../data/walks.ts'
+import {quarterRanges,type WeatherInfo} from './weather.ts'
+import {centralWeather} from '../data/weather-central.ts'
+import {westWeather} from '../data/weather-west.ts'
 
 type Period={
  title:string

@@ -1,4 +1,4 @@
-import {base,route} from '../model.ts'
+import {base,route} from '../shared/model.ts'
 import {useGuide,type Guide} from './guide.ts'
 
 const locations:Record<Guide['slug'],{pin:[number,number];label:string;tip:string}>={

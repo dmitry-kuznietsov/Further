@@ -1,14 +1,14 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {runInNewContext} from 'node:vm'
-import {cities} from '../src/cities.ts'
-import {countries} from '../src/countries.ts'
-import {guides} from '../src/guides.ts'
-import {postcardStats} from '../src/postcard.ts'
-import {newPlan} from '../src/budget.ts'
-import {duration} from '../src/itinerary.ts'
-import {catalogUrl,base,route} from '../src/model.ts'
-import {countryRedirects,redirects} from '../src/redirects.ts'
+import {cities} from '../src/data/cities.ts'
+import {countries} from '../src/data/countries.ts'
+import {guides} from '../src/data/guides.ts'
+import {postcardStats} from '../src/catalog/postcard.ts'
+import {newPlan} from '../src/planner/budget.ts'
+import {duration} from '../src/planner/itinerary.ts'
+import {catalogUrl,base,route} from '../src/shared/model.ts'
+import {countryRedirects,redirects} from '../src/shared/redirects.ts'
 
 function redirected(file,search='',hash=''){
  const html=redirects[file]

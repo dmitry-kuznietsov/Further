@@ -1,4 +1,4 @@
-import type {TripPlan} from '../budget.ts'
+import type {TripPlan} from '../planner/budget.ts'
 
 // Links, photos and saved stops use the original walk index. Only the displayed day moves.
 export function plannedDay(plan:TripPlan,walk:number){

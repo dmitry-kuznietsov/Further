@@ -1,7 +1,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {cities} from '../src/cities.ts'
-import {airport,airports,lookup,day,airlineUrl} from '../src/airports.ts'
+import {cities} from '../src/data/cities.ts'
+import {airport,airports,lookup,day,airlineUrl} from '../src/flights/airports.ts'
 test('European airports and concrete city choices',()=>{
  assert.equal(airports.length,new Set(airports.map(a=>a.code)).size)
  for(const code of ['HND','DXB','IST','TYO','FUE','ROM','PAR']) assert.ok(!airport(code))
@@ -23,7 +23,7 @@ test('airlines only receive validated airports, dates, passenger counts',()=>{
   }
  }
 })
-import {countries} from '../src/countries.ts'
+import {countries} from '../src/data/countries.ts'
 test('every country has guides, airport country matches, identifiers are unique',()=>{
  for(const data of [cities,countries])assert.equal(new Set(data.map(x=>x.slug)).size,data.length)
  for(const country of countries)assert.ok(cities.some(c=>c.country===country.slug))
@@ -33,9 +33,9 @@ test('every country has guides, airport country matches, identifiers are unique'
    for(const code of city.airports)assert.equal(airport(code).cc,country.code)
  }
 })
-import {guides} from '../src/guides.ts'
-import {transfers} from '../src/transfers.ts'
-import {duration,selectedStops} from '../src/itinerary.ts'
+import {guides} from '../src/data/guides.ts'
+import {transfers} from '../src/data/transfers.ts'
+import {duration,selectedStops} from '../src/planner/itinerary.ts'
 test('each guide has distinct locations, timing and transport sources',()=>{
  for(const c of cities){
    const stops=guides[c.slug].stops
@@ -54,10 +54,11 @@ test('selected stops keep editorial order and sum visit times only',()=>{
  assert.equal(duration(chosen),'1 ч 10 мин')
 })
 
-import {walks} from '../src/spain.ts'
+import {walks} from '../src/data/walks.ts'
 test('each Spanish city has five separate walks with 21 unique local places',()=>{
  const stops=new Set()
- for (const [slug,days] of Object.entries(walks)){
+ for (const slug of ['barcelona','madrid']){
+  const days=walks[slug]
   const city=cities.find(c=>c.slug===slug)
   assert.equal(days.length,5)
   assert.equal(city.dayCount,days.length)
@@ -79,7 +80,7 @@ test('each Spanish city has five separate walks with 21 unique local places',()=
  }
 })
 
-import {newPlan,validPlan,estimate} from '../src/budget.ts'
+import {newPlan,validPlan,estimate} from '../src/planner/budget.ts'
 test('the budget charges rooms per night and airfares once per traveller',()=>{
  const trip={people:3,days:5,prices:{room:120,food:30,transit:5,sights:15,flight:100}}
  assert.equal(validPlan(trip),true)

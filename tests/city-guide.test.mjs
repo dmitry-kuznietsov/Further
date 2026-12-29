@@ -2,12 +2,12 @@ import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {access,readFile} from 'node:fs/promises'
 import {selection,directions,routeData} from '../src/city-guide/routes.ts'
-import {cities} from '../src/cities.ts'
-import {base} from '../src/model.ts'
-import {storageKey} from '../src/budget.ts'
+import {cities} from '../src/data/cities.ts'
+import {base} from '../src/shared/model.ts'
+import {storageKey} from '../src/planner/budget.ts'
 
 for(const {slug,country,dayCount} of cities){
-const content=await import('../src/'+slug+'/content.ts')
+const content=await import('../src/cities/'+slug+'/content.ts')
 const {days,walkKey,dayIndex,image}=routeData(slug)
 const {categories,category,days:cards,stories,mapData,info}=content
 test(slug+' day links and saved walks remain compatible',()=>{
@@ -39,7 +39,7 @@ test(slug+' walking link uses selected stops in route order',()=>{
  assert.ok(!new URL(directions([c,d])).searchParams.has('waypoints'))
 })
 test(slug+' includes the photos, credits, categories and local map for every walk',async()=>{
- const credits=JSON.parse(await readFile('src/'+slug+'/credits.json','utf8'))
+ const credits=JSON.parse(await readFile('src/cities/'+slug+'/credits.json','utf8'))
  const stops=days.flatMap(day=>day.stops)
  const {left,top,columns=5,rows=5}=mapData
  assert.equal(cards.length,days.length)
@@ -51,7 +51,7 @@ test(slug+' includes the photos, credits, categories and local map for every wal
  assert.equal(stories.districts.length,3)
  assert.equal(stories.food.length,3)
  assert.equal(categories[0],'Все')
- assert.ok((await readFile('src/'+slug+'/streets.json','utf8')).length>1000)
+ assert.ok((await readFile('src/cities/'+slug+'/streets.json','utf8')).length>1000)
  assert.deepEqual(Object.keys(category).sort(),stops.map(p=>p.id).sort())
  for(const p of stops){
   assert.ok(categories.slice(1).includes(category[p.id]))

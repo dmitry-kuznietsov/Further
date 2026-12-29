@@ -1,7 +1,7 @@
 import {useGuide} from './guide.ts'
 import {seasons} from './seasons.ts'
-import {Weather} from '../Weather.tsx'
-import type {TripPlan} from '../budget.ts'
+import {Weather} from './Weather.tsx'
+import type {TripPlan} from '../planner/budget.ts'
 import {plannedDay} from './walkLabel.ts'
 
 export function Seasons({plan}:{plan:TripPlan}){

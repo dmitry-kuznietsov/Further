@@ -1,27 +1,27 @@
 import {renderToString} from 'react-dom/server'
 import {StaticRouter,Route,Routes} from 'react-router'
-import {base,home,language,photo,site,route,coverPath} from './model.ts'
-import {cities} from './cities.ts'
-import {countries} from './countries.ts'
-import {Header,Footer} from './Layout.tsx'
+import {base,home,language,photo,site,route,coverPath} from './shared/model.ts'
+import {cities} from './data/cities.ts'
+import {countries} from './data/countries.ts'
+import {Header,Footer} from './shared/Layout.tsx'
 import {CityGuide} from './city-guide/CityGuide.tsx'
-import {barcelona} from './barcelona/guide.ts'
-import {madrid} from './madrid/guide.ts'
-import {rome} from './rome/guide.ts'
-import {lisbon} from './lisbon/guide.ts'
-import {paris} from './paris/guide.ts'
-export {redirects} from './redirects.ts'
-import {Home} from './Home.tsx'
-import {athens} from './athens/guide.ts'
-import {amsterdam} from './amsterdam/guide.ts'
-import {vienna} from './vienna/guide.ts'
-import {prague} from './prague/guide.ts'
-import {budapest} from './budapest/guide.ts'
-import {berlin} from './berlin/guide.ts'
-import {london} from './london/guide.ts'
-import {venice} from './venice/guide.ts'
-import {milan} from './milan/guide.ts'
-import {copenhagen} from './copenhagen/guide.ts'
+import {barcelona} from './cities/barcelona/guide.ts'
+import {madrid} from './cities/madrid/guide.ts'
+import {rome} from './cities/rome/guide.ts'
+import {lisbon} from './cities/lisbon/guide.ts'
+import {paris} from './cities/paris/guide.ts'
+export {redirects} from './shared/redirects.ts'
+import {Home} from './catalog/Home.tsx'
+import {athens} from './cities/athens/guide.ts'
+import {amsterdam} from './cities/amsterdam/guide.ts'
+import {vienna} from './cities/vienna/guide.ts'
+import {prague} from './cities/prague/guide.ts'
+import {budapest} from './cities/budapest/guide.ts'
+import {berlin} from './cities/berlin/guide.ts'
+import {london} from './cities/london/guide.ts'
+import {venice} from './cities/venice/guide.ts'
+import {milan} from './cities/milan/guide.ts'
+import {copenhagen} from './cities/copenhagen/guide.ts'
 export {coverPath}
 
 export const paths=[home,...cities.map(c=>route('cities',c.slug))]
@@ -29,7 +29,7 @@ export const images=[...cities.map(c=>c.slug+'.webp'),...countries.map(c=>c.slug
 const guides=new Map([barcelona,madrid,rome,lisbon,paris,athens,amsterdam,vienna,prague,budapest,berlin,london,venice,milan,copenhagen].map(guide=>[route('cities',guide.slug),guide]))
 export function entryFor(path:string){
  const guide=guides.get(path)
- return guide?'src/'+guide.slug+'/main.tsx':'src/main.tsx'
+ return guide?'src/cities/'+guide.slug+'/main.tsx':'src/main.tsx'
 }
 
 export function render(path:string,js:string,styles:string[]=[]) {

@@ -1,6 +1,6 @@
 import {useEffect,useRef,useState,type ReactNode} from 'react'
-import {base,type Stop} from '../model.ts'
-import {duration} from '../itinerary.ts'
+import {base,type Stop} from '../shared/model.ts'
+import {duration} from '../planner/itinerary.ts'
 import {directions} from './routes.ts'
 import {Icon} from './Icon.tsx'
 import {useGuide} from './guide.ts'

@@ -1,11 +1,11 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {cities} from '../src/cities.ts'
-import {walks} from '../src/walks.ts'
+import {cities} from '../src/data/cities.ts'
+import {walks} from '../src/data/walks.ts'
 import {seasons} from '../src/city-guide/seasons.ts'
-import {westWeather} from '../src/weather-west.ts'
-import {centralWeather} from '../src/weather-central.ts'
-import {degrees,temperatureScale,quarterRanges} from '../src/weather.ts'
+import {westWeather} from '../src/data/weather-west.ts'
+import {centralWeather} from '../src/data/weather-central.ts'
+import {degrees,temperatureScale,quarterRanges} from '../src/city-guide/weather.ts'
 
 const climate={...centralWeather,...westWeather}
 for(const {slug} of cities){

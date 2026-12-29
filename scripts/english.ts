@@ -12,24 +12,24 @@ export function englishEdition():Plugin {
   enforce:'pre',
   transform(code,id){
    const file=normalizePath(relative(root,id))
-   if(file.startsWith('../')||!/^.+\.tsx?$/.test(file)||file==='redirects.ts'||!/[а-яё]/i.test(code))return
-   const city=file.match(/^([^/]+)\/(?:content|walks)\.ts$/)?.[1]
-   const scope=file==='spain.ts'||city==='barcelona'||city==='madrid'?'spain':
-    city??(['cities.ts','countries.ts','transfers.ts','weather-central.ts','weather-west.ts','city-guide/seasons.ts'].includes(file)?'common':'ui')
-   const path=resolve(root,'en',scope+'.json')
+   if(file.startsWith('../')||!/^.+\.tsx?$/.test(file)||file==='shared/redirects.ts'||!/[а-яё]/i.test(code))return
+   const city=file.match(/^cities\/([^/]+)\/(?:content|walks)\.ts$/)?.[1]
+   const common=['data/cities.ts','data/countries.ts','data/transfers.ts','data/weather-central.ts','data/weather-west.ts','city-guide/seasons.ts'].includes(file)
+   const dictionary=city?'cities/'+city+'/en.json':common?'en/common.json':'en/ui.json'
+   const path=resolve(root,dictionary)
    this.addWatchFile(path)
    const messages:Record<string,string>=JSON.parse(readFileSync(path,'utf8'))
    const source=ts.createSourceFile(file,code,ts.ScriptTarget.Latest,true)
    const edits:{from:number;to:number;value:string}[]=[]
    function visit(node:ts.Node){
     // Both language names and Russian query aliases are useful in either edition.
-    if(file==='airports.ts'&&ts.isVariableDeclaration(node)&&['labels','normal'].includes(node.name.getText(source)))return
+    if(file==='flights/airports.ts'&&ts.isVariableDeclaration(node)&&['labels','normal'].includes(node.name.getText(source)))return
     if(ts.isStringLiteral(node)||ts.isJsxText(node)){
      const text=node.text
-     if(!/[а-яё]/i.test(text)||file==='LanguageSwitch.tsx'&&text==='Русский')return
+     if(!/[а-яё]/i.test(text)||file==='shared/LanguageSwitch.tsx'&&text==='Русский')return
      const key=text.trim().replace(/\s*\n\s*/g,' ')
      const translated=messages[key]
-     if(!translated)throw new Error('Missing English translation in '+scope+'.json for '+file+' / '+key)
+     if(!translated)throw new Error('Missing English translation in '+dictionary+' for '+file+' / '+key)
      const value=text.replace(text.trim(),()=>translated)
      const jsx=ts.isJsxText(node)
      const quoted=JSON.stringify(value)

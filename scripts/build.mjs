@@ -4,8 +4,8 @@ import {dirname,join} from 'node:path'
 import {strict as assert} from 'node:assert'
 const base = '/Further/'
 const host = 'https://dmitry-kuznietsov.github.io'
-const {cities}=await import('../src/cities.ts')
-const inputs=['src/main.tsx',...cities.map(c=>'src/'+c.slug+'/main.tsx')]
+const {cities}=await import('../src/data/cities.ts')
+const inputs=['src/main.tsx',...cities.map(c=>'src/cities/'+c.slug+'/main.tsx')]
 const put=async(name,body)=>{
   const path=join('dist',name)
   await mkdir(dirname(path),{recursive:true})

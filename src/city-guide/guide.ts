@@ -1,7 +1,7 @@
 import {createContext,useContext} from 'react'
-import type {GuideCity} from '../walks.ts'
-import {cities} from '../cities.ts'
-import {countries} from '../countries.ts'
+import type {GuideCity} from '../data/walks.ts'
+import {cities} from '../data/cities.ts'
+import {countries} from '../data/countries.ts'
 import {routeData} from './routes.ts'
 
 export type MapData={

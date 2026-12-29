@@ -1,9 +1,9 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
-import {airports} from '../src/airports.ts'
-import {cities} from '../src/cities.ts'
-import {coverPath} from '../src/model.ts'
+import {airports} from '../src/flights/airports.ts'
+import {cities} from '../src/data/cities.ts'
+import {coverPath} from '../src/shared/model.ts'
 
 test('every country in the airport picker has a local SVG flag',async()=>{
  const countries=new Set(airports.map(a=>a.cc))

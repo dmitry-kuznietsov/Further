@@ -1,7 +1,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {defaultOrder,moveDay,replaceWalk} from '../src/schedule.ts'
-import {estimate,newPlan,restorePlan,storageKey,updatePlan} from '../src/budget.ts'
+import {defaultOrder,moveDay,replaceWalk} from '../src/planner/schedule.ts'
+import {estimate,newPlan,restorePlan,storageKey,updatePlan} from '../src/planner/budget.ts'
 import {routeData} from '../src/city-guide/routes.ts'
 
 test('a replacement swaps the requested walk into the slot, including from outside the trip',()=>{

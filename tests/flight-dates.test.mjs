@@ -1,6 +1,6 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {addDays,monthGrid,withDeparture} from '../src/flightDates.ts'
+import {addDays,monthGrid,withDeparture} from '../src/flights/flightDates.ts'
 
 test('flight calendar starts on Monday and has a correct leap day',()=>{
  const monday=monthGrid(2026,5)

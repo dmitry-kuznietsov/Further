@@ -1,5 +1,5 @@
-import {base,coverPath,photo,type Stop} from '../model.ts'
-import {walks,type GuideCity} from '../walks.ts'
+import {base,coverPath,photo,type Stop} from '../shared/model.ts'
+import {walks,type GuideCity} from '../data/walks.ts'
 
 export function routeData(slug:GuideCity){
  const days=walks[slug]

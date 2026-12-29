@@ -1,11 +1,11 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {cities} from '../src/cities.ts'
-import {guides} from '../src/guides.ts'
-import {walks} from '../src/walks.ts'
-import {route,site} from '../src/model.ts'
+import {cities} from '../src/data/cities.ts'
+import {guides} from '../src/data/guides.ts'
+import {walks} from '../src/data/walks.ts'
+import {route,site} from '../src/shared/model.ts'
 import {directions,routeData,selection} from '../src/city-guide/routes.ts'
-import {pointLink,selectedStops} from '../src/itinerary.ts'
+import {pointLink,selectedStops} from '../src/planner/itinerary.ts'
 
 // Single-day pages open individual OSM pins. Upgraded guides must keep the same first walk.
 test('every city has a map destination for each stop and a distinct saved selection per day',()=>{

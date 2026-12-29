@@ -1,7 +1,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {airports, airlineUrl, day, label, lookup, validate} from '../src/airports.ts'
-import {cities} from '../src/cities.ts'
+import {airports, airlineUrl, day, label, lookup, validate} from '../src/flights/airports.ts'
+import {cities} from '../src/data/cities.ts'
 
 test('airport search resolves exact IATA codes and all airports of each guide',()=>{
  for(const {code} of airports){

@@ -1,6 +1,6 @@
 import * as L from 'leaflet'
-import type {Stop} from '../model.ts'
-import {duration} from '../itinerary.ts'
+import type {Stop} from '../shared/model.ts'
+import {duration} from '../planner/itinerary.ts'
 import type {MapData} from './guide.ts'
 
 const xy=(p:Stop):L.LatLngTuple=>[p.lat,p.lng]

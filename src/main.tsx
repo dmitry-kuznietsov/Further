@@ -1,11 +1,11 @@
 import {hydrateRoot} from 'react-dom/client'
-import {LanguageSwitch} from './LanguageSwitch.tsx'
-import {Theme} from './Layout.tsx'
-import {Spotlight} from './Spotlight.tsx'
-import {initCatalog} from './catalogNavigation.ts'
-import './catalog.css'
-import './base.css'
-import './design.css'
+import {LanguageSwitch} from './shared/LanguageSwitch.tsx'
+import {Theme} from './shared/Layout.tsx'
+import {Spotlight} from './catalog/Spotlight.tsx'
+import {initCatalog} from './catalog/catalogNavigation.ts'
+import './styles/catalog.css'
+import './styles/base.css'
+import './styles/design.css'
 
 hydrateRoot(document.getElementById('language')!,<LanguageSwitch/>)
 hydrateRoot(document.getElementById('theme')!,<Theme/>)
@@ -13,7 +13,7 @@ const catalog=document.getElementById('destinations')
 if(catalog){
  initCatalog(catalog)
  hydrateRoot(document.getElementById('spotlight')!,<Spotlight/>)
- import('./Search.tsx').then(({Search})=>hydrateRoot(document.getElementById('search')!,<Search/>))
+ import('./flights/Search.tsx').then(({Search})=>hydrateRoot(document.getElementById('search')!,<Search/>))
 }
 const bar = document.getElementById('home-reading-progress-bar')!
 function progress(){
