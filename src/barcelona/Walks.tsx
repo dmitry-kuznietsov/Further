@@ -1,0 +1,207 @@
+import {useEffect,useMemo,useRef,useState} from 'react'
+import {duration,selectedStops} from '../itinerary.ts'
+import {countPlaces} from '../GuideUI.tsx'
+import type {Stop} from '../model.ts'
+import {days,dayIndex,directions,image,selection,walkKey} from './routes.ts'
+import {categories,category,days as cards} from './content.ts'
+import {Icon} from './Icon.tsx'
+import {Details} from './Details.tsx'
+
+const all=days.flatMap((d,i)=>d.stops.map(stop=>({stop,day:i})))
+type Place=typeof all[number]
+type MapHandle=ReturnType<typeof import('./map.ts').createMap>
+type MapProps={list:Stop[];focus:string;select:(id:string)=>void}
+
+function MapBoard({list,focus,select}:MapProps){
+ const node=useRef<HTMLDivElement>(null)
+ const [map,ready]=useState<MapHandle>()
+ const [error,fail]=useState(false)
+ const current=list.find(p=>p.id===focus)
+ useEffect(()=>{
+  let handle:MapHandle|undefined,disposed=false
+  const el=node.current!
+  async function load(){
+   try{
+    const {createMap}=await import('./map.ts')
+    if(!disposed){
+     handle=createMap(el,select,()=>fail(true))
+     ready(handle)
+    }
+   }catch{if(!disposed)fail(true)}
+  }
+  const observer=new IntersectionObserver(entries=>{
+   if(entries.some(e=>e.isIntersecting)){observer.disconnect();void load()}
+  },{rootMargin:'500px'})
+  observer.observe(el)
+  return ()=>{disposed=true;observer.disconnect();handle?.remove()}
+ },[select])
+ useEffect(()=>{map?.update(list)},[map,list])
+ useEffect(()=>{map?.focus(focus)},[map,focus,list])
+ return <div className="board">
+  <div className="mapstage">
+   <div id="map" ref={node} aria-label="Карта прогулки по Барселоне" inert={!list.length}/>
+   <button id="fit" hidden={!list.length} onClick={()=>{select('');map?.focus('')}} title="Весь маршрут" aria-label="Показать весь маршрут"><Icon id="focus"/></button>
+  </div>
+  {!!list.length&&<div className="maptools">
+   <div><strong>{current?.name||'Карта прогулки'}</strong>
+    <p className="caption">{current?duration([current])+' на осмотр':list.length>1?'Пунктир показывает порядок остановок.':'Одно место в прогулке.'}</p>
+   </div>
+   <a id="directions" href={directions(list)} target="_blank" rel="noopener noreferrer" className="pill primary">Открыть в Google Картах</a>
+  </div>}
+  {error&&<p role="status" className="caption">Не удалось загрузить карту целиком. Список мест и ссылка на маршрут остаются доступны.</p>}
+ </div>
+}
+
+function Catalog({open}:{open:(p:Place)=>void}){
+ const [filter,set]=useState<typeof categories[number]>('Все')
+ const results=all.filter(({stop})=>filter==='Все'||category[stop.id]===filter)
+ return <div id="all">
+  <div className="filterrow">
+   <div id="filters" role="group" aria-label="Категории мест">
+    {categories.map(c=><button key={c} aria-pressed={filter===c} onClick={()=>set(c)}>{c}</button>)}
+   </div>
+   <span id="found" aria-live="polite">{countPlaces(results.length)}</span>
+  </div>
+  <div id="results">{results.map(({stop,day})=>
+   <button className="spot" key={stop.id} onClick={()=>open({stop,day})} aria-haspopup="dialog">
+    <img src={image(stop.id)} alt="" loading="lazy"/><span>День {day+1} · {duration([stop])}</span><strong>{stop.name}</strong>
+   </button>)}</div>
+ </div>
+}
+
+const allIds=days.map(d=>d.stops.map(p=>p.id))
+export function Walks(){
+ const [day,setDay]=useState(0)
+ const [catalog,show]=useState(false)
+ const [selected,set]=useState(allIds)
+ const [focus,select]=useState('')
+ const [detail,open]=useState<Place|null>(null)
+ const [error,fail]=useState(false)
+ const row=useRef<HTMLDivElement>(null)
+ const walk=days[day], tip=cards[day].tip
+ const list=useMemo(()=>selectedStops(walk.stops,selected[day]),[walk,selected,day])
+ useEffect(()=>{
+  const read=()=>{setDay(dayIndex(location.search));select('')}
+  read()
+  set(days.map(({stops},i)=>{
+   try{return selection(stops,JSON.parse(localStorage.getItem(walkKey(i))||'null'))}
+   catch{return allIds[i]}
+  }))
+  const routes=document.querySelectorAll('a[href="#route"]')
+  const reset=()=>show(false)
+  routes.forEach(el=>el.addEventListener('click',reset))
+  window.addEventListener('popstate',read)
+  return ()=>{
+   window.removeEventListener('popstate',read)
+   routes.forEach(el=>el.removeEventListener('click',reset))
+  }
+ },[])
+ useEffect(()=>{
+  const el=row.current
+  if(!el||catalog||el.scrollWidth<=el.clientWidth)return
+  const card=el.children[day] as HTMLElement
+  const left=card.getBoundingClientRect().left-el.getBoundingClientRect().left+el.scrollLeft
+  el.scrollTo({left:left-(el.clientWidth-card.clientWidth)/2,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+ },[day,catalog])
+ function choose(i:number){
+  setDay(i);select('');show(false)
+  const url=new URL(location.href)
+  url.searchParams.set('day',String(i+1));url.hash='route'
+  history.replaceState(history.state,'',url)
+ }
+ function update(i:number,ids:string[]){
+  set(old=>old.map((prev,index)=>index===i?ids:prev))
+  select('')
+  try{localStorage.setItem(walkKey(i),JSON.stringify(ids));fail(false)}catch{fail(true)}
+ }
+ function toggle(i:number,id:string){
+  const ids=selected[i]
+  update(i,ids.includes(id)?ids.filter(p=>p!==id):[...ids,id])
+ }
+ function locate(stop:Stop){
+  if(!selected[day].includes(stop.id))toggle(day,stop.id)
+  select(stop.id)
+  requestAnimationFrame(()=>{
+   const el=document.getElementById('map')!
+   const rect=el.getBoundingClientRect()
+   if(rect.top<0||rect.bottom>window.innerHeight)el.scrollIntoView({block:'center'})
+  })
+ }
+ function go({day:i,stop}:Place){
+  open(null);choose(i)
+  if(selected[i].includes(stop.id))select(stop.id)
+  requestAnimationFrame(()=>{
+   const el=document.getElementById('place-'+stop.id)
+   el?.querySelector<HTMLButtonElement>('button.name')?.focus({preventScroll:true})
+   el?.scrollIntoView({block:'center'})
+  })
+ }
+ const full=list.length===walk.stops.length
+ return <section className="section" id="route" aria-labelledby="routes-title">
+  <div className="section-head">
+   <h2 id="routes-title">Что <span>посмотреть?</span></h2>
+   <div className="choices" id="views" role="group" aria-label="Вид путеводителя">
+    <button aria-pressed={!catalog} onClick={()=>show(false)}><Icon id="cal"/>По дням</button>
+    <button aria-pressed={catalog} onClick={()=>show(true)}><Icon id="tiles"/>Все места</button>
+   </div>
+  </div>
+  {catalog&&<Catalog open={open}/>}
+  <div id="days" hidden={catalog} ref={row} role="group" aria-label="Выберите прогулку">
+   {days.map((d,i)=><button key={d.title} className="day" aria-controls="itinerary" aria-pressed={day===i}
+    onClick={()=>{
+     choose(i)
+     if(document.getElementById('itinerary')!.getBoundingClientRect().top>window.innerHeight*.64)
+      document.getElementById('route')?.scrollIntoView()
+    }}>
+    <img src={image(cards[i].photo)} alt=""/>
+    <span className="badge">День {i+1}</span>
+    <span className="day-bottom"><strong>{cards[i].title}</strong>
+     <span className="meta">{countPlaces(d.stops.length)}<span>·</span>{duration(d.stops)}</span>
+    </span>
+   </button>)}
+  </div>
+  {!catalog&&<div id="itinerary">
+   <div id="list">
+    <div className="day-head" aria-live="polite">
+     <div className="smalltitle">День {day+1}</div><h3>{walk.title}</h3><p>{walk.overview}</p>
+    </div>
+    <div className="list-tools">
+     <strong role="status">{countPlaces(list.length)} · {list.length?duration(list):'0 мин'} на осмотр</strong>
+     <button className="link" onClick={()=>update(day,full?[]:allIds[day])}>{full?'Снять всё':'Выбрать всё'}</button>
+    </div>
+    <ol id="stops">{walk.stops.map(p=>{
+     const n=list.indexOf(p),checked=n>=0
+     const details=()=>open({stop:p,day})
+     return <li id={'place-'+p.id} key={p.id} className={!checked?'off':p.id===focus?'highlight':''}>
+      <button className="thumbnail" aria-haspopup="dialog" aria-label={'Подробнее о месте — '+p.name} data-number={checked?n+1:''} onClick={details}>
+       <img src={image(p.id)} alt="" loading="lazy"/>
+      </button>
+      <div className="stop-text">
+       <button className="name" aria-haspopup="dialog" onClick={details}>{p.name}</button><p>{p.note}</p>
+       <div className="stop-buttons"><span><Icon id="clock"/>{duration([p])}</span>
+        <button className="locate link" aria-label={(checked?'Показать на карте — ':'Добавить на карту — ')+p.name} onClick={()=>locate(p)}>
+         <Icon id="pin"/><span>{checked?'На карте':'Добавить на карту'}</span>
+        </button>
+       </div>
+      </div>
+      <button className="toggle" aria-pressed={checked} aria-label={'Включить в прогулку — '+p.name} onClick={()=>toggle(day,p.id)}><Icon id="check"/></button>
+     </li>
+    })}</ol>
+    <p id="time-note" className="caption">Указано время на осмотр без дороги и очередей. Выбор мест сохраняется в этом браузере для каждого дня отдельно.</p>
+   </div>
+   <div id="mapcol">
+    {list.length?<MapBoard list={list} focus={focus} select={select}/>:<div className="board"><div className="mapstage">
+     <div id="empty" style={{position:'relative'}}><h4>Карта пока пуста</h4>
+      <p>Выберите места для прогулки из списка.</p><button className="pill primary" onClick={()=>update(day,allIds[day])}>Вернуть все места</button>
+     </div></div></div>}
+    <div className="walktip">
+     <h4>{tip[0]}</h4><p>{tip[1]}</p>
+     {walk.link&&<a className="source" href={walk.link[1]} target="_blank" rel="noreferrer">{day===1?'Билеты в Саграда Фамилия':'Правила посещения парка'}</a>}
+    </div>
+   </div>
+  </div>}
+  {detail&&<Details {...detail} included={selected[detail.day].includes(detail.stop.id)}
+   close={()=>open(null)} go={()=>go(detail)} toggle={()=>toggle(detail.day,detail.stop.id)}/>}
+  {error&&<div id="notice" role="status">Браузер блокирует сохранение. Выбор действует до перезагрузки.</div>}
+ </section>
+}

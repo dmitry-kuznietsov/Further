@@ -37,3 +37,6 @@ export function estimate({prices,people,days}:TripPlan){
  const total=Object.values(costs).reduce((a,b)=>a+b,0)
  return {costs,nights,rooms,total,each:total/people}
 }
+
+export const storageKey=(slug:SpainCity)=>'further-spain-trip-'+slug
+export const lastCity='further-spain-last'

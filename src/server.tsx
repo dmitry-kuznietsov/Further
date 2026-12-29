@@ -4,28 +4,31 @@ import {base,photo,site,route} from './model.ts'
 import {cities} from './cities.ts'
 import {countries} from './countries.ts'
 import {Header,Footer} from './Layout.tsx'
+import {Barcelona} from './barcelona/Barcelona.tsx'
 import {Spain} from './Spain.tsx'
 import {Home} from './Home.tsx'
 import {CityPage,CountryPage} from './Pages.tsx'
 
 export const paths=[base,...countries.map(c=>route('countries',c.slug)),...cities.map(c=>route('cities',c.slug))]
 export const images=[...cities.map(c=>c.slug+'.webp'),'spain.webp','iberia.svg','World-Atlas-LICENSE.txt','Onest-LICENSE.txt']
+const barcelonaPath=route('cities','barcelona')
 const spainPath=route('countries','spain')
 export function entryFor(path:string){
- return path===spainPath?'src/spain-main.tsx':'src/main.tsx'
+ return path===barcelonaPath?'src/barcelona/main.tsx':path===spainPath?'src/spain-main.tsx':'src/main.tsx'
 }
 
-export function render(path:string,js:string,css:string) {
+export function render(path:string,js:string,styles:string[]=[]) {
  const city=cities.find(c=>route('cities',c.slug)===path)
  const country=countries.find(c=>city?city.country===c.slug:route('countries',c.slug)===path)
  if(!paths.includes(path))throw new Error('Unknown route '+path)
+ const barcelona=path===barcelonaPath
  const spain=path===spainPath
  const title=spain?'Испания · Маршруты и бюджет для Барселоны или Мадрида — Further':
   city?.dayCount?city.name+' на 1–5 дней · Испания — Further':city?city.name+' за один день · '+country!.name+' — Further':country?country.name+' на выходные — Further':'Further — путешествия по Европе'
  const description=spain?'Сравните Барселону и Мадрид. Выберите город, составьте маршрут на 2, 3 или 5 дней и рассчитайте бюджет поездки.':
   city?.dayCount?city.name+' за 1–5 дней. Пять прогулок с картами, 21 место, местная кухня и путь из аэропорта.':city?city.idea+'. Маршрут на день, карта, советы и рейсы в '+city.to+'.':country?.intro||'Выберите страну в Европе, составьте план прогулки и найдите рейс на сайте авиакомпании.'
  const href=city?(city.airports.length===1?base+'?to='+city.airports[0]+'#flight-search':'#airports'):country?base+'#flight-search':'#flight-search'
- const body=spain?renderToString(<div id="spain-guide"><Spain/></div>):renderToString(<StaticRouter location={path} basename={base}>
+ const body=barcelona?renderToString(<div id="barcelona-guide"><Barcelona/></div>):spain?renderToString(<div id="spain-guide"><Spain/></div>):renderToString(<StaticRouter location={path} basename={base}>
    <Header href={href}/><main id="main"><Routes>
     <Route path="/" element={<Home/>}/>
     <Route path="/countries/:slug/" element={country&&<CountryPage country={country}/>}/>
@@ -40,11 +43,11 @@ export function render(path:string,js:string,css:string) {
 <title>${title}</title><meta name="description" content="${description}">
 <link rel="canonical" href="${canonical}"><meta property="og:url" content="${canonical}">
 <meta property="og:title" content="${title}"><meta property="og:description" content="${description}">
-<meta property="og:image" content="${new URL(photo(spain?'spain':picture?.slug||'hero-mountains-green'),site)}">
+<meta property="og:image" content="${new URL(photo(barcelona?'barcelona/cover':spain?'spain':picture?.slug||'hero-mountains-green'),site)}">
 <link rel="icon" href="${base}favicon-further.svg">
-${spain?'':`<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+${spain||barcelona?'':`<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap">`}
-${css?'<link rel="stylesheet" href="'+css+'">':''}
+${styles.map(css=>'<link rel="stylesheet" href="'+css+'">').join('')}
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('dalshe-theme')==='dark'?'dark':'light'}catch{}</script>
 <script type="module" src="${js}"></script></head><body>${body}</body></html>`
 }

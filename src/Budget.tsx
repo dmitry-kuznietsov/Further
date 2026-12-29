@@ -20,8 +20,9 @@ type Props={
  active:boolean
  save:()=>void
  error:boolean
+ cityGuide?:boolean
 }
-export function Budget({slug,name,plan,change,active,save,error}:Props){
+export function Budget({slug,name,plan,change,active,save,error,cityGuide=false}:Props){
  const {days,people,prices}=plan
  const {nights,rooms,total,each,costs}=estimate(plan)
  const roomText=plural(rooms,'номер','номера','номеров')
@@ -33,7 +34,7 @@ export function Budget({slug,name,plan,change,active,save,error}:Props){
    <div role="group" className="choices" aria-label="Количество дней для расчёта">
     {lengths.map(d=><button key={d} aria-pressed={days===d} onClick={()=>{
      change({days:d})
-     requestAnimationFrame(()=>document.getElementById('budget')?.scrollIntoView({behavior:'instant'}))
+     if(!cityGuide)requestAnimationFrame(()=>document.getElementById('budget')?.scrollIntoView({behavior:'instant'}))
     }}>{d} {d===5?'дней':'дня'}</button>)}
    </div>
   </div>
@@ -47,7 +48,7 @@ export function Budget({slug,name,plan,change,active,save,error}:Props){
       <button aria-label="Увеличить число путешественников" disabled={people===8} onClick={()=>change({people:people+1})}>+</button>
      </div>
     </div>
-    <p className="budget-note">Измените суммы под свою поездку. На каждых двух гостей заложен один номер.</p>
+    <p className="budget-note">{cityGuide?'Укажите свои цены.':'Измените суммы под свою поездку.'} На каждых двух гостей заложен один номер.</p>
     {categories.map(key=><label key={key} className="rate">
      <span>{label[key]}<small>{unit[key]}</small></span>
      <span className="price"><input type="text" inputMode="numeric" maxLength={5}
@@ -68,10 +69,10 @@ export function Budget({slug,name,plan,change,active,save,error}:Props){
     </div>
     <div className="distribution" aria-hidden="true">{categories.map(key=><span key={key} style={{flexGrow:costs[key]}}/>)}</div>
     <dl>{categories.map(key=><div key={key}><dt>{label[key]}</dt><dd>{key==='flight'&&!prices.flight?'Не включён':euros(costs[key])}</dd></div>)}</dl>
-    <p className="budget-note">Ориентир по расходам путешественников из <a className="source" href={source} target="_blank" rel="noreferrer">Budget Your Trip</a> по состоянию на декабрь 2026 года. Цены зависят от дат. Стоимость перелёта укажите отдельно.</p>
-    <button className="pill primary" disabled={active} onClick={save}>{active?'Бюджет и маршрут сохранены':'Сохранить бюджет и маршрут'}</button>
+    <p className="budget-note">{cityGuide?'Стартовые суммы взяты из гида Further по Испании на основе ':'Ориентир по расходам путешественников из '}<a className="source" href={source} target="_blank" rel="noreferrer">Budget Your Trip</a>{cityGuide?'. Это ориентир. Перелёт укажите отдельно.':' по состоянию на декабрь 2026 года. Цены зависят от дат. Стоимость перелёта укажите отдельно.'}</p>
+    <button className="pill primary" disabled={active} onClick={save}>{cityGuide?(active?'Бюджет сохранён':'Сохранить бюджет'):(active?'Бюджет и маршрут сохранены':'Сохранить бюджет и маршрут')}</button>
     {error&&<p role="status">Браузер блокирует сохранение.</p>}
-    <a className="source" href="#plan">К выбору города и маршрута</a>
+    {cityGuide?<p className="caption" role="status">{active?'Расчёт доступен в этом браузере.':''}</p>:<a className="source" href="#plan">К выбору города и маршрута</a>}
    </div>
   </div>
  </section>

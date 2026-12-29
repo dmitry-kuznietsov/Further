@@ -12,7 +12,7 @@ export default defineConfig({
         if (!url.pathname.startsWith('/Further/') || !url.pathname.endsWith('/')) return next()
         try {
           const {render,entryFor} = await server.ssrLoadModule('/src/server.tsx')
-          const html = render(url.pathname, '/Further/'+entryFor(url.pathname), '')
+          const html = render(url.pathname, '/Further/'+entryFor(url.pathname))
           res.setHeader('content-type','text/html;charset=utf-8')
           res.end(await server.transformIndexHtml(url.pathname,html))
         } catch(e) { next(e) }
